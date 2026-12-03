@@ -1,0 +1,5283 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-12-03",
+  "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+  "license": "ODbL-1.0",
+  "attribution": "mostafa-kheibary/tehran-metro-data and contributors",
+  "null_means": "Unknown / not supplied. False is an unverified upstream assertion of absence.",
+  "caveats": [
+    "disabled indicates station status; it is not wheelchair access.",
+    "bicycleParking is not car parking; elevator does not establish a step-free journey.",
+    "Do not present any field as live operating status."
+  ],
+  "stations": [
+    {
+      "id": "Tajrish",
+      "app_station_index": 0,
+      "name_fa": "تجریش",
+      "name_en": "Tajrish",
+      "latitude": 35.80464927254761,
+      "longitude": 51.43348783883829,
+      "lines": [
+        1
+      ],
+      "address": "خیابان شریعتی-ضلع جنوب غربی میدان قدس",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Gheytariyeh",
+      "app_station_index": 1,
+      "name_fa": "قیطریه",
+      "name_en": "Gheytariyeh",
+      "latitude": 35.79304519418441,
+      "longitude": 51.435008131547185,
+      "lines": [
+        1
+      ],
+      "address": "خیابان دکترشریعتی - روبه روی پل رومی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Sadr",
+      "app_station_index": 2,
+      "name_fa": "شهید صدر",
+      "name_en": "Shahid Sadr",
+      "latitude": 35.78517256576695,
+      "longitude": 51.435841867673915,
+      "lines": [
+        1
+      ],
+      "address": "100 متر بعد از تقاطع بزرگراه شهید صدر و خیابان دکتر شریعتی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Qolhak",
+      "app_station_index": 3,
+      "name_fa": "قلهک",
+      "name_en": "Qolhak",
+      "latitude": 35.772803086807926,
+      "longitude": 51.43794821185644,
+      "lines": [
+        1
+      ],
+      "address": "خیابان دکترشریعتی، بالاتر از دو راهی قلهک، نرسیده به خیابان دولت",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Doctor Shariati",
+      "app_station_index": 4,
+      "name_fa": "دکتر شریعتی",
+      "name_en": "Doctor Shariati",
+      "latitude": 35.76267935499542,
+      "longitude": 51.44424182534614,
+      "lines": [
+        1
+      ],
+      "address": "خیابان دکتر شریعتی، بالاتر از بلوار میرداماد",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mirdamad",
+      "app_station_index": 5,
+      "name_fa": "میرداماد",
+      "name_en": "Mirdamad",
+      "latitude": 35.75982627256205,
+      "longitude": 51.433819296509455,
+      "lines": [
+        1
+      ],
+      "address": "بلوار میرداماد، جنب پمپ بنزین، زیر ساختمان رز میرداماد",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Haghani",
+      "app_station_index": 6,
+      "name_fa": "شهید حقانی",
+      "name_en": "Shahid Haghani",
+      "latitude": 35.75627557912093,
+      "longitude": 51.42661575418256,
+      "lines": [
+        1
+      ],
+      "address": "بزرگراه شهید حقانی - جنب پارک طالقانی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Hemmat",
+      "app_station_index": 7,
+      "name_fa": "شهید همت",
+      "name_en": "Shahid Hemmat",
+      "latitude": 35.748052365109096,
+      "longitude": 51.425991738835656,
+      "lines": [
+        1
+      ],
+      "address": "بزرگراه شهید همت ، جنب سازمان فرهنگ و ارتباطات اسلامی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mosalla-ye Imam Khomeini",
+      "app_station_index": 8,
+      "name_fa": "مصلی امام خمینی",
+      "name_en": "Mosalla-ye Imam Khomeini",
+      "latitude": 35.74046332086735,
+      "longitude": 51.427096058695945,
+      "lines": [
+        1
+      ],
+      "address": "بزرگراه رسالت ، شمال مصلی ، روبروی سازمان فرهنگ و ارتباطات اسلامی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Beheshti",
+      "app_station_index": 9,
+      "name_fa": "شهید بهشتی",
+      "name_en": "Shahid Beheshti",
+      "latitude": 35.730966425953845,
+      "longitude": 51.42707272534462,
+      "lines": [
+        1,
+        3
+      ],
+      "address": "تقاطع خیابان های شهید بهشتی و شهید مفتح",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Mofattah",
+      "app_station_index": 10,
+      "name_fa": "شهید مفتح",
+      "name_en": "Shahid Mofattah",
+      "latitude": 35.7245795929327,
+      "longitude": 51.42783745418104,
+      "lines": [
+        1
+      ],
+      "address": "تقاطع خیابان های استاد شهید مطهری و شهید مفتح",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Ayatollah Taleghani",
+      "app_station_index": 11,
+      "name_fa": "آیت‌الله طالقانی",
+      "name_en": "Ayatollah Taleghani",
+      "latitude": 35.70745447349628,
+      "longitude": 51.42549816356315,
+      "lines": [
+        1
+      ],
+      "address": "تقاطع خیابان آیت اله طالقانی و خیابان شهید مفتح",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Darvazeh Dolat",
+      "app_station_index": 12,
+      "name_fa": "دروازه دولت",
+      "name_en": "Darvazeh Dolat",
+      "latitude": 35.70178021056275,
+      "longitude": 51.425749525343356,
+      "lines": [
+        1,
+        4
+      ],
+      "address": "خیابان انقلاب اسلامی , تقاطع سعدی شمالی و شهید مفتح",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Sa'adi",
+      "app_station_index": 13,
+      "name_fa": "سعدی",
+      "name_en": "Sa'adi",
+      "latitude": 35.69333496668028,
+      "longitude": 51.42453935232323,
+      "lines": [
+        1
+      ],
+      "address": "میدان استقلال - (میدان مخبرالدوله)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Imam Khomeini",
+      "app_station_index": 14,
+      "name_fa": "امام خمینی",
+      "name_en": "Imam Khomeini",
+      "latitude": 35.68552517258591,
+      "longitude": 51.41988539650591,
+      "lines": [
+        1,
+        2
+      ],
+      "address": "میدان امام خمینی (ره)",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Panzdah-e Khordad",
+      "app_station_index": 15,
+      "name_fa": "پانزده خرداد",
+      "name_en": "Panzdah-e Khordad",
+      "latitude": 35.67800327258833,
+      "longitude": 51.41753379650562,
+      "lines": [
+        1
+      ],
+      "address": "تقاطع خیابان های پانزد خرداد و خیام - چهارراه گلوبندک",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Khayyam",
+      "app_station_index": 16,
+      "name_fa": "خیام",
+      "name_en": "Khayyam",
+      "latitude": 35.673200056951956,
+      "longitude": 51.416903425342056,
+      "lines": [
+        1
+      ],
+      "address": "خیابان خیام شمالی , پایین تر از چهارراه گلوبندک , جنب امامزاده",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Mohammadiyeh",
+      "app_station_index": 17,
+      "name_fa": "میدان محمدیه",
+      "name_en": "Meydan-e Mohammadiyeh",
+      "latitude": 35.66823308587964,
+      "longitude": 51.4160060658123,
+      "lines": [
+        1,
+        7
+      ],
+      "address": "میدان محمدیه(اعدام) , تقاطع خیابان خیام و مولوی",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shoush",
+      "app_station_index": 18,
+      "name_fa": "شوش",
+      "name_en": "Shoush",
+      "latitude": 35.657419184572184,
+      "longitude": 51.41413394685172,
+      "lines": [
+        1
+      ],
+      "address": "تقاطع خیابان های شوش و خیام",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Payaneh Jonoub(Jonoub Terminal)",
+      "app_station_index": 19,
+      "name_fa": "پایانه جنوبی",
+      "name_en": "Payaneh Jonoub(Jonoub Terminal)",
+      "latitude": 35.65076177259719,
+      "longitude": 51.416637846256535,
+      "lines": [
+        1
+      ],
+      "address": "خیابان عباسی , ضلع شمال غربی پایانه جنوب",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Bokharaei",
+      "app_station_index": 20,
+      "name_fa": "شهید بخارایی",
+      "name_en": "Shahid Bokharaei",
+      "latitude": 35.640656695868415,
+      "longitude": 51.414943338696624,
+      "lines": [
+        1
+      ],
+      "address": "خیابان شهید رجایی , خیابان ابریشم , 100متری شهید همدانی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Aliabad",
+      "app_station_index": 21,
+      "name_fa": "علی‌آباد",
+      "name_en": "Aliabad",
+      "latitude": 35.629762515281406,
+      "longitude": 51.41611118115705,
+      "lines": [
+        1
+      ],
+      "address": "جاده قدیم قم- سه راه پالایشگاه - خیابان شهید گلشنی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Javanmard-e Ghassab",
+      "app_station_index": 22,
+      "name_fa": "جوانمرد قصاب",
+      "name_en": "Javanmard-e Ghassab",
+      "latitude": 35.60993278245109,
+      "longitude": 51.419522067666,
+      "lines": [
+        1
+      ],
+      "address": "بلوار شهید دستواره جنوبی - بین میدان مادر و نماز",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahr-e Rey",
+      "app_station_index": 23,
+      "name_fa": "شهر ری",
+      "name_en": "Shahr-e Rey",
+      "latitude": 35.59472807905189,
+      "longitude": 51.42233516766524,
+      "lines": [
+        1
+      ],
+      "address": "شهر ری , میدان فرمانداری , خیابان مدرس",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Palayeshgah",
+      "app_station_index": 24,
+      "name_fa": "پالایشگاه",
+      "name_en": "Palayeshgah",
+      "latitude": 35.55974358258574,
+      "longitude": 51.3994788965002,
+      "lines": [
+        1
+      ],
+      "address": "شهرری جاده قدیم قم نرسیده به باقرشهر روبروی پالایشگاه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahed - BagherShahr",
+      "app_station_index": 25,
+      "name_fa": "شاهد - باقرشهر",
+      "name_en": "Shahed - BagherShahr",
+      "latitude": 35.54699212568495,
+      "longitude": 51.38257987565447,
+      "lines": [
+        1
+      ],
+      "address": "اتوبان شهید کاظمی، روبه روی درب شمالی بهشت زهرا",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Namayeshgah-e Shahr-e Aftab",
+      "app_station_index": 26,
+      "name_fa": "نمایشگاه شهر آفتاب",
+      "name_en": "Namayeshgah-e Shahr-e Aftab",
+      "latitude": 35.53987425194572,
+      "longitude": 51.349153496499326,
+      "lines": [
+        1
+      ],
+      "address": "شهر آفتاب",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Vavan",
+      "app_station_index": 27,
+      "name_fa": "واوان",
+      "name_en": "Vavan",
+      "latitude": 35.514507,
+      "longitude": 51.30011,
+      "lines": [
+        1
+      ],
+      "address": "اتوبان تهران - قم، بعد از فرودگاه امام خمینی (ره)، شهرک واوان",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Emam Khomeini Airport",
+      "app_station_index": 28,
+      "name_fa": "فرودگاه امام خمینی",
+      "name_en": "Emam Khomeini Airport",
+      "latitude": 35.406838494162756,
+      "longitude": 51.154226667656715,
+      "lines": [
+        1
+      ],
+      "address": "فرودگاه بین المللی امام خمینی (ره)",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahr-e Parand",
+      "app_station_index": 29,
+      "name_fa": "شهر پرند",
+      "name_en": "Shahr-e Parand",
+      "latitude": 35.46441271365459,
+      "longitude": 50.976677065935476,
+      "lines": [
+        1
+      ],
+      "address": "شهر جدید پرند",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Holy Shrine of Imam Khomeini",
+      "app_station_index": 30,
+      "name_fa": "حرم مطهر امام خمینی",
+      "name_en": "Holy Shrine of Imam Khomeini",
+      "latitude": 35.54518486863606,
+      "longitude": 51.373194344395415,
+      "lines": [
+        1
+      ],
+      "address": "ضلع شرقی حرم امام خمینی - بلوار اصلی بهشت زهرا",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Kahrizak",
+      "app_station_index": 31,
+      "name_fa": "کهریزک",
+      "name_en": "Kahrizak",
+      "latitude": 35.521557736592776,
+      "longitude": 51.36925401927023,
+      "lines": [
+        1
+      ],
+      "address": "جاده قدیم قم - بعداز درب اصلی بهشت زهرا (س) - جنب پارک لاله",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Farhangsara",
+      "app_station_index": 32,
+      "name_fa": "فرهنگسرا",
+      "name_en": "Farhangsara",
+      "latitude": 35.73000736469926,
+      "longitude": 51.54689530764591,
+      "lines": [
+        2
+      ],
+      "address": "تهرانپارس، اول خیابان درختی , روبه روی فرهنگسرای اشراق",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Tehranpars",
+      "app_station_index": 33,
+      "name_fa": "تهرانپارس",
+      "name_en": "Tehranpars",
+      "latitude": 35.731032252220864,
+      "longitude": 51.53174534920288,
+      "lines": [
+        2
+      ],
+      "address": "بزرگراه رسالت بعد از چهارراه تیرانداز نبش اخوت",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Bagheri",
+      "app_station_index": 34,
+      "name_fa": "شهید باقری",
+      "name_en": "Shahid Bagheri",
+      "latitude": 35.73310824018062,
+      "longitude": 51.516413791466555,
+      "lines": [
+        2
+      ],
+      "address": "تقاطع بزرگراه رسالت و شهید باقری",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Daneshgah-e Elm-o San'at",
+      "app_station_index": 35,
+      "name_fa": "دانشگاه علم و صنعت",
+      "name_en": "Daneshgah-e Elm-o San'at",
+      "latitude": 35.734610428888075,
+      "longitude": 51.50501472056151,
+      "lines": [
+        2
+      ],
+      "address": "بزرگراه رسالت، چهار راه دردشت",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Sarsabz",
+      "app_station_index": 36,
+      "name_fa": "سرسبز",
+      "name_en": "Sarsabz",
+      "latitude": 35.73531978593998,
+      "longitude": 51.49491362733336,
+      "lines": [
+        2
+      ],
+      "address": "بزگراه رسالت، چهارراه شهید آیت",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Janbazan",
+      "app_station_index": 37,
+      "name_fa": "جانبازان",
+      "name_en": "Janbazan",
+      "latitude": 35.73342366377895,
+      "longitude": 51.48459698476707,
+      "lines": [
+        2
+      ],
+      "address": "خیابان شهید مدنی، بالاتر از خیابان گلبرگ",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Fadak",
+      "app_station_index": 38,
+      "name_fa": "فدک",
+      "name_en": "Fadak",
+      "latitude": 35.72654128306413,
+      "longitude": 51.475803967952544,
+      "lines": [
+        2
+      ],
+      "address": "خیابان شهید مدنی، روبروی ساختمان های مسکونی دادگستری",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Sabalan",
+      "app_station_index": 39,
+      "name_fa": "سبلان",
+      "name_en": "Sabalan",
+      "latitude": 35.718205558895995,
+      "longitude": 51.46465670720315,
+      "lines": [
+        2
+      ],
+      "address": "تقاطع خیابان های شهید مدنی و سبلان",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Madani",
+      "app_station_index": 40,
+      "name_fa": "شهید مدنی",
+      "name_en": "Shahid Madani",
+      "latitude": 35.70920813139492,
+      "longitude": 51.453372800456044,
+      "lines": [
+        2
+      ],
+      "address": "خیابان شهید مدنی، بالاتر از بیمارستان امام حسین (ع)",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Imam Hossein",
+      "app_station_index": 41,
+      "name_fa": "امام حسین",
+      "name_en": "Imam Hossein",
+      "latitude": 35.702215852360844,
+      "longitude": 51.44572070502451,
+      "lines": [
+        2,
+        6
+      ],
+      "address": "میدان امام حسین (ع) - تقاطع خیابان انقلاب اسلامی و شهید مدنی",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Darvazeh Shemiran",
+      "app_station_index": 42,
+      "name_fa": "دروازه شمیران",
+      "name_en": "Darvazeh Shemiran",
+      "latitude": 35.69908634681844,
+      "longitude": 51.43769983388175,
+      "lines": [
+        2,
+        4
+      ],
+      "address": "خیابان بهارستان، میدان ابن سینا",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Baharistan",
+      "app_station_index": 43,
+      "name_fa": "بهارستان",
+      "name_en": "Baharistan",
+      "latitude": 35.69191347602845,
+      "longitude": 51.432758239912324,
+      "lines": [
+        2
+      ],
+      "address": "خیابان بهارستان، جنب ساختمان وزارت فرهنگ و ارشاد اسلامی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mellat",
+      "app_station_index": 44,
+      "name_fa": "ملت",
+      "name_en": "Mellat",
+      "latitude": 35.688484046889265,
+      "longitude": 51.42682095105412,
+      "lines": [
+        2
+      ],
+      "address": "خیابان اکباتان، سه راهی ملت - اکباتان",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Hasan Abad",
+      "app_station_index": 45,
+      "name_fa": "حسن آباد",
+      "name_en": "Hasan Abad",
+      "latitude": 35.686415244197384,
+      "longitude": 51.41012096766948,
+      "lines": [
+        2
+      ],
+      "address": "میدان حسن آباد",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Daneshgah-e Imam Ali",
+      "app_station_index": 46,
+      "name_fa": "دانشگاه امام علی",
+      "name_en": "Daneshgah-e Imam Ali",
+      "latitude": 35.687225660229096,
+      "longitude": 51.399424318005046,
+      "lines": [
+        2
+      ],
+      "address": "خیابان امام خمینی (ره)، روبروی مجلس",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Horr",
+      "app_station_index": 47,
+      "name_fa": "میدان حر",
+      "name_en": "Meydan-e Horr",
+      "latitude": 35.690962448655995,
+      "longitude": 51.388446693930064,
+      "lines": [
+        2
+      ],
+      "address": "خیابان کارگر جنوبی، تقاطع پاستور و دانشگاه جنگ",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Navab-e Safavi",
+      "app_station_index": 48,
+      "name_fa": "شهید نواب صفوی",
+      "name_en": "Shahid Navab-e Safavi",
+      "latitude": 35.69446218774433,
+      "longitude": 51.37923331665502,
+      "lines": [
+        2,
+        7
+      ],
+      "address": "تقاطع بزرگراه شهید نواب صفوی و خیابان آذربایجان",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shademan",
+      "app_station_index": 49,
+      "name_fa": "شادمان",
+      "name_en": "Shademan",
+      "latitude": 35.70066539490897,
+      "longitude": 51.36350496310954,
+      "lines": [
+        2,
+        4
+      ],
+      "address": "تقاطع خیابان های آزادی و آذربایجان",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Daneshgah-e Sharif",
+      "app_station_index": 50,
+      "name_fa": "دانشگاه شریف",
+      "name_en": "Daneshgah-e Sharif",
+      "latitude": 35.7058048453456,
+      "longitude": 51.35363318140592,
+      "lines": [
+        2
+      ],
+      "address": "خیابان حبیب الهی - شهید تیموری",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Tarasht",
+      "app_station_index": 51,
+      "name_fa": "طرشت",
+      "name_en": "Tarasht",
+      "latitude": 35.716167999536054,
+      "longitude": 51.34343870910494,
+      "lines": [
+        2
+      ],
+      "address": "خیابان محمدعلی جناح، بلوار شهید گلاب، بلوار شهید چوب تراش",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Tehran (Sadeghiyeh)",
+      "app_station_index": 52,
+      "name_fa": "تهران (صادقیه)",
+      "name_en": "Tehran (Sadeghiyeh)",
+      "latitude": 35.717576979751065,
+      "longitude": 51.33096191268742,
+      "lines": [
+        2,
+        5
+      ],
+      "address": "بزرگراه محمد علی جناح، خیابان سازمان آب",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Qa'em",
+      "app_station_index": 53,
+      "name_fa": "قائم",
+      "name_en": "Qa'em",
+      "latitude": 35.7987685128104,
+      "longitude": 51.5209879438365,
+      "lines": [
+        3
+      ],
+      "address": "بلوار نیروی هوایی، میدان اول شهرک",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Mahallati",
+      "app_station_index": 54,
+      "name_fa": "شهید محلاتی",
+      "name_en": "Shahid Mahallati",
+      "latitude": 35.79790926564732,
+      "longitude": 51.5081728391952,
+      "lines": [
+        3
+      ],
+      "address": "بزرگراه لشگرک - تقاطع بلوار ارتش - ابتدای شهرک شهید محلاتی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Aghdasiyeh",
+      "app_station_index": 55,
+      "name_fa": "اقدسیه",
+      "name_en": "Aghdasiyeh",
+      "latitude": 35.80036394698206,
+      "longitude": 51.483775336766335,
+      "lines": [
+        3
+      ],
+      "address": "تقاطع خیابان پاسداران و بزرگراه ارتش، اقدسیه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Nobonyad",
+      "app_station_index": 56,
+      "name_fa": "نوبنیاد",
+      "name_en": "Nobonyad",
+      "latitude": 35.790715615863185,
+      "longitude": 51.47868420919925,
+      "lines": [
+        3
+      ],
+      "address": "نوبنیاد، ابتدای اقدسیه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Hossein Abad",
+      "app_station_index": 57,
+      "name_fa": "حسین‌آباد",
+      "name_en": "Hossein Abad",
+      "latitude": 35.778856448057304,
+      "longitude": 51.478771138837,
+      "lines": [
+        3
+      ],
+      "address": "تقاطع خیابان مغان و بزرگراه شهید صیاد شیرازی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Heravi",
+      "app_station_index": 58,
+      "name_fa": "میدان هروی",
+      "name_en": "Meydan-e Heravi",
+      "latitude": 35.77186464474175,
+      "longitude": 51.47339266788893,
+      "lines": [
+        3
+      ],
+      "address": "اتوبان صیاد شیرازی٬ بالاتر از خیابان موسوی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Zeynoddin",
+      "app_station_index": 59,
+      "name_fa": "شهید زین‌الدین",
+      "name_en": "Shahid Zeynoddin",
+      "latitude": 35.760523492375995,
+      "longitude": 51.46548920364399,
+      "lines": [
+        3
+      ],
+      "address": "بزرگراه صیاد شیرازی، تقاطع بزرگراه شهید زین‌الدین",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Khajeh Abdollah-e Ansari",
+      "app_station_index": 60,
+      "name_fa": "خواجه عبدالله انصاری",
+      "name_en": "Khajeh Abdollah-e Ansari",
+      "latitude": 35.743425883530044,
+      "longitude": 51.463469815304826,
+      "lines": [
+        3
+      ],
+      "address": "بلوار خواجه عبدالله انصاری",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Sayyad Shirazi",
+      "app_station_index": 61,
+      "name_fa": "شهید صیاد شیرازی",
+      "name_en": "Shahid Sayyad Shirazi",
+      "latitude": 35.73536131951541,
+      "longitude": 51.458426696508255,
+      "lines": [
+        3
+      ],
+      "address": "تفاطع بزگراه صیاد شیرازی و مسیل باختر",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Ghodousi",
+      "app_station_index": 62,
+      "name_fa": "شهید قدوسی",
+      "name_en": "Shahid Ghodousi",
+      "latitude": 35.73144645262075,
+      "longitude": 51.44437452890492,
+      "lines": [
+        3
+      ],
+      "address": "خیابان شریعتی - تقاطع خیابان شهید بهشتی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Sohrevardi",
+      "app_station_index": 63,
+      "name_fa": "سهروردی",
+      "name_en": "Sohrevardi",
+      "latitude": 35.73106228632752,
+      "longitude": 51.436983861080726,
+      "lines": [
+        3
+      ],
+      "address": "خیابان عباس آباد، روبروی بلوار یوسفی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mirza-ye Shirazi",
+      "app_station_index": 64,
+      "name_fa": "میرزا شیرازی",
+      "name_en": "Mirza-ye Shirazi",
+      "latitude": 35.728102353394476,
+      "longitude": 51.41744408700073,
+      "lines": [
+        3
+      ],
+      "address": "خیابان بهشتی، مابین میرزای شیرازی و قائم مقام فرهانی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Jahad",
+      "app_station_index": 65,
+      "name_fa": "میدان جهاد",
+      "name_en": "Meydan-e Jahad",
+      "latitude": 35.72060101981384,
+      "longitude": 51.40821158345821,
+      "lines": [
+        3
+      ],
+      "address": "خیابان ولیعصر، تقاطع خیابان دکتر فاطمی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Teatr-e Shahr",
+      "app_station_index": 66,
+      "name_fa": "تئاتر شهر",
+      "name_en": "Teatr-e Shahr",
+      "latitude": 35.70115619978607,
+      "longitude": 51.40534185101572,
+      "lines": [
+        3,
+        4
+      ],
+      "address": "خیابان انقلاب اسلامی، چهارراه ولیعصر(عج)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Moniriyeh",
+      "app_station_index": 67,
+      "name_fa": "منیریه",
+      "name_en": "Moniriyeh",
+      "latitude": 35.681079689206186,
+      "longitude": 51.40158998370889,
+      "lines": [
+        3
+      ],
+      "address": "خیابان ولیعصر(عج) میدان منیریه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mahdiyeh",
+      "app_station_index": 68,
+      "name_fa": "مهدیه",
+      "name_en": "Mahdiyeh",
+      "latitude": 35.667066187380414,
+      "longitude": 51.39929005768028,
+      "lines": [
+        3,
+        7
+      ],
+      "address": "تقاطع خیابان مولوی و خیابان ولیعصر، مهدیه تهران",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Rahahan",
+      "app_station_index": 69,
+      "name_fa": "راه آهن",
+      "name_en": "Rahahan",
+      "latitude": 35.658659693529906,
+      "longitude": 51.39834374868766,
+      "lines": [
+        3
+      ],
+      "address": "میدان راه آهن",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Javadiyeh",
+      "app_station_index": 70,
+      "name_fa": "جوادیه",
+      "name_en": "Javadiyeh",
+      "latitude": 35.65911627746628,
+      "longitude": 51.388141527579855,
+      "lines": [
+        3
+      ],
+      "address": "حد فاصل پل جوادیه و میدان رباط کریم",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Zamzam",
+      "app_station_index": 71,
+      "name_fa": "زمزم",
+      "name_en": "Zamzam",
+      "latitude": 35.65258765923896,
+      "longitude": 51.37329904910739,
+      "lines": [
+        3
+      ],
+      "address": "بزرگراه شهید چراغی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahrak-e Shariaty",
+      "app_station_index": 72,
+      "name_fa": "شهرک شریعتی",
+      "name_en": "Shahrak-e Shariaty",
+      "latitude": 35.64433913304947,
+      "longitude": 51.36927744889414,
+      "lines": [
+        3
+      ],
+      "address": "بزرگراه شهید چراغی، جوانه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Abdol Abad",
+      "app_station_index": 73,
+      "name_fa": "عبدل آباد",
+      "name_en": "Abdol Abad",
+      "latitude": 35.63813580890704,
+      "longitude": 51.36016010714025,
+      "lines": [
+        3
+      ],
+      "address": "بزرگراه شهید چراغی،ابتدای خیابان ورزش",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Nemat Abad",
+      "app_station_index": 74,
+      "name_fa": "نعمت آباد",
+      "name_en": "Nemat Abad",
+      "latitude": 35.63389614355468,
+      "longitude": 51.347081546602425,
+      "lines": [
+        3
+      ],
+      "address": " بزرگراه سعیدی , روبروی خیابان سهیل",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Azadegan",
+      "app_station_index": 75,
+      "name_fa": "آزادگان",
+      "name_en": "Azadegan",
+      "latitude": 35.62732694905995,
+      "longitude": 51.335490511644274,
+      "lines": [
+        3
+      ],
+      "address": "بزرگراه سعیدی، نرسیده به بزرگراه آزادگان ابتدای شهید حیدری",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Kolahdooz",
+      "app_station_index": 76,
+      "name_fa": "شهید کلاهدوز",
+      "name_en": "Shahid Kolahdooz",
+      "latitude": 35.698258629647235,
+      "longitude": 51.49985618004835,
+      "lines": [
+        4
+      ],
+      "address": "ابتدای بزرگراه شهید دوران،بالاتر از بانک سپه",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Nirou Havaei",
+      "app_station_index": 77,
+      "name_fa": "نیروهوایی",
+      "name_en": "Nirou Havaei",
+      "latitude": 35.69293668867253,
+      "longitude": 51.488247662419106,
+      "lines": [
+        4
+      ],
+      "address": "خیابان پیروزی- بین خیابانهای چهارم و پنجم نیرو هوایی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Nabard",
+      "app_station_index": 78,
+      "name_fa": "نبرد",
+      "name_en": "Nabard",
+      "latitude": 35.69159833444614,
+      "longitude": 51.47746281806465,
+      "lines": [
+        4
+      ],
+      "address": "خیابان پیروزی , چهار راه کوکاکولا , جنب مجتمع تجاری کسا",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Piroozi",
+      "app_station_index": 79,
+      "name_fa": "پیروزی",
+      "name_en": "Piroozi",
+      "latitude": 35.69100756244922,
+      "longitude": 51.46791847268905,
+      "lines": [
+        4
+      ],
+      "address": "خیابان پیروزی –قبل از خیابان شهید حسن پورمند",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Ebn-e Sina",
+      "app_station_index": 80,
+      "name_fa": "ابن سینا",
+      "name_en": "Ebn-e Sina",
+      "latitude": 35.69064287074757,
+      "longitude": 51.456541439825315,
+      "lines": [
+        4
+      ],
+      "address": "خیابان پیروزی ,چهارصد دستگاه( تقاطع اتوبان امام علی (ع) و پیروزی)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Ferdowsi",
+      "app_station_index": 81,
+      "name_fa": "فردوسی",
+      "name_en": "Ferdowsi",
+      "latitude": 35.701335063593696,
+      "longitude": 51.418506516640896,
+      "lines": [
+        4
+      ],
+      "address": "میدان فردوسی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Enghelab-e Eslami",
+      "app_station_index": 82,
+      "name_fa": "میدان انقلاب اسلامی",
+      "name_en": "Meydan-e Enghelab-e Eslami",
+      "latitude": 35.70118753104048,
+      "longitude": 51.389983004854955,
+      "lines": [
+        4
+      ],
+      "address": "میدان انقلاب اسلامی،ابتدای خیابان آزادی، کوچه شهید جنتی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Towhid",
+      "app_station_index": 83,
+      "name_fa": "توحید",
+      "name_en": "Towhid",
+      "latitude": 35.70085257588454,
+      "longitude": 51.378564150294714,
+      "lines": [
+        4,
+        7
+      ],
+      "address": "خیابان آزادی - شمال شرقی تقاطع خیابان آزادی و شهید نواب صفوی",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Doctor Habibollah",
+      "app_station_index": 84,
+      "name_fa": "دکتر حبیب‌الله",
+      "name_en": "Doctor Habibollah",
+      "latitude": 35.700688779675005,
+      "longitude": 51.356038792281,
+      "lines": [
+        4
+      ],
+      "address": "خیابان آزادی - نرسیده به خیابان دکتر حبیب اله",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Ostad Mo'in",
+      "app_station_index": 85,
+      "name_fa": "استاد معین",
+      "name_en": "Ostad Mo'in",
+      "latitude": 35.700121277637706,
+      "longitude": 51.344610347765624,
+      "lines": [
+        4
+      ],
+      "address": "خیابان آزادی- قبل از میدان آزادی - تقاطع خیابان نور بخش",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Azadi",
+      "app_station_index": 86,
+      "name_fa": "میدان آزادی",
+      "name_en": "Meydan-e Azadi",
+      "latitude": 35.701162131955776,
+      "longitude": 51.333326937560194,
+      "lines": [
+        4
+      ],
+      "address": "میدان آزادی - ابتدای بزرگراه شهید برادران رحمانی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Bimeh",
+      "app_station_index": 87,
+      "name_fa": "بیمه",
+      "name_en": "Bimeh",
+      "latitude": 35.69963393508256,
+      "longitude": 51.320203078841026,
+      "lines": [
+        4
+      ],
+      "address": "بزرگراه شهید لشگری، ابتدای بیمه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mehrabad Airport Terminal 1&2",
+      "app_station_index": 88,
+      "name_fa": "پایانه ۱ و ۲ فرودگاه مهرآباد",
+      "name_en": "Mehrabad Airport Terminal 1&2",
+      "latitude": 35.69582428567988,
+      "longitude": 51.32412755578428,
+      "lines": [
+        4
+      ],
+      "address": "میدان آزادی، پایانه ۲ فرودگاه مهرآباد",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mehrabad Airport Terminal 4&6",
+      "app_station_index": 89,
+      "name_fa": "پایانه ۴ و ۶ فرودگاه مهرآباد",
+      "name_en": "Mehrabad Airport Terminal 4&6",
+      "latitude": 35.688655093664195,
+      "longitude": 51.3311217144775,
+      "lines": [
+        4
+      ],
+      "address": "میدان آزادی، پایانه ۶ فرودگاه مهرآباد",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahrak-e Ekbatan",
+      "app_station_index": 90,
+      "name_fa": "شهرک اکباتان",
+      "name_en": "Shahrak-e Ekbatan",
+      "latitude": 35.70542641649221,
+      "longitude": 51.3076514993387,
+      "lines": [
+        4
+      ],
+      "address": "فاز دو شهرک اکباتان- روبروی بلوک 13",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Allameh Jafari",
+      "app_station_index": 91,
+      "name_fa": "علامه جعفری",
+      "name_en": "Allameh Jafari",
+      "latitude": 35.73071888431695,
+      "longitude": 51.30725541293873,
+      "lines": [
+        4
+      ],
+      "address": null,
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": null,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Chaharbagh",
+      "app_station_index": 92,
+      "name_fa": "چهارباغ",
+      "name_en": "Chaharbagh",
+      "latitude": 35.7506525742434,
+      "longitude": 51.30401221869391,
+      "lines": [
+        4
+      ],
+      "address": null,
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": null,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Eram-e Sabz",
+      "app_station_index": 93,
+      "name_fa": "ارم سبز",
+      "name_en": "Eram-e Sabz",
+      "latitude": 35.71779722200492,
+      "longitude": 51.30178953947772,
+      "lines": [
+        4,
+        5
+      ],
+      "address": "ارم سبز",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Varzeshgah-e Azadi",
+      "app_station_index": 94,
+      "name_fa": "ورزشگاه آزادی",
+      "name_en": "Varzeshgah-e Azadi",
+      "latitude": 35.717234943300866,
+      "longitude": 51.28403182648372,
+      "lines": [
+        5
+      ],
+      "address": "اتوبان کرج - جنب مجموعه ورزشی آزادی",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Chitgar",
+      "app_station_index": 95,
+      "name_fa": "چیتگر",
+      "name_en": "Chitgar",
+      "latitude": 35.717051515872264,
+      "longitude": 51.243843136928454,
+      "lines": [
+        5
+      ],
+      "address": "کیلومتر 8 اتوبان تهران کرج , روبروی کارخانه بهنوش , بلوار کوهک",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Iran Khodro",
+      "app_station_index": 96,
+      "name_fa": "ایران‌خودرو",
+      "name_en": "Iran Khodro",
+      "latitude": 35.725609187647265,
+      "longitude": 51.196807349845535,
+      "lines": [
+        5
+      ],
+      "address": "کیلومتر 14 اتوبان تهران کرج , جنب باشگاه ایران خودرو",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Vardavard",
+      "app_station_index": 97,
+      "name_fa": "وردآورد",
+      "name_en": "Vardavard",
+      "latitude": 35.74435836939475,
+      "longitude": 51.15103133982739,
+      "lines": [
+        5
+      ],
+      "address": "کیلومتر 16 بزرگراه تهران کرج - خیابان دارو پخش",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Garmdareh",
+      "app_station_index": 98,
+      "name_fa": "گرم‌دره",
+      "name_en": "Garmdareh",
+      "latitude": 35.75103678574071,
+      "longitude": 51.081781876919074,
+      "lines": [
+        5
+      ],
+      "address": "کیلومتر ۲۳ بزرگراه تهران-کرج، جنب اردوگاه آموزشی قدس",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Atmosphere",
+      "app_station_index": 99,
+      "name_fa": "اتمسفر",
+      "name_en": "Atmosphere",
+      "latitude": 35.76653088007448,
+      "longitude": 51.046564975722,
+      "lines": [
+        5
+      ],
+      "address": "کیلومتر 27 جاده مخصوص تهران کرج اتمسفر",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Karaj",
+      "app_station_index": 100,
+      "name_fa": "کرج",
+      "name_en": "Karaj",
+      "latitude": 35.78700975978792,
+      "longitude": 51.00270499651076,
+      "lines": [
+        5
+      ],
+      "address": "کرج , پل فردیس , جنب میدان شهید سلطانی , ابتدای جاده ملارد",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mohammadshahr",
+      "app_station_index": 101,
+      "name_fa": "محمدشهر",
+      "name_en": "Mohammadshahr",
+      "latitude": 35.802094307718946,
+      "longitude": 50.96482512274756,
+      "lines": [
+        5
+      ],
+      "address": "اتوبان ( تهران - کرج ) جاده محمد شهر",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Golshahr",
+      "app_station_index": 102,
+      "name_fa": "گلشهر",
+      "name_en": "Golshahr",
+      "latitude": 35.82487887349704,
+      "longitude": 50.933065067675706,
+      "lines": [
+        5
+      ],
+      "address": "کرج-45 متری گلشهر- خیابان اختر غربی",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Sepahbod Qasem Soleimani",
+      "app_station_index": 103,
+      "name_fa": "شهید سپهبد قاسم سلیمانی",
+      "name_en": "Shahid Sepahbod Qasem Soleimani",
+      "latitude": 35.95900066056138,
+      "longitude": 50.719114690587546,
+      "lines": [
+        5
+      ],
+      "address": "کرج، مهرشهر، انتهای بلوار ارم",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Haram-e Hazrat-e Abdol Azim",
+      "app_station_index": 104,
+      "name_fa": "حرم حضرت عبدالعظیم",
+      "name_en": "Haram-e Hazrat-e Abdol Azim",
+      "latitude": 35.5916,
+      "longitude": 51.4391,
+      "lines": [
+        6
+      ],
+      "address": "شهر ری، جنب حرم حضرت عبدالعظیم (ع)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Hazrat-e Abdol Azim",
+      "app_station_index": 105,
+      "name_fa": "میدان حضرت عبدالعظیم",
+      "name_en": "Meydan-e Hazrat-e Abdol Azim",
+      "latitude": 35.5935,
+      "longitude": 51.4406,
+      "lines": [
+        6
+      ],
+      "address": "شهر ری، میدان حضرت عبدالعظیم (ع)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Ebn-e Babviyeh",
+      "app_station_index": 106,
+      "name_fa": "ابن بابویه",
+      "name_en": "Ebn-e Babviyeh",
+      "latitude": 35.6037,
+      "longitude": 51.4463,
+      "lines": [
+        6
+      ],
+      "address": "شهر ری، خیابان ابن بابویه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Cheshmeh Ali",
+      "app_station_index": 107,
+      "name_fa": "چشمه علی",
+      "name_en": "Cheshmeh Ali",
+      "latitude": 35.6099,
+      "longitude": 51.455,
+      "lines": [
+        6
+      ],
+      "address": "شهر ری، منطقه چشمه علی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shohada-ye Dowlat Abad",
+      "app_station_index": 108,
+      "name_fa": "شهدای دولت‌آباد",
+      "name_en": "Shohada-ye Dowlat Abad",
+      "latitude": 35.618896274330154,
+      "longitude": 51.46461183910625,
+      "lines": [
+        6
+      ],
+      "address": "دولت آباد، بلوار قدس",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Kiyan Shahr",
+      "app_station_index": 109,
+      "name_fa": "کیان شهر",
+      "name_en": "Kiyan Shahr",
+      "latitude": 35.632845132735895,
+      "longitude": 51.448598964280926,
+      "lines": [
+        6
+      ],
+      "address": "کیانشهر، میدان امام رضا (ع)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Be'sat",
+      "app_station_index": 110,
+      "name_fa": "بعثت",
+      "name_en": "Be'sat",
+      "latitude": 35.64472632973612,
+      "longitude": 51.44426629272494,
+      "lines": [
+        6
+      ],
+      "address": "بزرگراه بعثت، تقاطع خیابان ۱۷ شهریور",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Rezaei",
+      "app_station_index": 111,
+      "name_fa": "شهید رضایی",
+      "name_en": "Shahid Rezaei",
+      "latitude": 35.65237572978883,
+      "longitude": 51.44471695119032,
+      "lines": [
+        6
+      ],
+      "address": "خیابان خراسان، خیابان شهید رضایی (منصور)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Khorasan",
+      "app_station_index": 112,
+      "name_fa": "میدان خراسان",
+      "name_en": "Meydan-e Khorasan",
+      "latitude": 35.66413851159522,
+      "longitude": 51.445149666909494,
+      "lines": [
+        6
+      ],
+      "address": "میدان خراسان",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shohada-ye Hefdah-e Shahrivar",
+      "app_station_index": 113,
+      "name_fa": "شهدای هفده شهریور",
+      "name_en": "Shohada-ye Hefdah-e Shahrivar",
+      "latitude": 35.668382544515524,
+      "longitude": 51.44541700354487,
+      "lines": [
+        6,
+        7
+      ],
+      "address": "خیابان ۱۷ شهریور، تقاطع خیابان امیرکبیر",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Amirkabir",
+      "app_station_index": 114,
+      "name_fa": "امیرکبیر",
+      "name_en": "Amirkabir",
+      "latitude": 35.682479930721314,
+      "longitude": 51.44702291322249,
+      "lines": [
+        6
+      ],
+      "address": "خیابان امیرکبیر، نرسیده به میدان شهدا",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Shohada",
+      "app_station_index": 115,
+      "name_fa": "میدان شهدا",
+      "name_en": "Meydan-e Shohada",
+      "latitude": 35.69046819891562,
+      "longitude": 51.447573991000134,
+      "lines": [
+        4,
+        6
+      ],
+      "address": "خیابان پیروزی تقاطع 17 شهریور،نرسیده به میدان شهدا، جنب اداره برق",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Sarbaz",
+      "app_station_index": 116,
+      "name_fa": "سرباز",
+      "name_en": "Sarbaz",
+      "latitude": 35.708965257212725,
+      "longitude": 51.44282476747766,
+      "lines": [
+        6
+      ],
+      "address": "خیابان سپاه، میدان سپاه",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Bahar Shiraz (Khanevadeh Hospital)",
+      "app_station_index": 117,
+      "name_fa": "بهار شیراز (بیمارستان خانواده)",
+      "name_en": "Bahar Shiraz (Khanevadeh Hospital)",
+      "latitude": 35.7122,
+      "longitude": 51.4325,
+      "lines": [
+        6
+      ],
+      "address": "خیابان بهار شیراز، جنب بیمارستان خانواده",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shohada-ye Haftom-e Tir",
+      "app_station_index": 118,
+      "name_fa": "شهدای هفتم تیر",
+      "name_en": "Shohada-ye Haftom-e Tir",
+      "latitude": 35.71532411227465,
+      "longitude": 51.42627241803309,
+      "lines": [
+        1,
+        6
+      ],
+      "address": "میدان هفت تیر",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Maryam-e Moghaddas",
+      "app_station_index": 119,
+      "name_fa": "مریم مقدس (س)",
+      "name_en": "Maryam-e Moghaddas",
+      "latitude": 35.71543003739339,
+      "longitude": 51.414545041430245,
+      "lines": [
+        6
+      ],
+      "address": "خیابان کریمخان زند، خیابان شهید نجات اللهی (ویلا)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Hazrat Vali Asr",
+      "app_station_index": 120,
+      "name_fa": "میدان حضرت ولیعصر",
+      "name_en": "Meydan-e Hazrat Vali Asr",
+      "latitude": 35.71202629383182,
+      "longitude": 51.40786886120657,
+      "lines": [
+        3,
+        6
+      ],
+      "address": "خیابان ولیعصر، میدان ولیعصر",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Bustan-e Laleh",
+      "app_station_index": 121,
+      "name_fa": "بوستان لاله",
+      "name_en": "Bustan-e Laleh",
+      "latitude": 35.708172999999995,
+      "longitude": 51.3908470712869,
+      "lines": [
+        6
+      ],
+      "address": "بلوار کشاورز، ضلع شمالی پارک لاله",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Karagar",
+      "app_station_index": 122,
+      "name_fa": "کارگر",
+      "name_en": "Karagar",
+      "latitude": 35.71493526247226,
+      "longitude": 51.38957556915313,
+      "lines": [
+        6
+      ],
+      "address": "خیابان کارگر شمالی، تقاطع بلوار کشاورز",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Daneshgah-e Tarbiat Modarres",
+      "app_station_index": 123,
+      "name_fa": "دانشگاه تربیت مدرس",
+      "name_en": "Daneshgah-e Tarbiat Modarres",
+      "latitude": 35.72413657282073,
+      "longitude": 51.3813022329255,
+      "lines": [
+        6,
+        7
+      ],
+      "address": "بزرگراه جلال آل احمد، جنب دانشگاه تربیت مدرس",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahrak-e Azmayesh",
+      "app_station_index": 124,
+      "name_fa": "شهرک آزمایش",
+      "name_en": "Shahrak-e Azmayesh",
+      "latitude": 35.73162345726911,
+      "longitude": 51.37133820553804,
+      "lines": [
+        6
+      ],
+      "address": "بزرگراه شیخ فضل الله نوری، ورودی شهرک آزمایش",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Marzdaran",
+      "app_station_index": 125,
+      "name_fa": "مرزداران",
+      "name_en": "Marzdaran",
+      "latitude": 35.73455522161478,
+      "longitude": 51.35946088139418,
+      "lines": [
+        6
+      ],
+      "address": "بزرگراه یادگار امام، بلوار مرزداران",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Yadegar-e Imam",
+      "app_station_index": 126,
+      "name_fa": "یادگار امام",
+      "name_en": "Yadegar-e Imam",
+      "latitude": 35.7349857300152,
+      "longitude": 51.34616137121202,
+      "lines": [
+        6
+      ],
+      "address": "بزرگراه یادگار امام، تقاطع خیابان سازمان آب",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Ashrafi Esfahani",
+      "app_station_index": 127,
+      "name_fa": "شهید اشرفی اصفهانی",
+      "name_en": "Shahid Ashrafi Esfahani",
+      "latitude": 35.73600106730899,
+      "longitude": 51.33175593750171,
+      "lines": [
+        6
+      ],
+      "address": "بزرگراه شهید اشرفی اصفهانی، تقاطع بزرگراه حکیم",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Sattari",
+      "app_station_index": 128,
+      "name_fa": "شهید ستاری",
+      "name_en": "Shahid Sattari",
+      "latitude": 35.736882178757604,
+      "longitude": 51.319948407717405,
+      "lines": [
+        6
+      ],
+      "address": "بزرگراه شهید ستاری، تقاطع بزرگراه حکیم",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Ayatollah Kashani",
+      "app_station_index": 129,
+      "name_fa": "آیت‌الله کاشانی",
+      "name_en": "Ayatollah Kashani",
+      "latitude": 35.74100968403951,
+      "longitude": 51.30259777850838,
+      "lines": [
+        6
+      ],
+      "address": null,
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": null,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahr-e Ziba",
+      "app_station_index": 130,
+      "name_fa": "شهر زیبا",
+      "name_en": "Shahr-e Ziba",
+      "latitude": 35.745683564857195,
+      "longitude": 51.29469436724632,
+      "lines": [
+        6
+      ],
+      "address": "شهران، بلوار شهرزیبا",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahran",
+      "app_station_index": 131,
+      "name_fa": "شهران",
+      "name_en": "Shahran",
+      "latitude": 35.75395279299403,
+      "longitude": 51.288140667283,
+      "lines": [
+        6
+      ],
+      "address": "شهران، میدان الغدیر",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shohada-ye Kan",
+      "app_station_index": 132,
+      "name_fa": "شهدای کن",
+      "name_en": "Shohada-ye Kan",
+      "latitude": 35.76350331872328,
+      "longitude": 51.28346118280588,
+      "lines": [
+        6
+      ],
+      "address": "بزرگراه همت، ورودی کن",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Kouhsar",
+      "app_station_index": 133,
+      "name_fa": "کوهسار",
+      "name_en": "Kouhsar",
+      "latitude": 35.770810717303846,
+      "longitude": 51.27914785190507,
+      "lines": [
+        6
+      ],
+      "address": "انتهای بزرگراه آبشناسان، شهران شمالی، بلوار کوهسار",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Varzeshgah-e Takhti",
+      "app_station_index": 134,
+      "name_fa": "ورزشگاه تختی",
+      "name_en": "Varzeshgah-e Takhti",
+      "latitude": 35.67082903161425,
+      "longitude": 51.508351640093636,
+      "lines": [
+        7
+      ],
+      "address": "بزرگراه بسیج، جنب ورزشگاه تختی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": true,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Basij",
+      "app_station_index": 135,
+      "name_fa": "بسیج",
+      "name_en": "Basij",
+      "latitude": 35.6667482543179,
+      "longitude": 51.49085866766856,
+      "lines": [
+        7
+      ],
+      "address": "محدوده بزرگراه بسیج - افسریه",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Ahang",
+      "app_station_index": 136,
+      "name_fa": "آهنگ",
+      "name_en": "Ahang",
+      "latitude": 35.66953177750175,
+      "longitude": 51.47382899650526,
+      "lines": [
+        7
+      ],
+      "address": "بزرگراه شهید محلاتی، خیابان آهنگ",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Chehel Tan-e Doulab",
+      "app_station_index": 137,
+      "name_fa": "چهل تن دولاب",
+      "name_en": "Chehel Tan-e Doulab",
+      "latitude": 35.66793780192468,
+      "longitude": 51.46256923399226,
+      "lines": [
+        7
+      ],
+      "address": "خیابان پیروزی، خیابان دولاب",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Giyam",
+      "app_station_index": 138,
+      "name_fa": "میدان قیام",
+      "name_en": "Meydan-e Giyam",
+      "latitude": 35.67000475397928,
+      "longitude": 51.4373240157089,
+      "lines": [
+        7
+      ],
+      "address": "میدان قیام",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Mowlavi",
+      "app_station_index": 139,
+      "name_fa": "مولوی",
+      "name_en": "Mowlavi",
+      "latitude": 35.668181587846355,
+      "longitude": 51.41601339759233,
+      "lines": [
+        7
+      ],
+      "address": "خیابان مولوی، چهارراه مولوی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Helal Ahmar",
+      "app_station_index": 140,
+      "name_fa": "هلال احمر",
+      "name_en": "Helal Ahmar",
+      "latitude": 35.66800970632861,
+      "longitude": 51.38758465752482,
+      "lines": [
+        7
+      ],
+      "address": "خیابان کارگر جنوبی، میدان رازی (گمرک)، خیابان هلال احمر",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Beryanak",
+      "app_station_index": 141,
+      "name_fa": "بریانک",
+      "name_en": "Beryanak",
+      "latitude": 35.673191256951,
+      "longitude": 51.3808000388323,
+      "lines": [
+        7
+      ],
+      "address": "بزرگراه نواب، خیابان بریانک",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Komeyl",
+      "app_station_index": 142,
+      "name_fa": "کمیل",
+      "name_en": "Komeyl",
+      "latitude": 35.6805029770884,
+      "longitude": 51.379828288372224,
+      "lines": [
+        7
+      ],
+      "address": "محدوده بزرگراه شهیدنواب صفوی با جنوب خیابان کمیل",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Roudaki",
+      "app_station_index": 143,
+      "name_fa": "رودکی",
+      "name_en": "Roudaki",
+      "latitude": 35.687617922639255,
+      "longitude": 51.37908769121558,
+      "lines": [
+        7
+      ],
+      "address": "بزرگراه نواب، تقاطع خیابان رودکی (سلسبیل)",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Modafean-e Salamat",
+      "app_station_index": 144,
+      "name_fa": "مدافعان سلامت",
+      "name_en": "Modafean-e Salamat",
+      "latitude": 35.706678505970594,
+      "longitude": 51.37734433897117,
+      "lines": [
+        7
+      ],
+      "address": "خیابان ستارخان، جنب بیمارستان امام خمینی",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Boostan-e Goftegou",
+      "app_station_index": 145,
+      "name_fa": "بوستان گفتگو",
+      "name_en": "Boostan-e Goftegou",
+      "latitude": 35.73256007254948,
+      "longitude": 51.382599,
+      "lines": [
+        7
+      ],
+      "address": "بزرگراه شهید چمران، جنب بوستان گفتگو",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Milad Tower",
+      "app_station_index": 146,
+      "name_fa": "برج میلاد",
+      "name_en": "Milad Tower",
+      "latitude": 35.74770719166458,
+      "longitude": 51.378312966476884,
+      "lines": [
+        7
+      ],
+      "address": "بزرگراه شهید حکیم، ورودی برج میلاد",
+      "facilities": {
+        "elevator": true,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e San'at",
+      "app_station_index": 147,
+      "name_fa": "میدان صنعت",
+      "name_en": "Meydan-e San'at",
+      "latitude": 35.7544706937203,
+      "longitude": 51.36739593228225,
+      "lines": [
+        7
+      ],
+      "address": "محدوده ضلع شمالی میدان صنعت",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": false,
+        "parking": null,
+        "bicycle_parking": true
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Shahid Dadman",
+      "app_station_index": 148,
+      "name_fa": "شهید دادمان",
+      "name_en": "Shahid Dadman",
+      "latitude": 35.767048177938676,
+      "longitude": 51.36612886767306,
+      "lines": [
+        7
+      ],
+      "address": "شهرک غرب، بلوار شهید دادمان",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "id": "Meydan-e Ketab",
+      "app_station_index": 149,
+      "name_fa": "میدان کتاب",
+      "name_en": "Meydan-e Ketab",
+      "latitude": 35.77730678107591,
+      "longitude": 51.35548756724749,
+      "lines": [
+        7
+      ],
+      "address": "سعادت آباد، میدان کتاب",
+      "facilities": {
+        "elevator": false,
+        "escalator": null,
+        "wheelchair": null,
+        "toilet": true,
+        "parking": null,
+        "bicycle_parking": false
+      },
+      "entrances": null,
+      "photos": null,
+      "upstream_disabled": false,
+      "field_sources": {
+        "elevator": "elevator",
+        "toilet": "wc",
+        "bicycle_parking": "bicycleParking"
+      },
+      "source_id": "metro-upstream",
+      "source_url": "https://github.com/mostafa-kheibary/tehran-metro-data/blob/28090ddc1f93e1ff381187d53fa837fe49996d34/data/stations.json",
+      "license": "ODbL-1.0",
+      "verified": false,
+      "verification_status": "community_dataset_not_field_verified",
+      "observed_at": null,
+      "retrieved_on": "2026-12-03"
+    }
+  ]
+}

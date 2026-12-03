@@ -1,0 +1,449 @@
+{
+ "version": 2,
+ "_readme": "برای افزودن/حذف/ویرایش محتوا فقط همین فایل را تغییر دهید. فقط محتوای رایگان و فقط پلتفرم‌های طاقچه، فیدیبو و کتابراه. زمان‌ها (minutes/unit) به دقیقه و تخمینی‌اند. اگر url خالی باشد، دکمه کاربر را به جست‌وجوی همان عنوان در سایت پلتفرم می‌برد. freeUrl در هر پلتفرم، صفحه‌ی رایگان‌های آن پلتفرم به تفکیک دسته است. cover اختیاری است (آدرس تصویر).",
+ "categories": [
+  {
+   "id": "audiobook",
+   "label": "کتاب صوتی",
+   "color": "#F7B538"
+  },
+  {
+   "id": "book",
+   "label": "کتاب",
+   "color": "#3D8BFD"
+  },
+  {
+   "id": "podcast",
+   "label": "پادکست",
+   "color": "#F277B0"
+  }
+ ],
+ "platforms": [
+  {
+   "id": "taaghche",
+   "name": "طاقچه",
+   "home": "https://taaghche.com",
+   "searchUrl": "https://taaghche.com/search/{q}",
+   "categories": [
+    "audiobook",
+    "book",
+    "podcast"
+   ],
+   "freeUrl": {
+    "all": "https://taaghche.com/category/%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B5%D9%88%D8%AA%DB%8C-%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86",
+    "audiobook": "https://taaghche.com/category/%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B5%D9%88%D8%AA%DB%8C-%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86",
+    "book": "https://taaghche.com/category/%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86",
+    "podcast": "https://taaghche.com/landing/%D9%BE%D8%A7%D8%AF%DA%A9%D8%B3%D8%AA"
+   }
+  },
+  {
+   "id": "fidibo",
+   "name": "فیدیبو",
+   "home": "https://fidibo.com",
+   "searchUrl": "https://fidibo.com/search?q={q}",
+   "categories": [
+    "audiobook",
+    "book",
+    "podcast"
+   ],
+   "freeUrl": {
+    "all": "https://fidibo.com/page/FreeBook",
+    "audiobook": "https://fidibo.com/audiobooks/freebooks",
+    "book": "https://fidibo.com/page/FreeBook"
+   }
+  },
+  {
+   "id": "ketabrah",
+   "name": "کتابراه",
+   "home": "https://www.ketabrah.ir",
+   "searchUrl": "https://www.ketabrah.ir/search?q={q}",
+   "categories": [
+    "audiobook",
+    "book"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "a1",
+   "category": "audiobook",
+   "platform": "taaghche",
+   "free": true,
+   "title": "شعر زندگی",
+   "author": "هوشنگ ابتهاج (سایه)",
+   "desc": "شعر معروف «سایه» با صدای رضا عمرانی و راضیه هاشمی؛ کوتاه و دلنشین.",
+   "minutes": 6,
+   "tags": [
+    "شعر"
+   ],
+   "url": "https://taaghche.com/book/67072/%D8%B4%D8%B9%D8%B1-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C"
+  },
+  {
+   "id": "a2",
+   "category": "audiobook",
+   "platform": "taaghche",
+   "free": true,
+   "title": "علی کوچیکه",
+   "author": "فروغ فرخزاد",
+   "desc": "شعر روایی و عامیانه‌ی فروغ، با صدای رضا عمرانی.",
+   "minutes": 5,
+   "tags": [
+    "شعر"
+   ],
+   "url": "https://taaghche.com/book/29312/%D8%B9%D9%84%DB%8C-%DA%A9%D9%88%DA%86%DB%8C%DA%A9%D9%87"
+  },
+  {
+   "id": "a3",
+   "category": "audiobook",
+   "platform": "taaghche",
+   "free": true,
+   "title": "یک روز انتظار",
+   "author": "ارنست همینگوی",
+   "desc": "داستان کوتاهی از همینگوی با صدای میلاد تمدن.",
+   "minutes": 20,
+   "tags": [
+    "داستان کوتاه"
+   ],
+   "url": "https://taaghche.com/book/39689/%DB%8C%DA%A9-%D8%B1%D9%88%D8%B2-%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1"
+  },
+  {
+   "id": "a4",
+   "category": "audiobook",
+   "platform": "taaghche",
+   "free": true,
+   "title": "زندگینامه لری پیج، موسس گوگل",
+   "author": null,
+   "desc": "نگاهی به زندگی و مسیر موفقیت یکی از بنیان‌گذاران گوگل.",
+   "minutes": 30,
+   "tags": [
+    "زندگینامه"
+   ],
+   "url": "https://taaghche.com/book/25494/%D8%B2%D9%86%D8%AF%DA%AF%DB%8C%D9%86%D8%A7%D9%85%D9%87-%D9%84%D8%B1%DB%8C-%D9%BE%DB%8C%D8%AC-%D9%85%D9%88%D8%B3%D8%B3-%D8%A8%D8%B1%D9%86%D8%AF-%DA%AF%D9%88%DA%AF%D9%84"
+  },
+  {
+   "id": "a5",
+   "category": "audiobook",
+   "platform": "taaghche",
+   "free": true,
+   "title": "خسرو و شیرین",
+   "author": "نظامی گنجوی",
+   "desc": "منظومه‌ی عاشقانه‌ی نظامی با صدای رضا عمرانی.",
+   "minutes": 60,
+   "unit": 20,
+   "unitLabel": "هر بخش",
+   "tags": [
+    "شعر",
+    "کلاسیک"
+   ],
+   "url": "https://taaghche.com/audiobook/33911/%D8%AE%D8%B3%D8%B1%D9%88-%D9%88-%D8%B4%DB%8C%D8%B1%DB%8C%D9%86"
+  },
+  {
+   "id": "a6",
+   "category": "audiobook",
+   "platform": "fidibo",
+   "free": true,
+   "title": "گیله مرد",
+   "author": "بزرگ علوی",
+   "desc": "داستان کوتاه و ماندگار بزرگ علوی؛ از پرشنونده‌ترین صوتی‌های رایگان فیدیبو.",
+   "minutes": 40,
+   "tags": [
+    "داستان",
+    "ادبیات فارسی"
+   ]
+  },
+  {
+   "id": "a7",
+   "category": "audiobook",
+   "platform": "fidibo",
+   "free": true,
+   "title": "داستان‌های عامیانه صادق هدایت",
+   "author": "صادق هدایت",
+   "desc": "قصه‌های عامیانه‌ی گردآوری‌شده‌ی هدایت.",
+   "minutes": 60,
+   "unit": 20,
+   "unitLabel": "هر بخش",
+   "tags": [
+    "داستان"
+   ]
+  },
+  {
+   "id": "a8",
+   "category": "audiobook",
+   "platform": "fidibo",
+   "free": true,
+   "title": "گرامافون: قصه‌ی مینا و پلنگ",
+   "author": null,
+   "desc": "روایتی صوتی و شنیدنی از مجموعه‌ی «گرامافون».",
+   "minutes": 45,
+   "tags": [
+    "داستان",
+    "مجموعه صوتی"
+   ],
+   "query": "گرامافون قصه مینا و پلنگ"
+  },
+  {
+   "id": "b1",
+   "category": "book",
+   "platform": "fidibo",
+   "free": true,
+   "title": "The Count of Monte Cristo",
+   "author": "Alexandre Dumas",
+   "desc": "نسخه‌ی رایگان انگلیسی؛ مناسب تمرین مطالعه‌ی زبان.",
+   "minutes": 1500,
+   "unit": 20,
+   "unitLabel": "مطالعه‌ی هر فصل",
+   "tags": [
+    "رمان",
+    "انگلیسی"
+   ],
+   "url": "https://fidibo.com/book/236-%DA%A9%D8%AA%D8%A7%D8%A8-the-count-monte-cristo"
+  },
+  {
+   "id": "b2",
+   "category": "book",
+   "platform": "fidibo",
+   "free": true,
+   "title": "The Last of the Mohicans",
+   "author": "James Fenimore Cooper",
+   "desc": "نسخه‌ی رایگان انگلیسی از رمان کلاسیک کوپر.",
+   "minutes": 600,
+   "unit": 20,
+   "unitLabel": "مطالعه‌ی هر فصل",
+   "tags": [
+    "رمان",
+    "انگلیسی"
+   ],
+   "url": "https://fidibo.com/book/715-%DA%A9%D8%AA%D8%A7%D8%A8-the-last-mohicans"
+  },
+  {
+   "id": "b3",
+   "category": "book",
+   "platform": "taaghche",
+   "free": true,
+   "title": "کتاب‌های رایگان طاقچه",
+   "author": null,
+   "desc": "هزاران کتاب الکترونیکی رایگان؛ از داستان تا موفقیت و شعر.",
+   "minutes": 15,
+   "unit": 15,
+   "unitLabel": "مرور",
+   "tags": [
+    "مرور رایگان‌ها"
+   ],
+   "url": "https://taaghche.com/category/%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86"
+  },
+  {
+   "id": "b4",
+   "category": "book",
+   "platform": "fidibo",
+   "free": true,
+   "title": "کتاب‌های رایگان فیدیبو",
+   "author": null,
+   "desc": "مجموعه‌ی کتاب‌های متنی و صوتی رایگان فیدیبو.",
+   "minutes": 15,
+   "unit": 15,
+   "unitLabel": "مرور",
+   "tags": [
+    "مرور رایگان‌ها"
+   ],
+   "url": "https://fidibo.com/page/FreeBook"
+  },
+  {
+   "id": "b5",
+   "category": "book",
+   "platform": "ketabrah",
+   "free": true,
+   "title": "کتاب‌های رایگان کتابراه",
+   "author": null,
+   "desc": "جست‌وجوی کتاب‌های رایگان در کتابراه.",
+   "minutes": 15,
+   "unit": 15,
+   "unitLabel": "مرور",
+   "tags": [
+    "مرور رایگان‌ها"
+   ],
+   "query": "رایگان"
+  },
+  {
+   "id": "p1",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "رادیو راه؛ قسمت اول: عشق",
+   "author": "مجتبی شکوری",
+   "desc": "گفت‌وگویی درباره‌ی عشق، دلبستگی و رنج‌های جهان، همراه با معرفی کتاب.",
+   "minutes": 65,
+   "unit": 65,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "روانشناسی"
+   ],
+   "url": "https://taaghche.com/audiobook/103687/%D8%B1%D8%A7%D8%AF%DB%8C%D9%88-%D8%B1%D8%A7%D9%87-%D9%81%D8%B5%D9%84-%D8%A7%D9%88%D9%84%D8%8C-%D9%82%D8%B3%D9%85%D8%AA-%D8%A7%D9%88%D9%84-%D8%B9%D8%B4%D9%82"
+  },
+  {
+   "id": "p2",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "کتابگرد ۱۵؛ جادی میرمیرانی",
+   "author": "محسن پوررمضانی",
+   "desc": "گپی صمیمی درباره‌ی کتاب، برنامه‌نویسی و کتاب‌خوانی.",
+   "minutes": 60,
+   "unit": 60,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "کتاب",
+    "گفت‌وگو"
+   ],
+   "url": "https://taaghche.com/audiobook/99286/%DA%A9%D8%AA%D8%A7%D8%A8%DA%AF%D8%B1%D8%AF-%DB%B1%DB%B5-%D8%AC%D8%A7%D8%AF%DB%8C-%D9%85%DB%8C%D8%B1%D9%85%DB%8C%D8%B1%D8%A7%D9%86%DB%8C"
+  },
+  {
+   "id": "p3",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "کتابگرد ۳۹؛ عالیه عطایی",
+   "author": "محسن پوررمضانی",
+   "desc": "گفت‌وگو با نویسنده درباره‌ی مرز، هویت و کتاب.",
+   "minutes": 60,
+   "unit": 60,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "ادبیات",
+    "گفت‌وگو"
+   ],
+   "url": "https://taaghche.com/audiobook/121782/%DA%A9%D8%AA%D8%A7%D8%A8%DA%AF%D8%B1%D8%AF-%DB%B3%DB%B9-%D8%B9%D8%A7%D9%84%DB%8C%D9%87-%D8%B9%D8%B7%D8%A7%DB%8C%DB%8C"
+  },
+  {
+   "id": "p4",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "رادیو رو طاقچه؛ ممنوعه",
+   "author": "مرضیه صادقی",
+   "desc": "پادکست کوتاه و طنزآمیز درباره‌ی کتاب‌های ممنوعه‌ی ایران و جهان.",
+   "minutes": 10,
+   "unit": 10,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "کتاب",
+    "طنز"
+   ],
+   "url": "https://taaghche.com/audiobook/70071/%D8%B1%D8%A7%D8%AF%DB%8C%D9%88-%D8%B1%D9%88-%D8%B7%D8%A7%D9%82%DA%86%D9%87%D8%9B-%D9%85%D9%85%D9%86%D9%88%D8%B9%D9%87"
+  },
+  {
+   "id": "p5",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "پادکست شنیدستان",
+   "author": "مجله‌ی ناداستان",
+   "desc": "روایت‌های کوتاه و ناداستان، با صدای خود نویسنده‌ها.",
+   "minutes": 15,
+   "unit": 15,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "ناداستان"
+   ],
+   "url": "https://taaghche.com/filter?filter-collection=5656&filter-target=0&order=1"
+  },
+  {
+   "id": "p6",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "پادکست رادیو ری‌را",
+   "author": null,
+   "desc": "هر اپیزود یک مقاله‌ی جالب ترجمه‌شده، از روان‌شناسی تا سینما.",
+   "minutes": 20,
+   "unit": 20,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "مقاله",
+    "فرهنگ"
+   ],
+   "url": "https://taaghche.com/filter?filter-label=6056&filter-target=0&order=1"
+  },
+  {
+   "id": "p7",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "پادکست رادیو تراژدی",
+   "author": null,
+   "desc": "روایت زندگی شخصیت‌های تأثیرگذار، هر اپیزود یک داستان.",
+   "minutes": 25,
+   "unit": 25,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "داستان زندگی"
+   ],
+   "url": "https://taaghche.com/filter?filter-label=6560&filter-target=0&order=1"
+  },
+  {
+   "id": "p8",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "پادکست خواب‌گرد",
+   "author": "رادیو خواب‌گرد",
+   "desc": "نمایش‌های صوتی زیبا و شنیدنی.",
+   "minutes": 30,
+   "unit": 30,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "نمایش صوتی"
+   ],
+   "url": "https://taaghche.com/filter?filter-label=6522&filter-target=0&order=1"
+  },
+  {
+   "id": "p9",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "پادکست چوق الف",
+   "author": "نشر چشمه",
+   "desc": "گپ درباره‌ی آثار نویسندگان معاصر ایران و جهان.",
+   "minutes": 40,
+   "unit": 40,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "ادبیات"
+   ],
+   "url": "https://taaghche.com/filter?filter-label=9910&filter-target=0&order=1"
+  },
+  {
+   "id": "p10",
+   "category": "podcast",
+   "platform": "taaghche",
+   "free": true,
+   "title": "پادکست پنارت",
+   "author": null,
+   "desc": "پادکست طنز فوتبالی درباره‌ی جام جهانی و تیم‌های ملی.",
+   "minutes": 45,
+   "unit": 45,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "طنز",
+    "ورزش"
+   ],
+   "url": "https://taaghche.com/filter?filter-label=9967&filter-target=0&order=1"
+  },
+  {
+   "id": "p11",
+   "category": "podcast",
+   "platform": "fidibo",
+   "free": true,
+   "title": "پادکست فردوسی‌خوانی",
+   "author": "امیر خادم",
+   "desc": "خوانش شاهنامه در قالب پادکست.",
+   "minutes": 20,
+   "unit": 20,
+   "unitLabel": "هر اپیزود",
+   "tags": [
+    "شاهنامه",
+    "ادبیات"
+   ],
+   "query": "فردوسی خوانی"
+  }
+ ]
+}

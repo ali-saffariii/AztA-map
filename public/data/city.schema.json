@@ -1,0 +1,409 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "AztA city data (schema 2)",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "name",
+  "lang",
+  "center",
+  "metro",
+  "brt"
+ ],
+ "properties": {
+  "schema": {
+   "const": 2
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "lang": {
+   "type": "string"
+  },
+  "center": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "[lon, lat]"
+  },
+  "zoom": {
+   "type": "number"
+  },
+  "declination": {
+   "type": "number",
+   "description": "انحراف مغناطیسی به درجه (شرقی مثبت)"
+  },
+  "bounds": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 4,
+   "maxItems": 4,
+   "description": "[w,s,e,n]"
+  },
+  "offline": {
+   "type": "object",
+   "properties": {
+    "bbox": {
+     "type": "array"
+    },
+    "maxZoom": {
+     "type": "integer"
+    },
+    "label": {
+     "type": "string"
+    }
+   }
+  },
+  "files": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "metro": {
+   "type": "object",
+   "required": [
+    "lines",
+    "stations",
+    "edges"
+   ],
+   "properties": {
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "color"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^M[0-9]+$"
+       },
+       "color": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+       }
+      }
+     }
+    },
+    "stations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "n",
+       "lat",
+       "lon",
+       "lines"
+      ],
+      "properties": {
+       "n": {
+        "type": "string"
+       },
+       "en": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "lat": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+       },
+       "lon": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180
+       },
+       "lines": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 1
+       },
+       "facilities": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "elevator": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "escalator": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "wheelchair": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "toilet": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "parking": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "bicycle_parking": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        },
+        "additionalProperties": false
+       },
+       "entrances": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "maxItems": 40,
+        "items": {
+         "type": "object",
+         "required": [
+          "lat",
+          "lon"
+         ],
+         "properties": {
+          "n": {
+           "type": "string",
+           "maxLength": 80
+          },
+          "lat": {
+           "type": "number",
+           "minimum": -90,
+           "maximum": 90
+          },
+          "lon": {
+           "type": "number",
+           "minimum": -180,
+           "maximum": 180
+          },
+          "osm_id": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "source_url": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "pattern": "^https://",
+           "maxLength": 300
+          },
+          "wheelchair": {
+           "enum": [
+            "yes",
+            "no",
+            "limited",
+            null
+           ]
+          },
+          "assignment_verified": {
+           "type": "boolean"
+          },
+          "distance_m": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
+        }
+       },
+       "photos": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "maxItems": 8,
+        "items": {
+         "type": "string",
+         "pattern": "^(https://|img/)[^\\s\"<>]+$",
+         "maxLength": 300
+        }
+       },
+       "facilitiesMeta": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "status": {
+          "enum": [
+           "reported_unverified",
+           "verified"
+          ]
+         },
+         "verified": {
+          "type": "boolean"
+         },
+         "source": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "source_url": {
+          "type": "string",
+          "pattern": "^https://",
+          "maxLength": 400
+         },
+         "license": {
+          "type": "string",
+          "maxLength": 40
+         },
+         "retrieved_on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         },
+         "upstream_disabled": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "status",
+         "verified"
+        ]
+       }
+      }
+     }
+    },
+    "edges": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "description": "اندیس‌های ایستگاه"
+    }
+   }
+  },
+  "brt": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "n",
+     "c",
+     "s"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "n": {
+      "type": "string"
+     },
+     "c": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+     },
+     "s": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "array",
+       "minItems": 3
+      }
+     }
+    }
+   }
+  },
+  "provenance": {
+   "type": "object"
+  },
+  "services": {
+   "type": "object",
+   "properties": {
+    "street": {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "enum": [
+        "valhalla",
+        "osrm"
+       ]
+      },
+      "url": {
+       "type": "string",
+       "pattern": "^https?://"
+      },
+      "urls": {
+       "type": "object",
+       "properties": {
+        "walk": {
+         "type": "string",
+         "pattern": "^https?://"
+        },
+        "bike": {
+         "type": "string",
+         "pattern": "^https?://"
+        }
+       }
+      },
+      "profile": {
+       "type": "string"
+      },
+      "timeoutMs": {
+       "type": "integer"
+      }
+     }
+    },
+    "geocoder": {
+     "type": "object",
+     "required": [
+      "url"
+     ],
+     "properties": {
+      "url": {
+       "type": "string",
+       "pattern": "^https?://"
+      },
+      "timeoutMs": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  }
+ }
+}

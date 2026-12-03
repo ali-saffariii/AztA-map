@@ -1,0 +1,474 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AztA API",
+    "version": "0.6.0",
+    "description": "حمل‌ونقل شهری. زمان‌های مسیر برآوردی‌اند. مقدار null در امکانات ایستگاه یعنی نامعلوم."
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {
+      "Point": {
+        "type": "object",
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "سلامت",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/cities/{id}/lines": {
+      "get": {
+        "summary": "خطوط مترو و BRT",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/cities/{id}/stations": {
+      "get": {
+        "summary": "ایستگاه‌های مترو",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/stations/nearby": {
+      "get": {
+        "summary": "نزدیک‌ترین ایستگاه‌ها",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/places/search": {
+      "get": {
+        "summary": "جست‌وجوی ایستگاه",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/route": {
+      "post": {
+        "summary": "مسیریابی چندوجهی",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "enum": [
+                      "metro",
+                      "brt",
+                      "bus",
+                      "combined",
+                      "walk",
+                      "bike"
+                    ]
+                  },
+                  "criteria": {
+                    "enum": [
+                      "fastest",
+                      "fewest_transfers",
+                      "least_walk"
+                    ]
+                  },
+                  "from": {
+                    "$ref": "#/components/schemas/Point"
+                  },
+                  "to": {
+                    "$ref": "#/components/schemas/Point"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/{id}/facilities": {
+      "get": {
+        "summary": "امکانات ایستگاه (تأییدنشده)",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/v1/cities/{id}": {
+      "put": {
+        "summary": "جایگزینی داده‌ی شهر با اعتبارسنجی و نسخه‌بندی (فقط ادمین)",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/v1/cities/{id}/versions": {
+      "get": {
+        "summary": "فهرست نسخه‌ها (فقط ادمین)",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/v1/cities/{id}/diff": {
+      "get": {
+        "summary": "تفاوت با نسخه‌ی قبلی (فقط ادمین)",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/v1/cities/{id}/rollback": {
+      "post": {
+        "summary": "بازگشت به نسخه (فقط ادمین)",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "موفق"
+          },
+          "401": {
+            "description": "کلید نامعتبر"
+          },
+          "404": {
+            "description": "یافت نشد"
+          },
+          "429": {
+            "description": "سقف نرخ درخواست"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "appId": "ir.azta.app",
+  "appName": "AztA",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" },
+  "plugins": { "Geolocation": {} }
+}
