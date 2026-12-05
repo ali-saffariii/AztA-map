@@ -1,17 +1,17 @@
 {
   "name": "azta",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 8765",
-    "test": "node tests/router.test.js && node tests/city.test.js && node tests/geometry.test.js && node tests/prefs.test.js && node tests/street.test.js && node tests/geocode.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py",
+    "test": "node tests/router.test.js && node tests/city.test.js && node tests/geometry.test.js && node tests/prefs.test.js && node tests/street.test.js && node tests/elevation.test.js && node tests/geocode.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py",
     "audit": "npm audit --omit=dev",
     "build:test": "vite build --mode test --outDir dist-test",
     "test:browser": "vite build --mode test --outDir dist-test && python3 tests/run_browser_tests.py",
     "start:server": "node server/app.cjs",
-    "test:unit": "node tests/router.test.js && node tests/city.test.js && node tests/geometry.test.js && node tests/prefs.test.js && node tests/street.test.js && node tests/geocode.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py"
+    "test:unit": "node tests/router.test.js && node tests/city.test.js && node tests/geometry.test.js && node tests/prefs.test.js && node tests/street.test.js && node tests/elevation.test.js && node tests/geocode.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py"
   },
   "dependencies": {
     "@fastify/rate-limit": "^11.3.0",

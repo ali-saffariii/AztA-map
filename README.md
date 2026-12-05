@@ -1,11 +1,11 @@
 # AztA
 
-اپ وب/PWA فارسی (RTL) برای مسیریابی حمل‌ونقل عمومی شهری — فعلاً تهران: **مترو، BRT، اتوبوس، پیاده و دوچرخه**، با حالت سفر گام‌به‌گام، AR، راهنمای صوتی فارسی، آفلاین و پنل ادمین/API.
+اپ وب/PWA فارسی (RTL) برای مسیریابی حمل‌ونقل عمومی شهری — فعلاً تهران: **مترو، BRT، اتوبوس، ماشین، پیاده و دوچرخه**، با حالت سفر گام‌به‌گام، AR، آفلاین و پنل ادمین/API.
 
-> *English:* a Persian (RTL) PWA for urban public-transport routing (Tehran: metro, BRT, bus, walk, bike) with turn-by-turn journey mode, AR, voice guidance, offline maps and an admin/API server. City data lives in a single JSON file, so adding a city needs no code change.
+> *English:* a Persian (RTL) PWA for urban public-transport routing (Tehran: metro, BRT, bus, walk, bike) with turn-by-turn journey mode, AR, offline maps and an admin/API server. City data lives in a single JSON file, so adding a city needs no code change.
 
 ## وضعیت
-نسخه‌ی کاری (`0.10`)؛ **همه‌ی زمان‌ها برآوردی‌اند** و در رابط «تخمینی» برچسب می‌خورند (جدول زمانی رسمی در دسترس نیست). امکانات ایستگاه‌ها از منبع باز و **تأییدنشده** است و مسیر ویلچر فعال نیست. فهرست کامل کمبودهای داده: [`docs/DATA-QUALITY.md`](docs/DATA-QUALITY.md) و [`docs/HANDOFF-ASSETS.md`](docs/HANDOFF-ASSETS.md). AR، GPS، قطب‌نما و صدای فارسی فقط با مرورگر headless تست شده‌اند؛ تست روی گوشی واقعی انجام نشده است.
+نسخه‌ی کاری (`0.11`)؛ **همه‌ی زمان‌ها برآوردی‌اند** و در رابط «تخمینی» برچسب می‌خورند (جدول زمانی رسمی در دسترس نیست). امکانات ایستگاه‌ها از منبع باز و **تأییدنشده** است و مسیر ویلچر فعال نیست. فهرست کامل کمبودهای داده: [`docs/DATA-QUALITY.md`](docs/DATA-QUALITY.md) و [`docs/HANDOFF-ASSETS.md`](docs/HANDOFF-ASSETS.md). AR، GPS و قطب‌نما فقط با مرورگر headless تست شده‌اند؛ تست روی گوشی واقعی انجام نشده است.
 
 ## اجرا
 نیازمند Node ≥ 20.

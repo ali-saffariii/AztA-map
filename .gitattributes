@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pbf binary
+public/data/*.json linguist-generated=true
+data-src/** linguist-vendored=true

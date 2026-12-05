@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-test/
+.env
+.env.*
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# نسخه‌های ساخته‌شده‌ی پنل ادمین و لاگ مصرف API (در زمان اجرا ساخته می‌شوند)
+public/data/.versions/
+*.usage.jsonl
+playwright-report/
+test-results/
