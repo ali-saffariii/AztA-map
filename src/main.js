@@ -7,7 +7,6 @@ import maplibregl from 'maplibre-gl';
 import rtlPlugin from './vendor/mapbox-gl-rtl-text.min.js?url';
 import '../engine/router.js';
 import '../engine/city.js';
-import '../engine/elevation.js';
 import '../engine/street.js';
 import '../engine/geocode.js';
 import './vintage.js';

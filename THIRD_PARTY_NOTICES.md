@@ -11,7 +11,7 @@
 
 ## سرویس‌های بیرونی (در زمان اجرا، رایگان و با استفاده‌ی منصفانه)
 - نقشه‌ی پایه: [OpenFreeMap](https://openfreemap.org) با داده‌ی © OpenMapTiles و © OpenStreetMap contributors.
-- مسیر پیاده/دوچرخه/ماشین: سرویس عمومی FOSSGIS (`routing.openstreetmap.de`)؛ ارتفاع برای مسیر دوچرخه: کاشی‌های Terrarium روی AWS (Mapzen/Tilezen و منابع DEM؛ انتساب: [Terrain Tiles sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md))؛ جست‌وجوی آدرس: [Photon](https://photon.komoot.io) (Komoot).
+- مسیر پیاده/دوچرخه: سرویس عمومی FOSSGIS (`routing.openstreetmap.de`)؛ جست‌وجوی آدرس: [Photon](https://photon.komoot.io) (Komoot).
 - برای تولید انبوه یا تجاری باید جایگزین (سرور خودمیزبان یا قرارداد) شود؛ فقط بخش `services` در داده‌ی شهر تغییر می‌کند.
 
 ## نرم‌افزار و فونت
