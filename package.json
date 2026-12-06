@@ -1,19 +1,31 @@
 {
   "name": "azta",
-  "version": "0.1.0",
+  "version": "0.11.0",
   "private": true,
-  "description": "AztA — نقشه و مسیریاب چندوجهی تهران (مترو، BRT، اتوبوس، پیاده، دوچرخه)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "test": "node tests/router.test.js"
+    "preview": "vite preview --port 8765",
+    "test": "node tests/router.test.js && node tests/city.test.js && node tests/geometry.test.js && node tests/prefs.test.js && node tests/street.test.js && node tests/elevation.test.js && node tests/geocode.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py",
+    "audit": "npm audit --omit=dev",
+    "build:test": "vite build --mode test --outDir dist-test",
+    "test:browser": "vite build --mode test --outDir dist-test && python3 tests/run_browser_tests.py",
+    "start:server": "node server/app.cjs",
+    "test:unit": "node tests/router.test.js && node tests/city.test.js && node tests/geometry.test.js && node tests/prefs.test.js && node tests/street.test.js && node tests/elevation.test.js && node tests/geocode.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py"
   },
   "dependencies": {
-    "maplibre-gl": "^4.7.1",
-    "vazirmatn": "^33.0.3"
+    "@fastify/rate-limit": "^11.3.0",
+    "ajv": "^8.20.0",
+    "fastify": "^5.12.8",
+    "maplibre-gl": "^5.24.1",
+    "vazirmatn": "33.0.3"
   },
   "devDependencies": {
-    "vite": "^5.4.0"
+    "vite": "^5.4.11"
+  },
+  "description": "AztA — اپ وب/PWA مسیریابی حمل‌ونقل عمومی شهری (فارسی، RTL): مترو، BRT، اتوبوس، پیاده، دوچرخه",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
   }
 }
