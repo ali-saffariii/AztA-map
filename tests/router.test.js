@@ -99,3 +99,14 @@ t('bus lines are one-way (cannot ride against direction)', () => {
   assert(R.route(nt, far(35.80), far(35.70), { mode: 'bus' }) === null, 'reverse must not');
 });
 console.log('\n' + n + ' tests passed');
+
+/* مبدأ دور از ایستگاه: شعاع خودکار بزرگ می‌شود و پیاده‌روی تا ایستگاه گزارش می‌شود */
+(function () {
+  var R = require('../engine/router.js'), d = require('../public/data/tehran.json'), assert = require('assert');
+  var net = R.buildNetwork(d, null), far = { lat: 35.84, lon: 51.43 }, to = { lat: 35.65259, lon: 51.3733 };
+  var a = R.alternatives(net, far, to, { mode: 'metro' });
+  assert(a.length >= 1 && a[0].longAccess === true && a[0].access && a[0].access.min > 30);
+  var near = R.alternatives(net, { lat: 35.69101, lon: 51.46792 }, to, { mode: 'metro' });
+  assert(near.length >= 1 && !near[0].longAccess);
+  console.log('router access ok');
+})();

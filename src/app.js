@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),nf=n=>Math.round(n).toLocaleString('fa-IR')
 const C=CITYD.C;
 const Ic=(p,w=22)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const IC={loc:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',swp:'<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',lay:'<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',nav:'<path d="M12 2l7 19-7-4-7 4 7-19z"/>',cmp:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
+const IC={walk:'<circle cx="13" cy="4.5" r="2"/><path d="M9 21l2-6 3 1 1 5M11 15l-1-4 3-2 3 3 3 1M10 11l-3 3"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l2 8M13 5h3"/>',car:'<path d="M4 17v-4l2-5.2A2 2 0 018 6.5h8a2 2 0 011.9 1.3L20 13v4M3 13h18"/><path d="M4 17h2v2H4zM18 17h2v2h-2z"/><circle cx="7.5" cy="15" r=".5"/><circle cx="16.5" cy="15" r=".5"/>',metro:'<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 12h14M9 21l2-3M15 21l-2-3"/><circle cx="9" cy="15" r=".7"/><circle cx="15" cy="15" r=".7"/>',bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 21v-3M17 21v-3"/><circle cx="8" cy="14.5" r=".7"/><circle cx="16" cy="14.5" r=".7"/>',brt:'<rect x="3" y="5" width="18" height="11" rx="3"/><path d="M3 11h18M7 19h.01M17 19h.01M8 5V3M16 5V3"/>',multi:'<path d="M4 7h9M4 17h9M13 7l7 5-7 5"/>',play:'<path d="M7 4.5v15l12-7.5-12-7.5z"/>',home:'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',up:'<path d="M5 15l7-7 7 7"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',ar:'<path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',turn:'<path d="M12 20V8M6 14l6-6 6 6"/>',stop:'<path d="M6 6l12 12M18 6L6 18"/>',loc:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',swp:'<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',lay:'<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',nav:'<path d="M12 2l7 19-7-4-7 4 7-19z"/>',cmp:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
 $('#gps').innerHTML=Ic(IC.loc,20);const tb=(id,ic,l)=>{$(id).innerHTML=Ic(ic,20)+'<span>'+l+'</span>'};tb('#fol',IC.nav,'دنبال کردن');tb('#ofl',IC.dl,'نقشه آفلاین');tb('#cmp',IC.cmp,'جهت شمال');tb('#aut','<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>','تمام‌صفحه خودکار: روشن');
 /* ---------- گراف ---------- */
 const nm=i=>ST[i][0],adj=ST.map(()=>[]);ED.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
@@ -25,7 +25,7 @@ const tcount=async()=>{const d=await db;return d?new Promise(r=>{const q=d.trans
 let TPL=localStorage.getItem('tpl'),tplP=null,tplFail=0,tileWarned=false;
 /* قالب آدرس کاشی؛ هم‌زمان یک درخواست بیشتر نیست و پس از شکست ۳۰ ثانیه دوباره تلاش نمی‌شود (جلوگیری از سیل درخواست و خطای تکراری) */
 async function tpl(){if(TPL)return TPL;if(Date.now()-tplFail<30000)return null;
- if(!tplP)tplP=(async()=>{try{const r=await fetch('https://tiles.openfreemap.org/planet');if(!r.ok)throw new Error('HTTP '+r.status);TPL=(await r.json()).tiles[0];localStorage.setItem('tpl',TPL);tplFail=0}catch{tplFail=Date.now();if(!tileWarned){tileWarned=true;try{toast('نقشه بارگذاری نشد؛ اتصال اینترنت را بررسی کنید. نقشه‌ی ذخیره‌شده‌ی آفلاین نمایش داده می‌شود.')}catch{}}}tplP=null;return TPL})();
+ if(!tplP)tplP=(async()=>{try{const r=await fetch('https://tiles.openfreemap.org/planet');if(!r.ok)throw new Error('HTTP '+r.status);TPL=(await r.json()).tiles[0];localStorage.setItem('tpl',TPL);tplFail=0}catch{tplFail=Date.now();if(!tileWarned){tileWarned=true;try{toast('اتصال اینترنت برقرار نیست')}catch{}}}tplP=null;return TPL})();
  return tplP}
 addEventListener('online',()=>{tplFail=0;tileWarned=false;try{const src=map.getSource('o');src&&src.reload&&src.reload()}catch{}});
 tpl();
@@ -49,24 +49,24 @@ const stFeats=ST.map((s,i)=>({type:'Feature',id:i,properties:{i,ic:s[3].length>1
 const FC=f=>({type:'FeatureCollection',features:f});
 let tapForce=null,OP=null,DP=null;const TAPMAX=5000;
 let O=null,D=null,J=null,ride=false,rp=0,sel=null,viewK='top',focusM=false,me=null;
-map.on('load',()=>{
+map.on('load',()=>{ if(map.getSource('ml'))return;
  map.addSource('ml',{type:'geojson',data:FC(lineFeats)});map.addSource('sts',{type:'geojson',data:FC(stFeats)});map.addSource('rt',{type:'geojson',data:FC([])});map.addSource('pn',{type:'geojson',data:FC([])});map.addSource('acc',{type:'geojson',data:FC([])});map.addSource('pp',{type:'geojson',data:FC([])});
  const wf=(a,b,c)=>['interpolate',['linear'],['zoom'],9,a,13,b,16,c],of=k=>['interpolate',['linear'],['zoom'],10,['*',['get','o'],2*k],16,['*',['get','o'],10*k]];
  map.addLayer({id:'mc',type:'line',source:'ml',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0B1020','line-width':wf(5,8,12),'line-offset':of(1)}});
  map.addLayer({id:'mm',type:'line',source:'ml',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':wf(2,5,9),'line-offset':of(1)}});
  map.addLayer({id:'rg',type:'line',source:'rt',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-opacity':.28,'line-width':wf(11,14,18)}});
  map.addLayer({id:'rl',type:'line',source:'rt',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':wf(4,7,11)}});
- map.addLayer({id:'ac',type:'fill',source:'acc',paint:{'fill-color':'#4DA3FF','fill-opacity':.16}});
+ map.addLayer({id:'ac',type:'fill',source:'acc',paint:{'fill-color':'#D9A441','fill-opacity':.16}});
  map.addLayer({id:'sc',type:'circle',source:'sts',paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,['case',['==',['get','ic'],1],3,1.8],14,['case',['==',['get','ic'],1],8,5.5],17,['case',['==',['get','ic'],1],12,8]],'circle-color':'#fff','circle-stroke-color':'#0B1020','circle-stroke-width':['interpolate',['linear'],['zoom'],9,1,15,3]}});
  map.addLayer({id:'ppl',type:'line',source:'pp',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round'},paint:{'line-color':['get','c'],'line-width':2.5,'line-dasharray':[1.5,1.5]}});
  map.addLayer({id:'ppp',type:'circle',source:'pp',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,4,15,7],'circle-color':['get','c'],'circle-stroke-color':'#fff','circle-stroke-width':2}});
- map.addLayer({id:'pnl',type:'circle',source:'pn',paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,6,15,13],'circle-color':['get','c'],'circle-stroke-color':'#fff','circle-stroke-width':3}});
+ map.addLayer({id:'pnl',type:'circle',source:'pn',paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,6,15,13],'circle-color':['get','c'],'circle-stroke-color':'#2B2119','circle-stroke-width':3}});
  map.addLayer({id:'hit',type:'circle',source:'sts',paint:{'circle-radius':18,'circle-opacity':0}});
  updLabels();map.on('moveend',updLabels);
  
  map.on('mouseenter','hit',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','hit',()=>map.getCanvas().style.cursor='');
  map.on('click',e=>{drawer(false);if(lpFired){lpFired=false;return}mapTap(e.lngLat,e.point)});
-map.on('rotate',()=>$('#cmp svg').style.transform=`rotate(${-map.getBearing()}deg)`);
+map.on('rotate',()=>{const r=`rotate(${-map.getBearing()}deg)`;$('#cmp svg').style.transform=r;const rs=$('#rose svg');if(rs)rs.style.transform=r});
  map.on('dragstart',()=>{if(fol){fol=0;fb()}});
  map.on('moveend',()=>{const p=map.getPitch(),b=((map.getBearing()%90)+90)%90,k=p<8?'top':(p>38&&p<62&&Math.abs(b-45)<14)?'iso':'d3';viewK=k;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x.dataset.v===k))});
  map.on('error',e=>{const m=(e&&e.error&&e.error.message)||'';if(!/tile|fetch|offline|Failed|abort/i.test(m))console.warn(m)});
@@ -87,6 +87,8 @@ $('#cmp').onclick=()=>map.easeTo({bearing:0,duration:500});
 const nz=s=>s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u200c\s]/g,'').toLowerCase();
 const IDX=ST.map((s,i)=>[nz(s[0]),i]),pill=$('#fb'),sh=$('#sheet');let autoHide=true,mvT=null,prevSS=null,mode='d',ds=null,lastShow=0,ss='peek',H=0,cy=0,supp=false;
 const hap=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
+/* اگر سرور کاشی در دسترس نباشد MapLibre ممکن است هرگز «load» نفرستد؛ لایه‌های خودِ برنامه (مترو، مسیر) نباید به آن وابسته باشند */
+const loadFallback=()=>{if(!map.getSource('ml')&&map.isStyleLoaded())map.fire('load')};setTimeout(loadFallback,2500);setTimeout(loadFallback,6000);map.on('styledata',()=>{if(!map.getSource('ml')&&map.isStyleLoaded())setTimeout(loadFallback,1500)});
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
 $('#clr').innerHTML=Ic(IC.x,18);
 function setMode(m){mode=m;tapForce=m;pill.placeholder=m==='o'?'ایستگاه مبدأ را جستجو کنید':'کجا می‌روید؟';pill.value=m==='o'?'':(D!=null?nm(D):'');pill.focus()}
@@ -116,12 +118,12 @@ function mapTap(ll,pt){
   pick(i,role,p);
   toast((role==='o'?'مبدأ: ':'مقصد: ')+nm(i)+(p?' · '+dtxt(dd)+' فاصله':''))}
 /* ---------- مسیر ---------- */
-function plan(){ride=false;J=null;window.Companion&&Companion.hidePopup();rp=0;if(D!=null&&O==null&&me){O=nearest();toast('مبدأ: '+nm(O)+' (نزدیک‌ترین به شما)')}
+function plan(){ride=false;J=null;window.Companion&&Companion.hidePopup();rp=0;if(D!=null&&O==null&&me){O=nearest();OP={lo:me.lo,la:me.la};toast('مبدأ: موقعیت شما · مسیریاب بهترین ایستگاه را انتخاب می‌کند')}
  ;
  const g=[];
  mmCompute(g);map.setPaintProperty('mm','line-opacity',mmAlt.length?.3:1);paintPins();navBar();show();snap('peek');}
 function paintPins(){const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
-  [[O,'#5EEAD4',OP],[D,'#FF7A8A',DP],[sel,'#ffffff',null]].forEach(([i,c,p])=>{if(i==null)return;f.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[ST[i][2],ST[i][1]]}});
+  [[O,'#D9A441',OP],[D,'#A7402B',DP],[sel,'#ffffff',null]].forEach(([i,c,p])=>{if(i==null)return;f.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[ST[i][2],ST[i][1]]}});
    if(p){pp.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[p.lo,p.la]}},{type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:[[p.lo,p.la],[ST[i][2],ST[i][1]]]}})}});
   map.getSource('pn')&&map.getSource('pn').setData(FC(f));map.getSource('pp')&&map.getSource('pp').setData(FC(pp))}
 /* ---------- پنل ---------- */
@@ -131,20 +133,21 @@ const dm=i=>me?hav(me.la,me.lo,ST[i][1],ST[i][2]):0;
 const nearest=()=>ST.reduce((m,_,i)=>dm(i)<dm(m)?i:m,0);
 const DN=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'],dname=b=>DN[Math.round(b/45)%8];
 const brg=(a,b,c,d)=>(Math.atan2((d-b)*Math.cos(a*Math.PI/180),c-a)*180/Math.PI+360)%360;
-function crowdHtml(){const n=new Date,h=n.getHours(),f=n.getDay()===5;return`<div class="st" style="margin-top:12px">شلوغی مترو در طول امروز (تخمینی)</div><div class="bars">${CW.map((_,k)=>`<i class="${k===h?'c':''}" style="height:${Math.max(6,crowdAt(k,f))}%"></i>`).join('')}</div><div class="ax"><span>۰</span><span>۶</span><span>۱۲</span><span>۱۸</span><span>۲۳</span></div>`}
+function crowdHtml(){const n=new Date,h=n.getHours(),f=n.getDay()===5;return`<div class="st" style="margin-top:12px">شلوغی امروز</div><div class="bars">${CW.map((_,k)=>`<i class="${k===h?'c':''}" style="height:${Math.max(6,crowdAt(k,f))}%"></i>`).join('')}</div><div class="ax"><span>۰</span><span>۶</span><span>۱۲</span><span>۱۸</span><span>۲۳</span></div>`}
 function statusIn(){if(!me)return'موقعیت شما هنوز فعال نیست';return`<b>دقت ${nf(me.acc)} متر</b>${me.hdg!=null?' · رو به <b>'+dname(me.hdg)+'</b>':dev.R?'':' · جهت‌یاب فعال نیست'} · ${me.spd>1?'در حرکت، '+nf(me.spd*3.6)+' کیلومتر بر ساعت':'ایستاده'}`}
 function show(){if(ds&&ds.m)return;const sc=$('#sc'),sT=sc.scrollTop,now=new Date;lastShow=performance.now();
- let hd=`<div id="grab"></div><div class="st" id="stt">${statusIn()}</div>`,bd='';
- if(ride&&J){hd+=`<div class="od" style="margin-bottom:6px"><small>${J.pts[rp].kind==='stop'?'ایستگاه فعلی':'نقطه‌ی فعلی'}</small><b>${esc(J.pts[rp].n)}</b></div>`;bd=jHtml()}
+ let hd=`<div id="grab"></div><div class="st" id="stt" hidden>${statusIn()}</div>`,bd='';
+ if(ride&&J){bd=jHtml()}
  else if(mmOn()){const m=mmHtml();hd+=m[0];bd=m[1]}
  else if(mtS){const m=mtHtml();hd+=m[0];bd=m[1]}
- else if(D!=null||O!=null){hd+=`<div class="rt"><button class="od" id="eo"><small>از</small><b>${O!=null?esc(nm(O)):'انتخاب کنید'}</b></button><button class="od" id="ed"><small>به</small><b>${D!=null?esc(nm(D)):'انتخاب کنید'}</b></button></div><div class="st">${O!=null?'مقصد را جستجو کنید، یا هرجای نقشه را لمس کنید.':'مبدأ را انتخاب کنید، هرجای نقشه را لمس کنید، یا موقعیت خود را فعال کنید.'}</div>${me?'':'<button class="btn s" id="en" style="margin-bottom:8px">فعال‌سازی موقعیت</button>'}`;bd=crowdHtml()}
- else if(sel!=null){const i=sel;hd+=`<div class="od" data-n="${i}"><b style="font-size:17px;white-space:normal">${esc(nm(i))}</b><div style="display:flex;gap:6px;margin:6px 0">${ST[i][3].map(lchip).join('')}</div><small>${me?dtxt(dm(i))+' از شما، '+dname(brg(me.la,me.lo,ST[i][1],ST[i][2]))+' · حدود '+nf(Math.max(1,dm(i)/80))+' دقیقه پیاده':'برای دیدن فاصله، موقعیت را فعال کنید'}</small><small style="margin-top:4px">برای مبدأ به راست و برای مقصد به چپ بکشید</small></div>`;bd=`<div class="row" style="margin-top:8px"><button class="btn s" id="so">مبدأ</button><button class="btn s" id="sd" style="background:var(--ac);color:var(--ac2)">مقصد</button></div>`+schedHtml(i)+crowdHtml()}
- else{const h1=hw(1,now);hd+=`<h3>AztA</h3><div class="st">${h1?'فاصله‌ی قطارها در این ساعت حدود <b>'+nf(h1)+' دقیقه</b>':'خارج از ساعت سرویس'} · ${nf(ST.length)} ایستگاه، ۷ خط</div><div class="st"><b>برای شروع:</b> هرجای نقشه را لمس کنید تا مبدأ ثبت شود، سپس مقصد را لمس کنید.</div>`;
-  if(me)bd='<div class="st">نزدیک‌ترین ایستگاه‌ها (برای مبدأ به راست، برای مقصد به چپ بکشید)</div>'+ST.map((_,i)=>i).sort((a,b)=>dm(a)-dm(b)).slice(0,4).map(i=>`<button class="sg" data-n="${i}">${ST[i][3].map(lchip).join('')}<span>${esc(nm(i))}</span><small>${dtxt(dm(i))}</small></button>`).join('');
+ else if(D!=null||O!=null){hd+=`<div class="rt2"><div class="pts" aria-hidden="true"><i class="dot"></i><i class="ln"></i><i class="dot b"></i></div><div class="names"><button class="nm ${O==null?'ph':''}" id="eo" aria-label="مبدأ">${O!=null?esc(nm(O)):'مبدأ را انتخاب کنید'}</button><button class="nm ${D==null?'ph':''}" id="ed" aria-label="مقصد">${D!=null?esc(nm(D)):'مقصد را انتخاب کنید'}</button></div></div>${me?'':`<button class="btn s loc" id="en">${Ic(IC.loc,18)}<span>موقعیت من</span></button>`}`;bd=''}
+ else if(sel!=null){const i=sel;hd+=`<div class="stn" data-n="${i}"><div class="ttl"><b>${esc(nm(i))}</b><div class="lns">${ST[i][3].map(lchip).join('')}</div></div>${me?`<small>${Ic(IC.walk,14)}${dtxt(dm(i))} · ${nf(Math.max(1,Math.round(dm(i)/80)))} دقیقه</small>`:''}</div><div class="acts"><button class="btn s" id="so">${Ic(IC.flag,18)}<span>مبدأ</span></button><button class="btn go" id="sd">${Ic(IC.nav,18)}<span>مقصد</span></button></div>`;bd=schedHtml(i)+crowdHtml()}
+ else{hd+=`<div class="homeh"><b>AztA</b></div>`;
+  if(me)bd='<div class="sec">نزدیک شما</div>'+ST.map((_,i)=>i).sort((a,b)=>dm(a)-dm(b)).slice(0,4).map(i=>`<button class="sg" data-n="${i}">${ST[i][3].map(lchip).join('')}<span>${esc(nm(i))}</span><small>${dtxt(dm(i))}</small></button>`).join('');
+  else bd=`<button class="btn s loc" id="en">${Ic(IC.loc,18)}<span>موقعیت من</span></button>`;
   bd+=crowdHtml()}
- if(!ride&&!mtS&&O!=null&&D!=null)hd+=mmChips();$('#hd').innerHTML=hd;sc.innerHTML=bd;sc.scrollTop=sT;
- const b=(id,f)=>{const e=$(id);if(e)e.onclick=f};b('#go',startRide);b('#mtgo',mtPlan);b('#mtx',()=>{mtClear();show()});b('#arb2',openAR);b('#eo',()=>setMode('o'));b('#ed',()=>setMode('d'));b('#sw2',()=>{[O,D]=[D,O];[OP,DP]=[DP,OP];pill.value=nm(D);plan()});b('#en',()=>{startLoc(true);toast('در حال دریافت موقعیت…')});b('#so',()=>pick(sel,'o'));b('#sd',()=>pick(sel,'d'));
+ if(!ride&&!mtS&&O!=null&&D!=null&&!mmOn())hd+=mmChips();$('#hd').innerHTML=hd;sc.innerHTML=bd;sc.scrollTop=sT;
+ const b=(id,f)=>{const e=$(id);if(e)e.onclick=f};b('#go',startRide);b('#mtgo',mtPlan);b('#mtx',()=>{mtClear();show()});b('#arb2',openAR);b('#eo',()=>setMode('o'));b('#ed',()=>setMode('d'));b('#sw2',()=>{[O,D]=[D,O];[OP,DP]=[DP,OP];pill.value=nm(D);plan()});b('#en',()=>{startLoc(true)});b('#so',()=>pick(sel,'o'));b('#sd',()=>pick(sel,'d'));
  if(ss==='peek')setY(snaps().peek,true)}
 $('#sc').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k&&ride){rp=+k.dataset.k;show();focusRp();return}const n=e.target.closest('[data-n]');if(n)selectSt(+n.dataset.n)});
 /* ---------- حرکات پنل ---------- */
@@ -158,7 +161,7 @@ sh.addEventListener('pointerdown',e=>{prevSS=null;clearTimeout(mvT);document.bod
 sh.addEventListener('pointermove',e=>{if(!ds)return;const dx=e.clientX-ds.x,dy=e.clientY-ds.y;
  if(!ds.m){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(ds.el&&Math.abs(dx)>Math.abs(dy))ds.m='x';else if(ss!=='full'||ds.hd)ds.m='y';else{ds=null;return}try{sh.setPointerCapture(ds.id)}catch{}}
  if(ds.m==='y'){const dt=e.timeStamp-ds.lt;if(dt>0)ds.v=(e.clientY-ds.ly)/dt;ds.ly=e.clientY;ds.lt=e.timeStamp;setY(ds.y0-dy,false)}
- else{ds.el.style.transform=`translateX(${dx}px)`;ds.el.dataset.lab=Math.abs(dx)>20?(dx>0?'مبدأ':'مقصد'):'';ds.el.dataset.side=dx>0?'r':'l';ds.el.style.background=Math.abs(dx)>70?(dx>0?'#5EEAD433':'#FF7A8A33'):''}});
+ else{ds.el.style.transform=`translateX(${dx}px)`;ds.el.dataset.lab=Math.abs(dx)>20?(dx>0?'مبدأ':'مقصد'):'';ds.el.dataset.side=dx>0?'r':'l';ds.el.style.background=Math.abs(dx)>70?(dx>0?'#D9A44133':'#A7402B33'):''}});
 const endDrag=e=>{if(!ds)return;const d=ds;ds=null;if(!d.m)return;supp=true;setTimeout(()=>supp=false,60);
  if(d.m==='y'){const O3=['min','peek','half','full'],S=snaps();let k;if(Math.abs(d.v)>.45)k=O3[Math.max(0,Math.min(3,O3.indexOf(ss)+(d.v<0?1:-1)))];else k=O3.reduce((m,x)=>Math.abs(S[x]-cy)<Math.abs(S[m]-cy)?x:m,'peek');snap(k)}
  else{const dx=e.clientX-d.x,el=d.el;el.style.transform='';el.style.background='';delete el.dataset.lab;if(Math.abs(dx)>80)pick(+el.dataset.n,dx>0?'o':'d')}};
@@ -171,10 +174,10 @@ const lpStart=e=>{lpClear();if(e.originalEvent&&e.originalEvent.touches&&e.origi
   lpFired=true;setTimeout(()=>lpFired=false,800);hap(30);pick(i,'d')},520)};
 map.on('mousedown',lpStart);map.on('touchstart',lpStart);['mouseup','touchend','touchcancel','move','zoomstart','rotatestart','pitchstart'].forEach(v=>map.on(v,lpClear));
 /* ---------- مسیریابی چندوجهی (AztaRouter) ---------- */
-const MMN={metro:'مترو',brt:'BRT',bus:'اتوبوس',combined:'ترکیبی',walk:'پیاده',bike:'دوچرخه'},MCN={fastest:'سریع‌ترین',fewest_transfers:'کم‌تعویض',least_walk:'کم‌پیاده‌روی'};
-let mmMode='metro',mmAlt=[],mmI=0,mmNetC=null;const mmBrtC={};
+const MMN={combined:'ترکیبی',metro:'مترو',bus:'اتوبوس',brt:'BRT',car:'ماشین',bike:'دوچرخه',walk:'پیاده'},MMI={combined:'multi',metro:'metro',bus:'bus',brt:'brt',car:'car',bike:'bike',walk:'walk'},MCN={fastest:'سریع‌ترین',fewest_transfers:'کم‌تعویض',least_walk:'کم‌پیاده‌روی'};
+let mmMode='combined',mmAlt=[],mmI=0,mmNetC=null;const mmBrtC={};
 try{const s=localStorage.getItem('pm');if(MMN[s])mmMode=s}catch{}
-setTimeout(()=>{if(mmMode==='bus'||mmMode==='combined')ensureBus()},0);
+
 const mmBid=(r,i)=>'B'+((r.n.match(/BRT (\d+)/)||[0,i])[1]);
 function mmNet(){if(mmNetC)return mmNetC;if(!window.AztaRouter)return null;const br=BRT.map((r,i)=>({n:r.n,c:r.c,s:r.s,id:mmBid(r,i)}));br.forEach(r=>mmBrtC[r.id]=r.c);mmNetC=AztaRouter.buildNetwork({metro:{stations:ST,edges:ED},brt:br},busData);return mmNetC}
 /* داده‌ی اتوبوس (≈۳۷۰KB) فقط وقتی لازم شود بارگذاری می‌شود: حالت «اتوبوس» یا «ترکیبی» */
@@ -183,8 +186,8 @@ function ensureBus(){if(busState!=='idle')return;const u=window.CITYD&&CITYD.dat
  fetch(u,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(b=>{busData=AztaCity.validateBus(b);busState='ok';mmNetC=null;if(mmOn()&&(mmMode==='bus'||mmMode==='combined'))plan();else if(mmMode==='bus')show()}).catch(e=>{console.warn('bus',e);busState='error';if(mmMode==='bus')show()})}
 const mmPt=(i,p)=>p?{lat:p.la,lon:p.lo}:{lat:ST[i][1],lon:ST[i][2]};
 const mmOn=()=>O!=null&&D!=null&&O!==D;
-const mmColor=l=>l.type==='metro'?C[+l.line.slice(1)]:l.type==='brt'?(mmBrtC[l.line]||'#E5484D'):l.type==='bus'?'#F5A524':'#34C38F';
-function mmCompute(g){const rt=map.getSource('rt'),rw=map.getSource('rtw');mmAlt=[];mmI=0;
+const mmColor=l=>l.type==='metro'?C[+l.line.slice(1)]:l.type==='brt'?(mmBrtC[l.line]||'#A7402B'):l.type==='bus'?'#F5A524':'#B09A6E';
+function mmCompute(g){if(mmOn()&&(mmMode==='bus'||mmMode==='combined'))ensureBus();const rt=map.getSource('rt'),rw=map.getSource('rtw');mmAlt=[];mmI=0;
  if(!mmOn()){rt&&rt.setData(FC(g));rw&&rw.setData(FC([]));return}
  const net=mmNet();if(net){try{mmAlt=AztaRouter.alternatives(net,mmPt(O,OP),mmPt(D,DP),{mode:mmMode})}catch(e){console.warn(e)}if(mmAlt.length&&O!=null&&D!=null&&O!==D&&window.AztaPrefs_ui)AztaPrefs_ui.record(O,D)}
  mmDraw(true);window.AztaStreetRefine&&AztaStreetRefine()}
@@ -195,21 +198,34 @@ function mmDraw(fit){const rt=map.getSource('rt'),rw=map.getSource('rtw');if(!rt
   const f={type:'Feature',properties:{c:mmColor(l)},geometry:{type:'LineString',coordinates:co}};(l.type==='walk'?W:A).push(f)});
  rt.setData(FC(A));rw.setData(FC(W));
  if(fit&&bb)map.fitBounds(bb,{padding:{top:110,left:40,right:40,bottom:snaps().peek+30},maxZoom:15,duration:900})}
-function mmHtml(){const top=`<div class="rt"><button class="od" id="eo"><small>از</small><b>${esc(nm(O))}</b></button><button class="ib" id="sw2">${Ic(IC.swp,18)}</button><button class="od" id="ed"><small>به</small><b>${esc(nm(D))}</b></button></div>`;
- if(!mmNet())return[top+'<div class="st">موتور مسیریابی بارگذاری نشد (فایل engine/router.js).</div>',''];
+function mmHtml(){
+ const top=`<div class="rt2"><div class="pts" aria-hidden="true"><i class="dot"></i><i class="ln"></i><i class="dot b"></i></div><div class="names"><button class="nm" id="eo" aria-label="مبدأ">${esc(nm(O))}</button><button class="nm" id="ed" aria-label="مقصد">${esc(nm(D))}</button></div><button class="ib" id="sw2" aria-label="جابه‌جایی مبدأ و مقصد">${Ic(IC.swp,18)}</button></div>${mmChips()}`;
+ if(!mmNet())return[top+'<div class="empty">'+Ic(IC.stop,22)+'<span>مسیریاب بارگذاری نشد</span></div>',''];
  const r=mmAlt[mmI];
- if(!r&&mmMode==='bus'&&busState!=='ok')return[top+`<div class="st">${busState==='error'?'داده‌ی اتوبوس بارگذاری نشد؛ اتصال را بررسی کنید.':busState==='none'?'برای این شهر داده‌ی اتوبوس ثبت نشده است.':'در حال بارگذاری داده‌ی اتوبوس…'}</div>`,''];
- if(!r)return[top+`<div class="st">با «${MMN[mmMode]}» مسیری پیدا نشد. مبدأ یا مقصد بیش از ۱٫۲ کیلومتر از ایستگاه‌ها فاصله دارد یا به هم متصل نیستند؛ وسیله‌ی دیگری را امتحان کنید.</div>`,''];
- const solo=r.mode==='walk'||r.mode==='bike',arr=new Date(Date.now()+r.totalMin*6e4);
- let hd=top+`<div class="kps"><div class="kp"><b>${nf(Math.round(r.totalMin))}</b><span>دقیقه</span></div>`+(solo?`<div class="kp"><b>${dtxt(r.distanceM)}</b><span>مسافت</span></div>`:`<div class="kp"><b>${dtxt(r.walkM)}</b><span>پیاده‌روی</span></div><div class="kp"><b>${nf(r.transfers)}</b><span>تعویض</span></div>`)+`<div class="kp"><b>${arr.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</b><span>رسیدن</span></div></div>`;
- if(mmAlt.length>1)hd+=`<div class="kps" style="margin-top:6px">`+mmAlt.map((a,k)=>`<button class="kp" data-alt="${k}" style="${k===mmI?'background:var(--ac);color:var(--ac2)':''}"><b>${nf(Math.round(a.totalMin))} د</b><span style="font-size:11px">${MCN[a.criteria]}</span></button>`).join('')+`</div>`;
- let bd=r.legs.map(l=>{const col=mmColor(l),ch=l.type==='walk'||l.type==='bike'?`<span class="ch" style="background:${col==='#34C38F'?col:'#4DA3FF'};padding:0 9px">${l.type==='bike'?'دوچرخه':'پیاده'}</span>`:l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${col};padding:0 9px">${l.type==='bus'?'اتوبوس '+nf(+l.code):'BRT '+nf(+l.line.slice(1))}</span>`;
-  const tx=l.type==='metro'||l.type==='brt'||l.type==='bus'?`${nf(l.stops.length-1)} ایستگاه · ${nf(Math.max(1,Math.round(l.min)))} دقیقه · انتظار حدود ${nf(l.wait)} دقیقه`:`${dtxt(l.m)} · حدود ${nf(Math.max(1,Math.round(l.min)))} دقیقه`;
-  const st=l.stops?l.stops.map(s=>`<div class="stp" style="--c:${col}"><i></i>${esc(s)}</div>`).join(''):'';
-  return`<div class="leg"><div class="hd">${ch}<span>${tx}</span></div>${st}</div>`}).join('')+`<div class="st">زمان‌ها برآوردی‌اند: فاصله‌ی هوایی، سرعت ثابت و انتظار ثابت${solo?'؛ مسیر پیاده/دوچرخه هنوز روی خیابان واقعی نیست (خط مستقیم × ۱٫۳)':''}.</div>`;
- hd+=`<button class="btn" id="go">شروع مسیر</button>`+(window.Companion?Companion.html(Math.round(r.totalMin)):'');bd=`<button class="btn s" id="arb2" style="margin-bottom:6px">راهنمای AR تا ابتدای مسیر</button>`+bd;
+ if(!r&&mmMode==='bus'&&busState!=='ok')return[top+`<div class="empty">${busState==='loading'||busState==='idle'?'<i class="spin"></i>':Ic(IC.stop,22)}<span>${busState==='error'?'داده‌ی اتوبوس بارگذاری نشد':busState==='none'?'اتوبوس برای این شهر ثبت نشده':'در حال بارگذاری'}</span></div>`,''];
+ if(!r){let why='وسیله‌ی دیگری را امتحان کنید';
+  if(['metro','brt','bus'].includes(mmMode)&&window.AztaRouter){const n=mmNet(),a=n&&AztaRouter.nearestStop(n,mmPt(O,OP),mmMode),b=n&&AztaRouter.nearestStop(n,mmPt(D,DP),mmMode);
+   if(a&&b)why=`نزدیک‌ترین ایستگاه به مبدأ: ${esc(a.name)} (${dtxt(a.m)}) · به مقصد: ${esc(b.name)} (${dtxt(b.m)}). اگر فاصله زیاد است یا دو ایستگاه به هم وصل نیستند، حالت «ترکیبی» یا «پیاده» را امتحان کنید.`}
+  return[top+`<div class="empty">${Ic(IC.stop,22)}<span>با ${MMN[mmMode]} مسیری پیدا نشد</span><small>${why}</small><div class="acts"><button class="btn" data-pm="combined">ترکیبی</button><button class="btn" data-pm="walk">پیاده</button></div></div>`,'']}
+ const solo=r.mode==='walk'||r.mode==='bike'||r.mode==='car',arr=new Date(Date.now()+r.totalMin*6e4),mins=Math.max(1,Math.round(r.totalMin));
+ const meta=[`<span>${Ic(IC.clock,14)}${arr.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</span>`,`<span>${dtxt(r.distanceM)}</span>`];
+ if(!solo&&r.transfers)meta.push(`<span>${nf(r.transfers)} تعویض</span>`);
+ if(r.ascent!=null)meta.push(`<span>${Ic(IC.up,14)}${nf(r.ascent)} متر</span>`);
+ const seq=r.legs.map(l=>{const t=Math.max(1,Math.round(l.min+(l.wait||0)));const c=mmColor(l);return`<span class="sq" style="--c:${c}">${l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${l.type==='walk'||l.type==='bike'||l.type==='car'?'var(--f2)':c};${l.type==='walk'||l.type==='bike'||l.type==='car'?'color:var(--tx)':''}">${Ic(IC[l.type==='brt'?'brt':l.type],14)}${l.type==='bus'?nf(+l.code):l.type==='brt'?nf(+l.line.slice(1)):''}</span>`}<small>${nf(t)}</small></span>`}).join('<i class="gt">›</i>');
+ let hd=top+`<div class="sum" role="status" aria-label="مدت مسیر تقریبی"><div class="big"><small>≈</small><b>${nf(mins)}</b><span>دقیقه</span></div><div class="meta">${meta.join('')}</div></div><div class="seq" aria-hidden="true">${seq}</div>`;
+  const hm=t=>new Date(t).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}),wk=x=>nf(Math.max(1,Math.round(x.min)));
+  if(r.access){const t0=Date.now()+r.access.min*6e4;hd+=`<div class="acc" role="note">${Ic(IC.walk,16)}<span>پیاده تا ایستگاه <b>${esc(r.access.station)}</b>: ${wk(r.access)} دقیقه (${dtxt(r.access.m)}) · حدود ساعت ${hm(t0)} به ایستگاه می‌رسید</span></div>`}
+  if(r.egress)hd+=`<div class="acc" role="note">${Ic(IC.walk,16)}<span>از ایستگاه <b>${esc(r.egress.station)}</b> تا مقصد: ${wk(r.egress)} دقیقه پیاده (${dtxt(r.egress.m)})</span></div>`;
+  if(r.longAccess)hd+=`<div class="acc warn" role="note"><span>ایستگاه از شما دور است؛ برای فاصله‌ی کم شاید «دوچرخه» یا «ماشین» به‌صرفه‌تر باشد.</span></div>`;
+ if(mmAlt.length>1)hd+=`<div class="alts">`+mmAlt.map((a,k)=>`<button data-alt="${k}" class="${k===mmI?'on':''}" aria-label="${MCN[a.criteria]}"><b>${nf(Math.round(a.totalMin))}</b><span>${MCN[a.criteria]}</span></button>`).join('')+`</div>`;
+ hd+=`<div class="acts"><button class="btn go" id="go">${Ic(IC.play,18)}<span>شروع</span></button><button class="ib sq2" id="arb2" aria-label="راهنمای واقعیت افزوده">${Ic(IC.ar,22)}</button></div>`+(window.Companion?Companion.html(mins):'');
+ const bd=r.legs.map(l=>{const col=mmColor(l),tr=l.stops,tm=nf(Math.max(1,Math.round(l.min)));
+  const ico=l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${l.type==='walk'||l.type==='bike'||l.type==='car'?'var(--f2)':col};${l.type==='walk'||l.type==='bike'||l.type==='car'?'color:var(--tx)':''}">${Ic(IC[l.type==='brt'?'brt':l.type],14)}${l.type==='bus'?nf(+l.code):l.type==='brt'?nf(+l.line.slice(1)):''}</span>`;
+  const sub=tr?`${nf(l.stops.length-1)} ایستگاه`:dtxt(l.m);
+  const head=`<span class="lg">${ico}<b>${esc(l.to==='مقصد'?nm(D):l.to)}</b></span><span class="lm">${sub} · ${tm} د</span>`;
+  return tr?`<details class="leg"><summary>${head}</summary>${l.stops.map(x=>`<div class="stp" style="--c:${col}"><i></i>${esc(x)}</div>`).join('')}</details>`:`<div class="leg"><div class="sm">${head}</div></div>`}).join('');
  return[hd,bd]}
-const mmChips=()=>`<div class="chips" style="margin:6px 0 0;grid-template-columns:repeat(6,1fr)">${Object.keys(MMN).map(k=>`<button data-pm="${k}" class="${k===mmMode?'on':''}" style="padding:8px 2px;font-size:11.5px">${MMN[k]}</button>`).join('')}</div>`;
+const mmChips=()=>`<div class="modes" role="tablist" aria-label="وسیله">${Object.keys(MMN).map(k=>`<button role="tab" aria-selected="${k===mmMode}" aria-label="${MMN[k]}" data-pm="${k}" class="${k===mmMode?'on':''}">${Ic(IC[MMI[k]],20)}<span>${MMN[k]}</span></button>`).join('')}</div>`;
 function mmSync(){document.querySelectorAll('#pmd [data-pm]').forEach(b=>b.classList.toggle('on',b.dataset.pm===mmMode))}
 function mmSet(k){if(!MMN[k]||k===mmMode)return;mmMode=k;if(k==='bus'||k==='combined')ensureBus();try{localStorage.setItem('pm',k)}catch{}hap(8);mmSync();if(O!=null&&D!=null)plan();else show()}
 $('#pmd').innerHTML=Object.keys(MMN).map(k=>`<button data-pm="${k}">${MMN[k]}</button>`).join('');mmSync();
@@ -217,12 +233,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b
 /* ---------- حالت سفر ---------- */
 /* ---------- حالت سفر یکپارچه (مترو، BRT، ترکیبی، پیاده، دوچرخه) ---------- */
 /* J = {pts:[{n,la,lo,kind,leg,c}], legs:[{type,line,color,s,e,from,to,min,m,wait,coords,exact}]}؛ rp = اندیس نقطه‌ی فعلی در pts */
-let voiceOn=false,lastSpoken='',offRoute=false,offN=0;
-try{voiceOn=localStorage.getItem('voice')==='1'}catch{}
+let offRoute=false,offN=0;
 const jNear=(a,b)=>hav(a.la,a.lo,b.la,b.lo)<45;
 const jTr=L=>L.type==='metro'||L.type==='brt'||L.type==='bus';
-const jLine=L=>L.type==='metro'?'خط '+nf(+L.line.slice(1)):L.type==='brt'?'BRT '+nf(+L.line.slice(1)):L.type==='bus'?'اتوبوس '+nf(+L.code):L.type==='bike'?'دوچرخه':'پیاده';
-const jChip=L=>L.type==='metro'?lchip(+L.line.slice(1)):`<span class="ch" style="background:${L.type==='walk'||L.type==='bike'?'#4DA3FF':L.color};padding:0 9px">${L.type==='walk'?'پیاده':L.type==='bike'?'دوچرخه':jLine(L)}</span>`;
+const jLine=L=>L.type==='metro'?'خط '+nf(+L.line.slice(1)):L.type==='brt'?'BRT '+nf(+L.line.slice(1)):L.type==='bus'?'اتوبوس '+nf(+L.code):L.type==='bike'?'دوچرخه':L.type==='car'?'ماشین':'پیاده';
+const jChip=L=>L.type==='metro'?lchip(+L.line.slice(1)):`<span class="ch" style="background:${L.type==='walk'||L.type==='bike'?'#B09A6E':L.color};padding:0 9px">${L.type==='walk'?'پیاده':L.type==='bike'?'دوچرخه':jLine(L)}</span>`;
 function jBuild(r){
   const pts=[],legs=[],f=r.legs[0].coords[0];
   pts.push({n:'مبدأ',la:f[1],lo:f[0],kind:'origin',leg:0});
@@ -231,39 +246,36 @@ function jBuild(r){
       if(k===0){const p=pts[pts.length-1];if(jNear(p,q)){p.n=n;p.kind='stop';return}}
       pts.push(q)})}
     else{const e=c[c.length-1],dest=l.to==='مقصد';pts.push({n:l.to,la:e[1],lo:e[0],kind:dest?'dest':'stop',leg:li})}
-    legs.push({type:l.type,line:l.line,code:l.code,color:mmColor(l),s,e:pts.length-1,from:l.from,to:l.to,min:l.min,m:l.m,wait:l.wait||0,coords:c,
+    legs.push({type:l.type,line:l.line,code:l.code,color:mmColor(l),s,e:pts.length-1,from:l.from,to:l.to,min:l.min,m:l.m,wait:l.wait||0,coords:c,steps:l.steps,
       exact:jTr(l)?l.type==='brt':!r.estimated});/* مسیر پیاده/دوچرخه فقط با گراف خیابان دقیق است */
   });
   pts.forEach(p=>{p.c=legs[Math.min(p.leg,legs.length-1)].color});
   return{pts,legs,totalMin:r.totalMin,distanceM:r.distanceM,estimated:!!r.estimated}}
 const jLegIdx=()=>J?J.legs.findIndex(L=>rp<L.e):-1;
 function jLeft(){const k=jLegIdx();if(k<0)return 0;let t=0;J.legs.forEach((L,i)=>{if(i<k)return;const f=i===k&&L.e>L.s?(rp-L.s)/(L.e-L.s):0;t+=(L.min+(i===k&&rp>L.s?0:L.wait))*(1-f)});return Math.max(0,Math.round(t))}
-function jMsg(){const k=jLegIdx();if(k<0)return['به مقصد رسیدید','سفر خوشی داشته باشید'];
+const MODF={left:'به چپ بپیچید','slight left':'کمی به چپ بپیچید','sharp left':'تند به چپ بپیچید',right:'به راست بپیچید','slight right':'کمی به راست بپیچید','sharp right':'تند به راست بپیچید',straight:'مستقیم بروید',uturn:'دور بزنید'};
+function stepFa(s){const t=s.type,m=s.mod||'';if(t==='arrive')return'به مقصد می‌رسید';if(t==='depart')return'حرکت کنید';if(/roundabout|rotary/.test(t))return'وارد میدان شوید';if(t==='merge')return'به مسیر ملحق شوید';if(t==='fork'||t==='on ramp'||t==='off ramp')return(m.includes('left')?'سمت چپ':'سمت راست')+' بمانید';return MODF[m]||'مستقیم بروید'}
+function alongP(c,lo,la){const k=Math.cos(la*Math.PI/180);let acc=0,best=1e12,bs=0;for(let i=1;i<c.length;i++){const ax=c[i-1][0]*111320*k,ay=c[i-1][1]*110540,bx=c[i][0]*111320*k,by=c[i][1]*110540,dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy,l=Math.sqrt(l2),X=lo*111320*k,Y=la*110540;let t=l2?((X-ax)*dx+(Y-ay)*dy)/l2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(X-(ax+t*dx),Y-(ay+t*dy));if(d<best){best=d;bs=acc+t*l}acc+=l}return bs}
+function nextStep(L){if(!L.steps||!me)return null;const sm=alongP(L.coords,me.lo,me.la);for(const st of L.steps){if(st.type==='depart')continue;if(st.s==null)st.s=alongP(L.coords,st.loc[0],st.loc[1]);if(st.s>sm+6)return{st,dist:st.s-sm}}return null}
+function jMsg(){const k=jLegIdx();if(k<0)return['به مقصد رسیدید',''];
   const L=J.legs[k],left=L.e-rp,P=J.pts[L.e],end=P.n;
-  if(!jTr(L)){const d=me?hav(me.la,me.lo,P.la,P.lo):L.m;return[(L.type==='bike'?'با دوچرخه':'پیاده')+' تا '+end,dtxt(d)+' مانده']}
-  if(rp===L.s)return['در ایستگاه '+J.pts[rp].n+' سوار '+jLine(L)+' شوید','تا ایستگاه '+end+' · '+nf(left)+' ایستگاه'];
+  if(!jTr(L)&&me&&L.steps&&L.steps.length){const ns=nextStep(L);if(ns)return[stepFa(ns.st)+(ns.st.name?' · '+ns.st.name:''),'پس از '+dtxt(ns.dist)+' · '+(L.type==='car'?'رانندگی':L.type==='bike'?'دوچرخه‌سواری':'پیاده‌روی')+' تا '+end]}
+  if(!jTr(L)){const d=me?hav(me.la,me.lo,P.la,P.lo):L.m;return[(L.type==='bike'?'دوچرخه‌سواری':L.type==='car'?'رانندگی':'پیاده‌روی')+' تا '+end,dtxt(d)]}
+  if(rp===L.s)return['سوار '+jLine(L)+' شوید',J.pts[rp].n+' ← '+end];
   if(left===1)return['ایستگاه بعد پیاده شوید',end];
-  return[nf(left)+' ایستگاه تا '+end,'در '+(L.type==='brt'||L.type==='bus'?'اتوبوس':'قطار')+' بمانید · '+jLine(L)]}
-function jHtml(){return J.legs.map((L,li)=>{const tr=jTr(L);
-  const hd=`<div class="leg"><div class="hd">${jChip(L)}<span>${tr?(li?'تعویض و سوار شوید':'سوار شوید')+' · تا '+esc(L.to):(L.type==='bike'?'با دوچرخه':'پیاده')+' تا '+esc(L.to)+' · '+dtxt(L.m)}</span></div>`;
+  return[nf(left)+' ایستگاه تا '+end,jLine(L)]}
+function jHtml(){return J.legs.map((L,li)=>{const tr=jTr(L),solo=L.type==='walk'||L.type==='bike'||L.type==='car';
+  const ico=L.type==='metro'?lchip(+L.line.slice(1)):`<span class="ch" style="background:${solo?'var(--f2)':L.color};${solo?'color:var(--tx)':''}">${Ic(IC[L.type==='brt'?'brt':L.type],14)}${L.type==='bus'?nf(+L.code):L.type==='brt'?nf(+L.line.slice(1)):''}</span>`;
+  const act=li===jLegIdx(),head=`<span class="lg">${ico}<b>${esc(L.to==='مقصد'?nm(D):L.to)}</b></span><span class="lm">${tr?nf(L.e-L.s)+' ایستگاه':dtxt(L.m)}</span>`;
   const rows=tr?J.pts.slice(L.s,L.e+1).map((p,q)=>{const k=L.s+q;return`<button class="stp ${k<rp?'d':k===rp?'n':''}" data-k="${k}" style="--c:${L.color}"><i></i>${esc(p.n)}</button>`}).join(''):'';
-  return hd+rows+'</div>'}).join('')}
-/* ---------- راهنمای صوتی فارسی (Web Speech؛ بسته به صدای نصب‌شده‌ی دستگاه) ---------- */
-const hasTTS=()=>'speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined';
-const faVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^fa/i.test(v.lang))||null}catch{return null}};
-function speak(t){if(!voiceOn||!hasTTS())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';const v=faVoice();if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch{}}
-function speakMsg(t){if(t===lastSpoken)return;lastSpoken=t;speak(t)}
-function stopSpeech(){lastSpoken='';try{hasTTS()&&speechSynthesis.cancel()}catch{}}
-function toggleVoice(){if(!voiceOn&&!hasTTS()){toast('این مرورگر خواندن صدا را پشتیبانی نمی‌کند');return}
-  voiceOn=!voiceOn;try{localStorage.setItem('voice',voiceOn?'1':'0')}catch{}
-  if(voiceOn){if(!faVoice())toast('صدای فارسی روی این دستگاه نصب نیست؛ ممکن است با صدای دیگری خوانده شود');lastSpoken=''}else stopSpeech();navBar()}
+  return tr?`<details class="leg" ${act?'open':''}><summary>${head}</summary>${rows}</details>`:`<div class="leg"><div class="sm">${head}</div></div>`}).join('')}
 /* ---------- هشدار خروج از مسیر ---------- */
 function distToLine(la,lo,c){const k=Math.cos(la*Math.PI/180),X=lo*111320*k,Y=la*110540;let best=1e12;
   for(let i=1;i<c.length;i++){const ax=c[i-1][0]*111320*k,ay=c[i-1][1]*110540,dx=c[i][0]*111320*k-ax,dy=c[i][1]*110540-ay,l2=dx*dx+dy*dy;let t=l2?((X-ax)*dx+(Y-ay)*dy)/l2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(X-(ax+t*dx),Y-(ay+t*dy));if(d<best)best=d}return best}
 function checkOff(){const k=jLegIdx();if(k<0||!me)return;const L=J.legs[k];
   if(L.type==='metro'||!L.exact||me.acc>80){offN=0;return}   /* داخل مترو GPS نیست؛ مسیر پیاده‌ی تخمینی خط مستقیم است و هشدارش کاذب می‌شد */
   const d=distToLine(me.la,me.lo,L.coords),lim=Math.max(L.type==='brt'?250:70,me.acc*2);
-  if(d>lim){if(++offN>=3&&!offRoute){offRoute=true;hap([60,80,60]);speak('از مسیر خارج شدید');navBar()}}
+  if(d>lim){if(++offN>=3&&!offRoute){offRoute=true;hap([60,80,60]);navBar()}}
   else{offN=0;if(offRoute){offRoute=false;navBar()}}}
 function reroute(){if(!me||D==null)return;O=nearest();OP={lo:me.lo,la:me.la};offRoute=false;offN=0;plan();if(mmAlt.length)startRide();else toast('از موقعیت فعلی مسیری پیدا نشد؛ به ایستگاه‌ها نزدیک‌تر شوید')}
 /* ---------- پیشروی ---------- */
@@ -271,14 +283,13 @@ function jAdvance(){if(!J||!me||me.acc>=150)return;let moved=false;
   for(let j=rp+1;j<=Math.min(rp+3,J.pts.length-1);j++){const p=J.pts[j],L=J.legs.find(g=>j>g.s&&j<=g.e),near=jTr(L)?Math.max(150,me.acc*1.3):Math.max(35,me.acc*1.3);
     if(hav(me.la,me.lo,p.la,p.lo)<near){rp=j;moved=true;break}}
   if(moved){hap(15);navBar();focusRp()}else checkOff()}
-function startRide(){const r=mmAlt[mmI];if(!r)return;J=jBuild(r);ride=true;rp=0;offRoute=false;offN=0;lastSpoken='';startLoc(true);navBar();show();snap('peek');setView('d3');lockScreen();hap(25)}
-function endRide(){ride=false;J=null;offRoute=false;stopSpeech();window.Companion&&Companion.hidePopup();navBar();show();wl&&wl.release()}
+function startRide(){const r=mmAlt[mmI];if(!r)return;J=jBuild(r);ride=true;rp=0;offRoute=false;offN=0;startLoc(true);navBar();show();snap('peek');setView('d3');lockScreen();hap(25)}
+function endRide(){ride=false;J=null;offRoute=false;window.Companion&&Companion.hidePopup();navBar();show();wl&&wl.release()}
 function navBar(){const el=$('#nav');if(!ride||!J){el.style.display='none';$('#top').style.display='';return}$('#top').style.display='none';
-  const[a,b]=jMsg(),T=jLeft(),k=jLegIdx();
+  const[a,b]=jMsg(),T=jLeft(),k=jLegIdx(),L=k>=0?J.legs[k]:null,ic=L?(L.type==='brt'?'brt':L.type):'flag';
   el.style.display='block';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
-  el.innerHTML=(offRoute?`<div class="off" role="alert"><b>از مسیر خارج شده‌اید</b><button id="rr">مسیر جدید از اینجا</button></div>`:'')+`<b>${esc(a)}</b><span>${esc(b)} · حدود ${nf(T)} دقیقه تا مقصد</span><div class="row"><button id="nx" aria-label="نقطه‌ی بعد">بعدی</button><button id="vo" aria-pressed="${voiceOn}" aria-label="راهنمای صوتی">${voiceOn?'صدا: روشن':'صدا: خاموش'}</button><button id="en2">پایان سفر</button></div><div class="mu" style="font-size:11px;margin-top:8px;opacity:.7;color:inherit">برای جلو یا عقب رفتن، بنر را به چپ یا راست بکشید</div>`;
-  $('#nx').onclick=()=>stepRide(1);$('#vo').onclick=toggleVoice;$('#en2').onclick=endRide;if(offRoute)$('#rr').onclick=reroute;
-  speakMsg(k>=0&&!jTr(J.legs[k])?a:a+'. '+b)}
+  el.innerHTML=(offRoute?`<div class="off" role="alert"><b>از مسیر خارج شده‌اید</b><button id="rr">مسیر جدید</button></div>`:'')+`<div class="nv"><div class="ic" style="--c:${L?L.color:'var(--ac)'}">${Ic(IC[ic]||IC.flag,26)}</div><div class="tx"><b>${esc(a)}</b><span>${esc(b)}</span></div></div><div class="nb"><div class="eta"><b>${nf(T)}</b><span>دقیقه</span></div><button id="nx" class="ib" aria-label="نقطه‌ی بعد">${Ic('<path d=\"M9 6l6 6-6 6\"/>',22)}</button><button id="ar3" class="ib" aria-label="واقعیت افزوده">${Ic(IC.ar,22)}</button><button id="en2" class="ib end" aria-label="پایان سفر">${Ic(IC.x,22)}</button></div>`;
+  $('#nx').onclick=()=>stepRide(1);$('#ar3').onclick=openAR;$('#en2').onclick=endRide;if(offRoute)$('#rr').onclick=reroute}
 function stepRide(d){if(!J)return;rp=Math.max(0,Math.min(J.pts.length-1,rp+d));hap(15);navBar();show();focusRp()}
 function focusRp(){if(!fol&&J){const p=J.pts[rp];map.easeTo({center:[p.lo,p.la],padding:{bottom:snaps().peek+30},duration:600})}}
 let nsx=null;const nv=$('#nav');nv.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))nsx=e.clientX});
@@ -305,7 +316,7 @@ const maybeGuide=()=>{};
 /* ---------- موقعیت، جهت، حرکت ---------- */
 let wid=null,fol=0,mk=null,lp=null,kf=null;
 const fb=()=>{$('#fol').classList.toggle('on',fol>0);$('#fol span').textContent=['دنبال کردن','دنبال: شمال بالا','دنبال: جهت من'][fol]};
-function meEl(){const e=document.createElement('div');e.className='me';e.innerHTML=`<svg viewBox="-32 -32 64 64" width="64" height="64"><defs><radialGradient id="cg" cx="0" cy="0" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4DA3FF" stop-opacity=".95"/><stop offset="1" stop-color="#4DA3FF" stop-opacity="0"/></radialGradient></defs><path class="cone" d="M0 0L-17-29A34 34 0 0 1 17-29Z"/><circle class="dt" r="8"/></svg>`;return e}
+function meEl(){const e=document.createElement('div');e.className='me';e.innerHTML=`<svg viewBox="-32 -32 64 64" width="64" height="64"><defs><radialGradient id="cg" cx="0" cy="0" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D9A441" stop-opacity=".95"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient></defs><path class="cone" d="M0 0L-17-29A34 34 0 0 1 17-29Z"/><circle class="dt" r="8"/></svg>`;return e}
 function circ(lo,la,r){const c=[];for(let i=0;i<=48;i++){const t=i/48*2*Math.PI;c.push([lo+r*Math.sin(t)/(111320*Math.cos(la*Math.PI/180)),la+r*Math.cos(t)/111320])}return{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[c]}}}
 function setHd(v){me.hdg=me.hdg==null?v:(me.hdg+((v-me.hdg+540)%360-180)*.3+360)%360;if(mk)mk.setRotation(me.hdg);if(mk)mk.getElement().querySelector('.cone').style.display=''}
 function fuse(c,t){const ac=Math.max(c.accuracy,3);if(!kf){kf={la:c.latitude,lo:c.longitude,v:ac*ac,t};return}const dt=Math.max(0,(t-kf.t)/1e3);kf.v+=dt*9;const K=kf.v/(kf.v+ac*ac);kf.la+=K*(c.latitude-kf.la);kf.lo+=K*(c.longitude-kf.lo);kf.v*=1-K;kf.t=t}
@@ -319,7 +330,7 @@ function onPos(p){const c=p.coords,t=p.timestamp,prev=me;if(prev&&c.accuracy>250
  if(ride&&J)jAdvance();
  if(fol)map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),15),duration:600,...(fol===2&&me.hdg!=null?{bearing:me.hdg}:{})});
  if(ride||(!mtS&&performance.now()-lastShow>5000))show();else{const t=$('#stt');if(t)t.innerHTML=statusIn()}}
-const gerr=e=>{const t=$('#stt');if(t)t.innerHTML='<span style="color:#FF9AA5">'+(e.code===1?'دسترسی به موقعیت رد شد. از تنظیمات مرورگر یا گوشی، «موقعیت مکانی» را برای این صفحه مجاز کنید.':e.code===2?'موقعیت در دسترس نیست. GPS را روشن کنید.':'در انتظار سیگنال GPS…')+'</span>'};
+const gerr=e=>{const t=$('#stt');if(t)t.innerHTML='<span style="color:#E0A090">'+(e.code===1?'دسترسی به موقعیت رد شد. از تنظیمات مرورگر یا گوشی، «موقعیت مکانی» را برای این صفحه مجاز کنید.':e.code===2?'موقعیت در دسترس نیست. GPS را روشن کنید.':'در انتظار سیگنال GPS…')+'</span>'};
 function startLoc(g){if(!navigator.geolocation)return;if(g)startCompass();if(wid!==null)return;try{navigator.geolocation.getCurrentPosition(onPos,()=>{},{enableHighAccuracy:false,timeout:8000,maximumAge:60000})}catch{}wid=navigator.geolocation.watchPosition(onPos,gerr,{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
 const D2R=Math.PI/180,DECL=CITYD.declination;/* انحراف مغناطیسی (شرقی) — از داده‌ی شهر */
 const mul=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
@@ -361,6 +372,20 @@ async function openAR(){drawer(false);startLoc(true);
 function closeAR(){arOn=false;cancelAnimationFrame(arF);if(arS)arS.getTracks().forEach(t=>t.stop());arS=null;arV.srcObject=null;arE.style.display='none'}
 $('#arb').onclick=openAR;$('#arx').onclick=closeAR;
 function arLoop(t){if(!arOn)return;arF=requestAnimationFrame(arLoop);if(t-arLt<50)return;arLt=t;try{arDraw()}catch(e){console.warn(e)}}
+/* مسیر زمینی در AR: پای پیاده/دوچرخه/ماشین‌ِ فعلی روی خیابان، به‌صورت نوار روی زمین و فلش‌های جهت */
+function arPathLeg(){let L=null;
+  if(ride&&J){const k=jLegIdx(),l=k>=0?J.legs[k]:null;if(l&&!jTr(l))L=l}
+  else if(mmOn()&&mmAlt[mmI]){const l=mmAlt[mmI].legs[0];if(l&&(l.type==='walk'||l.type==='bike'||l.type==='car'))L=l}
+  return L&&L.coords&&L.coords.length>1?L:null}
+function arPath(){const L=arPathLeg();if(!L||!me)return null;
+  const k=Math.cos(me.la*D2R),pts=L.coords.map(c=>[(c[0]-me.lo)*111320*k,(c[1]-me.la)*110540]);
+  let bi=1,bt=0,bd=1e12;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy;let t=l2?(-a[0]*dx-a[1]*dy)/l2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(a[0]+t*dx,a[1]+t*dy);if(d<bd){bd=d;bi=i;bt=t}}
+  if(bd>40)return{far:true,off:bd,L};
+  const a=pts[bi-1],b=pts[bi],sx=a[0]+bt*(b[0]-a[0]),sy=a[1]+bt*(b[1]-a[1]),out=[[0,0]];
+  /* مسیر طوری جابه‌جا می‌شود که نقطه‌ی روی مسیر زیر پای کاربر باشد؛ خطای جانبی GPS نوار را کج نمی‌کند */
+  for(let i=bi;i<pts.length;i++){const q=[pts[i][0]-sx,pts[i][1]-sy];const l=out[out.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.5)out.push(q)}
+  return out.length<2?null:{pts:out,L,off:bd}}
 function arDraw(){const W=arL.clientWidth||360,Hh=arL.clientHeight||640,dg=Math.hypot(W,Hh),td=Math.tan(34*D2R),th=td*W/dg,tv=td*Hh/dg,ang=sa()*D2R,ca=Math.cos(ang),sn=Math.sin(ang);
  if(!me){arI.innerHTML='<div><b>در انتظار موقعیت GPS…</b><span>بیرون از ساختمان و با مجوز موقعیت امتحان کنید</span></div>';arL.innerHTML='';return}
  let R=dev.R&&performance.now()-dev.t<3000?dev.R:null,decl=dev.decl;const live=!!R;let fb=false;
@@ -371,18 +396,40 @@ function arDraw(){const W=arL.clientWidth||360,Hh=arL.clientHeight||640,dg=Math.
  ST.forEach((s,i)=>{const d=dm(i);if(d>2000&&i!==t)return;const b=(bt(s[1],s[2])-decl)*D2R,p=P(d*Math.sin(b),d*Math.cos(b),d*.1+4);
   if(!p||p[0]<-.1||p[0]>1.1||p[1]<.02||p[1]>.98)return;const T=i===t;
   h+=`<div class="arl${T?' t':''}" style="left:${p[0]*100}%;top:${p[1]*100}%;font-size:${T?15:12}px"><div class="arc" style="background:${C[s[3][0]]}"></div><b>${esc(s[0])}</b><span>${dtxt(d)}</span></div>`});
- if(TP&&typeof t==='object'){const d0=hav(me.la,me.lo,TP.la,TP.lo),b0=(bt(TP.la,TP.lo)-decl)*D2R,p0=P(d0*Math.sin(b0),d0*Math.cos(b0),d0*.1+4);if(p0&&p0[0]>-.1&&p0[0]<1.1&&p0[1]>.02&&p0[1]<.98)h+=`<div class="arl t" style="left:${p0[0]*100}%;top:${p0[1]*100}%;font-size:15px"><div class="arc" style="background:${TP.c||'#5EEAD4'}"></div><b>${esc(TP.n)}</b><span>${dtxt(d0)}</span></div>`}
- if(TP){const d=hav(me.la,me.lo,TP.la,TP.lo),bb=bt(TP.la,TP.lo),b=(bb-decl)*D2R;
+ if(TP&&typeof t==='object'){const d0=hav(me.la,me.lo,TP.la,TP.lo),b0=(bt(TP.la,TP.lo)-decl)*D2R,p0=P(d0*Math.sin(b0),d0*Math.cos(b0),d0*.1+4);if(p0&&p0[0]>-.1&&p0[0]<1.1&&p0[1]>.02&&p0[1]<.98)h+=`<div class="arl t" style="left:${p0[0]*100}%;top:${p0[1]*100}%;font-size:15px"><div class="arc" style="background:${TP.c||'#F2C46B'}"></div><b>${esc(TP.n)}</b><span>${dtxt(d0)}</span></div>`}
+  let apW='',apDone=false;const AP=arPath();
+  if(AP&&!AP.far){const LT=AP.L.type,car=LT==='car',cy=car?1.3:1.5,hw=car?1.1:.6,stp=car?7:2.5,maxS=car?170:75,pp=AP.pts,cl=Math.cos(decl*D2R),sl=Math.sin(decl*D2R);
+   const cum=[0];for(let i=1;i<pp.length;i++)cum.push(cum[i-1]+Math.hypot(pp[i][0]-pp[i-1][0],pp[i][1]-pp[i-1][1]));const tot=cum[cum.length-1];
+   const at=q=>{q=Math.max(0,Math.min(q,tot));let i=1;while(i<pp.length-1&&cum[i]<q)i++;const a=pp[i-1],b=pp[i],l=(cum[i]-cum[i-1])||1,t=(q-cum[i-1])/l;return[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),(b[0]-a[0])/l,(b[1]-a[1])/l]};
+   const pr=(e,n)=>P(e*cl-n*sl,e*sl+n*cl,-cy),XY=p=>(p[0]*W).toFixed(1)+','+(p[1]*Hh).toFixed(1),lim=Math.min(maxS,tot);
+   const Lp=[],Rp=[];
+   for(let q=.8;q<=lim+.01;q+=stp){const A=at(q),nx=-A[3]*hw,ny=A[2]*hw,l=pr(A[0]+nx,A[1]+ny),r=pr(A[0]-nx,A[1]-ny);if(!l||!r){if(Lp.length)break;continue}Lp.push(l);Rp.push(r)}
+   let svg='';
+   if(Lp.length>1){svg+=`<defs><linearGradient id="arg" gradientUnits="userSpaceOnUse" x1="0" y1="${Hh*.3}" x2="0" y2="${Hh}"><stop offset="0" stop-color="#F2C46B" stop-opacity=".12"/><stop offset="1" stop-color="#F2C46B" stop-opacity=".7"/></linearGradient></defs><polygon points="${Lp.map(XY).join(' ')} ${Rp.slice().reverse().map(XY).join(' ')}" fill="url(#arg)" stroke="#F2C46B" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>`;
+    for(let q=2.5;q<lim-1;q+=car?15:6){const A=at(q),T=at(q+(car?5:2)),nx=-A[3]*hw*.75,ny=A[2]*hw*.75,c=[pr(A[0]+nx,A[1]+ny),pr(T[0],T[1]),pr(A[0]-nx,A[1]-ny)];if(c.some(z=>!z))continue;svg+=`<polygon points="${c.map(XY).join(' ')}" fill="#fff" fill-opacity="${Math.max(.3,.95-q/maxS).toFixed(2)}"/>`}}
+   h+=`<svg class="arp" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true">${svg}</svg>`;
+   let turn=null;for(let i=1;i<pp.length-1;i++){const l1=Math.hypot(pp[i][0]-pp[i-1][0],pp[i][1]-pp[i-1][1]),l2=Math.hypot(pp[i+1][0]-pp[i][0],pp[i+1][1]-pp[i][1]);if(l1<3||l2<3)continue;const h1=Math.atan2(pp[i][0]-pp[i-1][0],pp[i][1]-pp[i-1][1])/D2R,h2=Math.atan2(pp[i+1][0]-pp[i][0],pp[i+1][1]-pp[i][1])/D2R,df=((h2-h1+540)%360)-180;if(Math.abs(df)>30){turn={d:cum[i],df};break}}
+   const A8=at(Math.min(10,tot)),pathHd=(Math.atan2(A8[0],A8[1])/D2R+360)%360,rd=(pathHd-hT+540)%360-180,mn=AP.L.m>0&&AP.L.min?Math.max(1,Math.round(AP.L.min*Math.min(1,tot/AP.L.m))):Math.max(1,Math.round(tot/(car?450:80)));
+   let msg,rot;
+   if(tot<12){msg=TP&&TP.kind==='stop'?'رسیدید؛ وارد ایستگاه شوید':'رسیدید';rot=0}
+   else if(Math.abs(rd)>40){msg=Math.abs(rd)>140?'برگردید':rd>0?'به راست بچرخید تا مسیر روبه‌رو شود':'به چپ بچرخید تا مسیر روبه‌رو شود';rot=rd}
+   else if(turn&&turn.d<150){msg=`پس از ${dtxt(turn.d)} ${turn.df>0?'به راست':'به چپ'} بپیچید`;rot=Math.max(-135,Math.min(135,turn.df))}
+   else{msg='مستقیم بروید';rot=0}
+   arI.innerHTML=`<svg class="arr" viewBox="0 0 24 24" style="transform:rotate(${rot}deg)"><path d="M12 2l7 19-7-4-7 4z" fill="#F2C46B"/></svg><div><b>${msg}</b><span>${TP?esc(TP.n)+' · ':''}${dtxt(tot)} باقی‌مانده · حدود ${nf(mn)} دقیقه${car?' با ماشین':LT==='bike'?' با دوچرخه':' پیاده'}</span></div>`;
+   if(AP.off>12)apW='GPS چند متر جابه‌جاست؛ مسیر به موقعیت شما چسبانده شد';
+   apDone=true}
+  else if(AP&&AP.far)apW='از مسیر دور شده‌اید؛ به‌سمت نزدیک‌ترین نقطه‌ی مسیر بروید';
+ if(!apDone&&TP){const d=hav(me.la,me.lo,TP.la,TP.lo),bb=bt(TP.la,TP.lo),b=(bb-decl)*D2R;
   for(let k=1;k<=7;k++){const dd=k*5;if(dd>d)break;const p=P(dd*Math.sin(b),dd*Math.cos(b),-1.5);if(!p||p[1]>.97||p[1]<.25||p[0]<-.1||p[0]>1.1)continue;const sc=Math.max(.35,Math.min(1.4,24/dd));
-   h+=`<svg class="chv" viewBox="0 0 24 24" style="left:${p[0]*100}%;top:${p[1]*100}%;width:${56*sc}px;height:${56*sc}px;opacity:${1-k*.1}"><path d="M4 16l8-9 8 9" fill="none" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+   h+=`<svg class="chv" viewBox="0 0 24 24" style="left:${p[0]*100}%;top:${p[1]*100}%;width:${56*sc}px;height:${56*sc}px;opacity:${1-k*.1}"><path d="M4 16l8-9 8 9" fill="none" stroke="#F2C46B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
   const rd=(bb-hT+540)%360-180,walk=Math.max(1,Math.round(d*1.25/80)),msg=d<35?(TP.kind==='stop'?'رسیدید؛ وارد ورودی ایستگاه شوید':'رسیدید'):Math.abs(rd)<15?'مستقیم بروید':Math.abs(rd)>140?'برگردید':rd>0?'به راست بچرخید':'به چپ بچرخید';
-  arI.innerHTML=`<svg class="arr" viewBox="0 0 24 24" style="transform:rotate(${rd}deg)"><path d="M12 2l7 19-7-4-7 4z" fill="#5EEAD4"/></svg><div><b>${msg}</b><span>${esc(TP.n)} · ${dtxt(d)} · حدود ${nf(walk)} دقیقه پیاده${ride?' · نقطه‌ی بعد':''}</span></div>`}
+  arI.innerHTML=`<svg class="arr" viewBox="0 0 24 24" style="transform:rotate(${rd}deg)"><path d="M12 2l7 19-7-4-7 4z" fill="#F2C46B"/></svg><div><b>${msg}</b><span>${esc(TP.n)} · ${dtxt(d)} · حدود ${nf(walk)} دقیقه پیاده${ride?' · نقطه‌ی بعد':''}</span></div>`}
  arL.innerHTML=h;
- const w=[],elv=Math.asin(Math.max(-1,Math.min(1,-R[2][2])));if(fb)w.push('جهت از حرکت شما تخمین زده می‌شود');else if(!live)w.push('جهت‌یاب در دسترس نیست');if(me.acc>60)w.push('دقت GPS پایین است؛ فاصله و جهت تقریبی‌اند');if(elv<-.6)w.push('گوشی را کمی بالا بیاورید');
+ const w=apW?[apW]:[],elv=Math.asin(Math.max(-1,Math.min(1,-R[2][2])));if(fb)w.push('جهت از حرکت شما تخمین زده می‌شود');else if(!live)w.push('جهت‌یاب در دسترس نیست');if(me.acc>60)w.push('دقت GPS پایین است؛ فاصله و جهت تقریبی‌اند');if(elv<-.6)w.push('گوشی را کمی بالا بیاورید');
  $('#arw').textContent=w.join(' · ');
  let rd='<circle cx="48" cy="48" r="46" fill="#0B1020cc" stroke="#ffffff30"/><circle cx="48" cy="48" r="23" fill="none" stroke="#ffffff20"/><path d="M48 48L27 5A50 50 0 0 1 69 5Z" fill="#ffffff18"/>';
- ST.forEach((s,i)=>{const d=dm(i);if(d>1500)return;const a=(bt(s[1],s[2])-hT)*D2R;rd+=`<circle cx="${48+Math.sin(a)*d/1500*44}" cy="${48-Math.cos(a)*d/1500*44}" r="${i===t?4.5:2.6}" fill="${i===t?'#5EEAD4':C[s[3][0]]}"/>`});
- if(TP&&typeof t==='object'){const d1=hav(me.la,me.lo,TP.la,TP.lo);if(d1<=1500){const a1=(bt(TP.la,TP.lo)-hT)*D2R;rd+=`<circle cx="${48+Math.sin(a1)*d1/1500*44}" cy="${48-Math.cos(a1)*d1/1500*44}" r="4.5" fill="#5EEAD4"/>`}}
+ ST.forEach((s,i)=>{const d=dm(i);if(d>1500)return;const a=(bt(s[1],s[2])-hT)*D2R;rd+=`<circle cx="${48+Math.sin(a)*d/1500*44}" cy="${48-Math.cos(a)*d/1500*44}" r="${i===t?4.5:2.6}" fill="${i===t?'#F2C46B':C[s[3][0]]}"/>`});
+ if(TP&&typeof t==='object'){const d1=hav(me.la,me.lo,TP.la,TP.lo);if(d1<=1500){const a1=(bt(TP.la,TP.lo)-hT)*D2R;rd+=`<circle cx="${48+Math.sin(a1)*d1/1500*44}" cy="${48-Math.cos(a1)*d1/1500*44}" r="4.5" fill="#F2C46B"/>`}}
   arR.innerHTML=rd+'<path d="M48 41l5 10H43z" fill="#fff"/>';
  const ns=(ride||sel!=null)?[]:ST.map((_,i)=>i).sort((a,b)=>dm(a)-dm(b)).slice(0,3),key=ns.join();
  if(key!==arK){arK=key;arC.innerHTML=ns.map(i=>`<button class="btn s" data-a="${i}">${esc(nm(i))}</button>`).join('');arC.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{arT=+b.dataset.a;hap(10)})}}
@@ -405,7 +452,7 @@ function trains(i,l,now){const fri=now.getDay()===5,mid=new Date(now.getFullYear
  return out}
 function nextTrainMin(i,l,dir){const now=new Date,m=trains(i,l,now);let best=null;m.forEach((a,d)=>{if(dir!=null&&d!==dir)return;if(a[0]!=null&&(best==null||a[0]<best))best=a[0]});if(best==null&&dir!=null){m.forEach(a=>{if(best==null||a[0]<best)best=a[0]})}return best==null?null:Math.max(0,(best-now.getTime())/60000)}
 const hm=ms=>{const d=new Date(ms);return pd(d.getHours())+':'+pd(d.getMinutes())};
-function schedHtml(i){const now=new Date,fri=now.getDay()===5;let h='<div class="st" style="margin-top:12px"><b>برنامه‌ی حرکت قطارها</b> (برآورد بر اساس ساعت سرویس و فاصله‌ی معمول قطارها؛ جدول رسمی هر قطار منتشر نمی‌شود)</div>';
+function schedHtml(i){const now=new Date,fri=now.getDay()===5;let h='<div class="st" style="margin-top:12px"><b>قطار بعدی</b></div>';
  ST[i][3].forEach(l=>{const[f,la]=SV(l,fri),m=trains(i,l,now);h+=`<div class="leg"><div class="hd">${lchip(l)}<span>اولین ${hm(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()+f*6e4)} · آخرین ${hm(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()+la*6e4)}</span></div>`;
   if(!m.size)h+='<div class="st">امروز قطار دیگری نیست</div>';
   m.forEach((a,d)=>{h+=`<div class="sr"><span>به سمت ${esc(nm(d))}</span><b data-at="${a[0]}">—</b><small>${a.slice(1).map(hm).join(' ، ')}</small></div>`});h+='</div>'});return h}
@@ -415,13 +462,14 @@ setInterval(tickSched,1000);
 const BRT=CITYD.BRT;
 const LAY={metro:['mc','mm','sc','hit'],brt:['brc','brl','brs'],bus:['bus','exl','exs'],mt:['trl','pk2']};
 let LS={metro:true,brt:false,bus:false,mt:false},th='night',extLb=[];
-try{Object.assign(LS,JSON.parse(localStorage.getItem('ly')||'{}'));th=localStorage.getItem('th')||'night'}catch{}
+try{Object.assign(LS,JSON.parse(localStorage.getItem('ly')||'{}'));th=localStorage.getItem('th')||'night';if(th==='neon')th='vintage'}catch{}
 const rdx=r=>['match',['get','class'],['motorway','trunk'],r[0],['primary'],r[1],['secondary','tertiary'],r[2],r[3]];
 const TH={
- night:{bg:'#0B1020',lc:'#0F1D2B',pk:'#10263A',wt:'#0A2C4A',rd:['#42548F','#364780','#2D3B6C','#222E55'],bd:['#1B2442','#2B3A6C','#4A5FA6'],op:.94,ui:'d'},
- neon:{bg:'#06080D',lc:'#0A0D14',pk:'#0B1018',wt:'#07131F',rd:['#2B3340','#242B37','#1D232D','#171C25'],bd:['#20242B','#2D323B','#3F4551'],op:.8,bo:1,boc:'#9AA3B5',rc:'#3B82F6',ui:'d'},
- light:{bg:'#E4E4E1',lc:'#DDDDD9',pk:'#D4D4CF',wt:'#7FA9D8',rd:['#FFFFFF','#FFFFFF','#FAFAF8','#F4F4F1'],bd:['#FFFFFF','#F4F4F1','#E5E5E0'],op:1,ui:'l'},
- nature:{bg:'#E7E0CF',lc:'#CBD6B0',pk:'#B7CC98',wt:'#9CC4DD',rd:['#FFFFFF','#FFFFFF','#F7F4EA','#EFEADB'],bd:['#EAE4D6','#DDD6C5','#CFC7B2'],op:.9,rc:'#E5322D',ui:'l'}};
+ night:{bg:'#17120E',lc:'#1D1711',pk:'#222616',wt:'#1D2A2C',rd:['#7A6849','#65563D','#52452F','#3E3427'],bd:['#241D16','#32281D','#4B3C2A'],op:.94,ui:'d',rc:'#D9A441'},
+ vintage:{bg:'#E5D3A4',lc:'#E1CE9C',pk:'#CDC28C',wt:'#B7C9C0',rd:['#4E3620','#5E4329','#6E5234','#7F6341'],bd:['#D9C48F','#CDB77C','#BFA66B'],op:.9,bo:1,boc:'#5E4329',rc:'#8E2F1C',ui:'l',vt:1},
+ light:{bg:'#E9DFC8',lc:'#E1D7BD',pk:'#D5D8B0',wt:'#A9C2C4',rd:['#FBF6E6','#FBF6E6','#F6EFD9','#F1E9D0'],bd:['#F4ECD6','#E9DFC4','#D9CDAD'],op:1,ui:'l',rc:'#8E3B28'},
+ nature:{bg:'#E3D9BF',lc:'#C9CFA2',pk:'#B4C08C',wt:'#9DBBBF',rd:['#FBF6E6','#FBF6E6','#F3ECD6','#EBE2C8'],bd:['#E9E0C8','#DDD2B6','#CFC3A3'],op:.9,rc:'#A7402B',ui:'l'}};
+TH.neon=TH.vintage;
 const vis=(ids,on)=>ids.forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',on?'visible':'none'));
 const PP=(i,p,v)=>{if(map.getLayer(i))map.setPaintProperty(i,p,v)};
 function applyLayers(){if(!map.getSource('dem'))return;for(const k in LAY)vis(LAY[k],LS[k]);
@@ -431,17 +479,25 @@ function applyLayers(){if(!map.getSource('dem'))return;for(const k in LAY)vis(LA
  vis(['bo'],!!TH[th].bo);try{localStorage.setItem('ly',JSON.stringify(LS))}catch{}if(LS.mt)updPeaks();updLabels();syncB()}
 function syncB(){const p=map.getPitch()>6;vis(['bd'],p);vis(['bd2'],!p)}
 map.on('moveend',()=>{if(map.getSource('dem'))syncB()});
+function vintageFx(on,t){/* سبک نقشه‌ی قدیمی: مسیر نقطه‌چین جوهری، قاب کاغذی و لرزش دست‌کش */
+ document.documentElement.classList.toggle('vt',on);const el=document.getElementById('map');el&&el.classList.toggle('vt',on);
+ PP('rl','line-color',on?t.rc:['get','c']);PP('rl','line-dasharray',on?[.01,2.2]:null);PP('rl','line-width',on?['interpolate',['linear'],['zoom'],9,3,13,5,16,8]:['interpolate',['linear'],['zoom'],9,4,13,7,16,11]);
+ if(window.AztaVintage){vis(AztaVintage.LAYERS,on);if(map.hasImage('vt-hatch')){PP('bd2','fill-pattern',on?'vt-hatch':null)}}
+ PP('rn','text-color',on?'#3A2814':(t.ui==='l'?'#3A4256':'#B8C2E6'));PP('rn','text-halo-color',on?'#EBDDB2':(t.ui==='l'?'#FFFFFF':t.bg));
+ PP('rg','line-opacity',on?0:.28);PP('rg','line-color','#fff');PP('mm','line-width',on?['interpolate',['linear'],['zoom'],9,2.2,13,4.6,16,8]:['interpolate',['linear'],['zoom'],9,2,13,5,16,9])}
+(function(){const el=document.getElementById('map');let tm=0;const on=()=>{el.classList.add('mv2');clearTimeout(tm)},off=()=>{clearTimeout(tm);tm=setTimeout(()=>el.classList.remove('mv2'),220)};
+ map.on('movestart',on);map.on('moveend',off);map.on('zoomstart',on);map.on('zoomend',off)})();
 function applyTheme(k,auto){th=k;const t=TH[k];if(!map.getSource('dem'))return;
  PP('bg','background-color',t.bg);{const lt=t.ui==='l';PP('rn','text-color',lt?'#3A4256':'#B8C2E6');PP('rn','text-halo-color',lt?'#FFFFFF':t.bg);PP('hn','text-color',lt?'#667090':'#8E99B8');PP('hn','text-halo-color',lt?'#FFFFFF':t.bg)}PP('lc','fill-color',t.lc);PP('pk','fill-color',t.pk);PP('wt','fill-color',t.wt);PP('ww','line-color',t.wt);PP('rd','line-color',rdx(t.rd));
  PP('bd','fill-extrusion-color',['interpolate',['linear'],['coalesce',['get','render_height'],6],0,t.bd[0],40,t.bd[1],120,t.bd[2]]);PP('bd','fill-extrusion-opacity',t.op);PP('bd2','fill-color',t.bd[1]);PP('bd2','fill-opacity',t.op);
- if(t.boc)PP('bo','line-color',t.boc);PP('rl','line-color',t.rc||['get','c']);PP('rg','line-color',t.rc||'#ffffff');PP('mc','line-color',t.ui==='l'?'#FFFFFF':'#0B1020');
+ if(t.boc)PP('bo','line-color',t.boc);PP('mc','line-color',t.vt?'#F1E3BC':t.ui==='l'?'#FBF6E6':'#17120E');vintageFx(!!t.vt,t);
  document.documentElement.classList.toggle('lt',t.ui==='l');document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
- try{localStorage.setItem('th',k)}catch{}applyLayers();if(auto){if(k==='light')setView('iso');else if(k==='nature'||k==='neon')setView('d3');else setView('top')}}
+ try{localStorage.setItem('th',k)}catch{}applyLayers();if(auto){if(k==='light')setView('iso');else if(k==='nature')setView('d3');else setView('top')}}
 function brtData(){const L=[],P=[];BRT.forEach(r=>{L.push({type:'Feature',properties:{c:r.c},geometry:{type:'LineString',coordinates:r.s.map(s=>[s[2],s[1]])}});r.s.forEach(s=>P.push({type:'Feature',properties:{c:r.c},geometry:{type:'Point',coordinates:[s[2],s[1]]}}))});return[FC(L),FC(P)]}
 function loadExt(d){const L=[],P=[];(d&&d.lines||[]).forEach(r=>{const c=r.c||'#F7B538',s=(r.s||[]).filter(x=>x.length>=3);if(s.length>1)L.push({type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:s.map(x=>[x[2],x[1]])}});
   s.forEach(x=>P.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[x[2],x[1]]}}))});
  map.getSource('exl').setData(FC(L));map.getSource('exs').setData(FC(P))}
-map.on('load',()=>{
+map.on('load',()=>{ if(map.getSource('dem'))return;
  map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:14,encoding:'terrarium'});
  const[bl,bp]=brtData();['br','brp','exl','exs','mtr','rtw'].forEach(i=>map.addSource(i,{type:'geojson',data:FC([])}));map.getSource('br').setData(bl);map.getSource('brp').setData(bp);
  const A=(l,b)=>map.addLayer(Object.assign({layout:{}},l,{layout:Object.assign({visibility:'none'},l.layout||{})}),b);
@@ -449,17 +505,18 @@ map.on('load',()=>{
  A({id:'bd2',type:'fill',source:o,'source-layer':'building',minzoom:14,layout:{visibility:'visible'},paint:{'fill-color':'#2B3A6C','fill-opacity':.9}},'mc');
  A({id:'bo',type:'line',source:o,'source-layer':'building',minzoom:15,paint:{'line-color':'#9AA3B5','line-width':.7,'line-opacity':.85}},'mc');
  A({id:'trl',type:'line',source:o,'source-layer':'transportation',minzoom:11,filter:['in',['get','class'],['literal',['path','track']]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#D9822B','line-width':['interpolate',['linear'],['zoom'],11,1.2,16,3.6],'line-dasharray':[2,1.2]}},'mc');
- A({id:'pk2',type:'circle',source:o,'source-layer':'mountain_peak',paint:{'circle-radius':7,'circle-color':'#E5322D','circle-stroke-color':'#fff','circle-stroke-width':2}},'mc');
+ if(window.AztaVintage)AztaVintage.load(map).then(()=>{AztaVintage.addLayers(map,o,'rd','mc');applyTheme(th)});
+ A({id:'pk2',type:'circle',source:o,'source-layer':'mountain_peak',paint:{'circle-radius':7,'circle-color':'#A7402B','circle-stroke-color':'#F1E3BC','circle-stroke-width':2}},'mc');
  A({id:'bus',type:'circle',source:o,'source-layer':'poi',minzoom:14,filter:['==',['get','class'],'bus'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],14,2,18,5],'circle-color':'#F7B538','circle-stroke-color':'#0B1020','circle-stroke-width':1}},'mc');
  A({id:'exl',type:'line',source:'exl',layout:{'line-cap':'round'},paint:{'line-color':['get','c'],'line-width':3,'line-dasharray':[3,1.5]}},'mc');
  A({id:'exs',type:'circle',source:'exs',paint:{'circle-radius':3.5,'circle-color':['get','c'],'circle-stroke-color':'#fff','circle-stroke-width':1}},'mc');
  A({id:'brc',type:'line',source:'br',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0B1020','line-width':['interpolate',['linear'],['zoom'],9,3,16,9]}},'mc');
  A({id:'brl',type:'line',source:'br',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],9,1.8,16,5.5]}},'mc');
  A({id:'brs',type:'circle',source:'brp',paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,1.8,16,5],'circle-color':'#fff','circle-stroke-color':['get','c'],'circle-stroke-width':2}},'mc');
- map.addLayer({id:'rwl',type:'line',source:'rtw',layout:{'line-cap':'round'},paint:{'line-color':'#4DA3FF','line-width':4.5,'line-dasharray':[1.1,1.7]}},'ac');
+ map.addLayer({id:'rwl',type:'line',source:'rtw',layout:{'line-cap':'round'},paint:{'line-color':'#B09A6E','line-width':4.5,'line-dasharray':[1.1,1.7]}},'ac');
  map.addLayer({id:'rdot',type:'line',source:'rt',layout:{'line-cap':'round'},paint:{'line-color':'#fff','line-width':2.6,'line-dasharray':[.01,2.2]}},'ac');
  map.addLayer({id:'mtc',type:'line',source:'mtr',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':9}},'ac');
- map.addLayer({id:'mtl',type:'line',source:'mtr',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#E5322D','line-width':5}},'ac');
+ map.addLayer({id:'mtl',type:'line',source:'mtr',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#A7402B','line-width':5}},'ac');
  /* نام خیابان/کوچه و پلاک */
   const NM=['coalesce',['get','name:fa'],['get','name'],['get','name_en']],FN=['Noto Sans Regular'];
   map.addLayer({id:'rn',type:'symbol',source:o,'source-layer':'transportation_name',minzoom:13.5,layout:{'symbol-placement':'line','text-field':NM,'text-font':FN,'text-size':['interpolate',['linear'],['zoom'],13.5,10,17,14],'text-max-angle':35,'symbol-spacing':260},paint:{'text-color':'#B8C2E6','text-halo-color':'#0B1020','text-halo-width':1.6}});

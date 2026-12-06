@@ -11,7 +11,7 @@
     return 12742000 * Math.asin(Math.min(1, Math.sqrt(x)));
   }
   var CFG = {
-    walkMpm: 80, bikeMpm: 250, detour: 1.3,        // سرعت (متر بر دقیقه) و ضریب پیچ‌وخم خیابان
+    walkMpm: 80, bikeMpm: 250, carMpm: 450, detour: 1.3,        // سرعت (متر بر دقیقه) و ضریب پیچ‌وخم خیابان
     metroMpm: 600, metroDwell: 0.6, metroWait: 4,  // مترو (همان مدل برنامه‌ی فعلی)
     brtMpm: 400, brtDwell: 0.5, brtWait: 6,
     busMpm: 250, busDwell: 0.4, busWait: 9,        // اتوبوس: سرعت عملیاتی و انتظار برآوردی (جدول زمانی رسمی در دسترس نیست)
@@ -105,7 +105,7 @@
   function direct(from, to, kind, opt) {
     var st = opt.street && opt.street(from, to, kind), estimated = !st;
     var m = st ? st.m : hav(from.lat, from.lon, to.lat, to.lon) * CFG.detour;
-    var mpm = kind === 'bike' ? CFG.bikeMpm : CFG.walkMpm, min = st && st.min != null ? st.min : m / mpm;
+    var mpm = kind === 'bike' ? CFG.bikeMpm : kind === 'car' ? CFG.carMpm : CFG.walkMpm, min = st && st.min != null ? st.min : m / mpm;
     return { mode: kind, criteria: opt.criteria || 'fastest', totalMin: min, walkMin: kind === 'walk' ? min : 0, walkM: kind === 'walk' ? m : 0,
       distanceM: m, transfers: 0, estimated: estimated, legs: [{ type: kind, from: 'مبدأ', to: 'مقصد', min: min, m: m, coords: (st && st.coords) || [[from.lon, from.lat], [to.lon, to.lat]] }] };
   }
@@ -114,7 +114,7 @@
   function route(net, from, to, opt) {
     opt = opt || {};
     var mode = opt.mode || 'combined', crit = opt.criteria || 'fastest';
-    if (mode === 'walk' || mode === 'bike') return direct(from, to, mode, opt);
+    if (mode === 'walk' || mode === 'bike' || mode === 'car') return direct(from, to, mode, opt);
     var PR = PROFILES[crit]; if (!PR) throw new Error('criteria?');
     if (mode === 'bus' && !net.hasBus) return null;   // داده‌ی اتوبوس بارگذاری نشده
     var allow = mode === 'metro' ? { metro: 1 } : mode === 'brt' ? { brt: 1 } : mode === 'bus' ? { bus: 1 } : net.hasBus ? { metro: 1, brt: 1, bus: 1 } : { metro: 1, brt: 1 };
@@ -183,21 +183,46 @@
     r.walkM = legs.filter(function (l) { return l.type === 'walk'; }).reduce(function (s, l) { return s + l.m; }, 0);
     r.totalMin = legs.reduce(function (s, l) { return s + l.min + (l.wait || 0); }, 0);
     r.distanceM = legs.reduce(function (s, l) { return s + l.m; }, 0);
+    var isRide = function (l) { return l && (l.type === 'metro' || l.type === 'brt' || l.type === 'bus'); };
+    if (legs.length > 1 && legs[0].type === 'walk' && isRide(legs[1])) r.access = { station: legs[0].to, m: legs[0].m, min: legs[0].min };
+    var lw = legs[legs.length - 1];
+    if (legs.length > 1 && lw.type === 'walk' && isRide(legs[legs.length - 2])) r.egress = { station: lw.from, m: lw.m, min: lw.min };
     return r;
   }
 
-  /* چند مسیر جایگزین: معیارهای مختلف، بدون تکرار */
+  /* چند مسیر جایگزین: معیارهای مختلف، بدون تکرار.
+   * اگر با شعاع پیش‌فرض (۱٫۲ کیلومتر) مسیری نبود، شعاع پیاده‌روی تا ایستگاه خودکار بزرگ می‌شود (۳ و بعد ۶ کیلومتر)
+   * و نتیجه با longAccess برچسب می‌خورد تا رابط به کاربر بگوید پیاده‌روی تا ایستگاه طولانی است. */
+  var ACCESS_STEPS = [0, 3000, 6000];
   function alternatives(net, from, to, opt) {
-    opt = opt || {}; var out = [], seen = {};
-    Object.keys(PROFILES).forEach(function (cr) {
-      var r = route(net, from, to, { mode: opt.mode, criteria: cr, accessWalkM: opt.accessWalkM, street: opt.street });
-      if (!r) return;
-      var sig = r.legs.map(function (l) { return l.type + (l.line || '') + l.from + l.to; }).join('>');
-      if (!seen[sig]) { seen[sig] = 1; out.push(r); }
-    });
-    return out.sort(function (a, b) { return a.totalMin - b.totalMin; });
+    opt = opt || {};
+    var steps = opt.accessWalkM ? [opt.accessWalkM] : ACCESS_STEPS;
+    for (var si = 0; si < steps.length; si++) {
+      var out = [], seen = {}, maxA = steps[si] || undefined;
+      Object.keys(PROFILES).forEach(function (cr) {
+        var r = route(net, from, to, { mode: opt.mode, criteria: cr, accessWalkM: maxA, street: opt.street });
+        if (!r) return;
+        if (si > 0) r.longAccess = true;
+        var sig = r.legs.map(function (l) { return l.type + (l.line || '') + l.from + l.to; }).join('>');
+        if (!seen[sig]) { seen[sig] = 1; out.push(r); }
+      });
+      if (out.length) return out.sort(function (a, b) { return a.totalMin - b.totalMin; });
+    }
+    return [];
   }
 
-  var api = { CFG: CFG, PROFILES: PROFILES, hav: hav, buildNetwork: buildNetwork, route: route, alternatives: alternatives };
+  /* نزدیک‌ترین ایستگاهِ مجاز برای یک نقطه (برای پیام خطای دقیق و پیشنهاد جایگزین) */
+  function nearestStop(net, pt, mode) {
+    var allow = mode === 'metro' ? { metro: 1 } : mode === 'brt' ? { brt: 1 } : mode === 'bus' ? { bus: 1 } : { metro: 1, brt: 1, bus: 1 };
+    var best = null;
+    net.nodes.forEach(function (n, i) {
+      if (!allow[n.mode]) return;
+      var d = hav(pt.lat, pt.lon, n.lat, n.lon);
+      if (!best || d < best.m) best = { i: i, name: n.name, m: d, mode: n.mode, min: d * CFG.detour / CFG.walkMpm };
+    });
+    return best;
+  }
+
+  var api = { CFG: CFG, PROFILES: PROFILES, hav: hav, buildNetwork: buildNetwork, route: route, alternatives: alternatives, nearestStop: nearestStop };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AztaRouter = api;
 })(typeof window !== 'undefined' ? window : this);

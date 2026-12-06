@@ -8,7 +8,7 @@ const css = (n, d) => getComputedStyle(document.documentElement).getPropertyValu
 function ensureDensity() {
   if (!map.getSource('dens')) map.addSource('dens', { type: 'geojson', data: FC([]) });
   if (!map.getLayer('dens')) map.addLayer({ id: 'dens', type: 'heatmap', source: 'dens', layout: { visibility: densOn ? 'visible' : 'none' }, paint: { 'heatmap-weight': ['get', 'w'], 'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 9, 18, 14, 60], 'heatmap-opacity': 0.6,
-    'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.3, '#34C38F', 0.6, '#F5A524', 1, '#E5484D'] } });
+    'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.3, '#8C9A6B', 0.6, '#D9A441', 1, '#A7402B'] } });
 }
 let densOn = false, densT = 0;
 function refreshDensity() {
@@ -28,7 +28,7 @@ function path(r) { const out = []; r.legs.forEach((l) => (l.coords || []).forEac
 function stop() { cancelAnimationFrame(raf); if (map.getSource('anim')) map.getSource('anim').setData(FC([])); }
 function play() {
   const [alts, i] = A.alt(), r = alts[i]; if (!r) return; const pts = path(r); if (pts.length < 2) return; stop();
-  if (!map.getSource('anim')) { map.addSource('anim', { type: 'geojson', data: FC([]) }); map.addLayer({ id: 'anim', type: 'circle', source: 'anim', paint: { 'circle-radius': 8, 'circle-color': '#fff', 'circle-stroke-width': 3, 'circle-stroke-color': css('--ac', '#3D8BFD') } }); }
+  if (!map.getSource('anim')) { map.addSource('anim', { type: 'geojson', data: FC([]) }); map.addLayer({ id: 'anim', type: 'circle', source: 'anim', paint: { 'circle-radius': 8, 'circle-color': '#fff', 'circle-stroke-width': 3, 'circle-stroke-color': css('--ac', '#B09A6E') } }); }
   const seg = [0]; for (let k = 1; k < pts.length; k++) seg.push(seg[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], (pts[k][1] - pts[k - 1][1])));
   const tot = seg[seg.length - 1], dur = 9000, b = pts.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(pts[0], pts[0]));
   map.fitBounds(b, { padding: 60, duration: reduce() ? 0 : 600 });

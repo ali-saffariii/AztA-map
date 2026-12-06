@@ -5,17 +5,17 @@
   {
    "id": "audiobook",
    "label": "کتاب صوتی",
-   "color": "#F7B538"
+   "color": "#D9A441"
   },
   {
    "id": "book",
    "label": "کتاب",
-   "color": "#3D8BFD"
+   "color": "#B09A6E"
   },
   {
    "id": "podcast",
    "label": "پادکست",
-   "color": "#F277B0"
+   "color": "#A7402B"
   }
  ],
  "platforms": [
