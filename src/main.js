@@ -4,6 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import 'vazirmatn/Vazirmatn-font-face.css';
 import './style.css';
 import maplibregl from 'maplibre-gl';
+import mlcontour from 'maplibre-contour';
 import rtlPlugin from './vendor/mapbox-gl-rtl-text.min.js?url';
 import '../engine/router.js';
 import '../engine/city.js';
@@ -12,6 +13,7 @@ import '../engine/geocode.js';
 import './vintage.js';
 
 window.maplibregl = maplibregl;
+window.mlcontour = mlcontour;
 window.AZTA_RTL_PLUGIN = rtlPlugin;
 
 AztaCity.load(AztaCity.cityUrl())

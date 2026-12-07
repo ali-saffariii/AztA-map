@@ -16,15 +16,23 @@
  <div id="sug" class="g"></div>
 </div>
 <div id="edge"><i></i></div>
-<div id="drawer" class="g"><div class="dh"><b>ابزارها</b></div>
+<div id="drawer" class="g"><div class="dh"><b>AztA</b><button class="ib" id="gear" aria-label="تنظیمات" type="button"></button></div>
  <div class="ds">نمای دوربین</div><div id="seg"><button data-v="top">از بالا</button><button data-v="d3">سه‌بعدی</button><button data-v="iso">ایزومتریک</button></div>
  <div class="ds">وسیله‌ی سفر</div><div class="chips" id="pmd"></div>
-  <div class="ds">لایه‌های نقشه</div><div class="chips" id="lyr"><button data-l="metro">مترو</button><button data-l="brt">BRT</button><button data-l="bus">اتوبوس</button><button data-l="mt">مسیر کوه</button></div><button id="only" class="wide">فقط نقشه‌ی شهر (بدون لایه‌ها)</button>
- <div class="ds">سبک نقشه</div><div class="chips" id="thm"><button data-t="night">شب</button><button data-t="vintage">نقشه‌ی قدیمی</button><button data-t="light">کاغذی</button><button data-t="nature">طبیعت و کوه</button></div>
- <div class="ds">ابزارها</div><div class="dg"><button id="cmp"></button><button id="fol"></button><button id="arb"></button><button id="ofl"></button><button id="aut" class="on"></button></div>
- <button id="extb" class="wide" style="margin-top:8px">بارگذاری داده‌ی خطوط BRT و اتوبوس (JSON)</button><input type="file" id="extf" accept=".json,application/json" aria-label="وارد کردن فایل JSON" hidden></div>
+ <div class="ds">لایه‌های نقشه</div><div class="chips" id="lyr"><button data-l="metro">مترو</button><button data-l="brt">BRT</button><button data-l="bus">اتوبوس</button><button data-l="mt">مسیر کوه</button></div><button id="only" class="wide">فقط نقشه‌ی شهر (بدون لایه‌ها)</button></div>
+<div id="e3b" class="g" role="group" aria-label="نمای زمین سه‌بعدی"><button data-e="over" class="on" type="button">نمای شهر</button><button data-e="street" type="button">ورود به خیابان</button></div>
 <div id="sheet" class="g"><div id="hd"></div><div id="sc"></div></div>
 <div id="toast" class="g"></div>
+<div class="md" id="setm" role="dialog" aria-modal="true" aria-label="تنظیمات"><div class="g" id="setg">
+ <div class="sh"><b>تنظیمات</b><button class="ib" id="setx" type="button" aria-label="بستن"></button></div>
+ <div class="stabs" id="stabs" role="tablist"><button data-p="look" type="button">ظاهر</button><button data-p="tools" type="button">ابزارها</button><button data-p="places" type="button">مکان‌ها</button><button data-p="a11y" type="button">دسترس‌پذیری</button><button data-p="data" type="button">داده‌ها</button></div>
+ <div class="sp" data-p="look"><div class="ds">سبک نقشه</div><div class="chips" id="thm"><button data-t="night">شب</button><button data-t="vintage">نقشه‌ی قدیمی</button><button data-t="earth">زمین سه‌بعدی</button><button data-t="nature">طبیعت و کوه</button></div>
+  <p class="hint">«زمین سه‌بعدی» شهر را با حجم ساختمان‌ها و ناهمواری زمین نشان می‌دهد؛ مسیریابی در این حالت پنهان است. با دو انگشت بچرخانید و کج کنید، تا داخل خیابان‌ها بزرگ‌نمایی کنید.</p></div>
+ <div class="sp" data-p="tools"><div class="dg"><button id="cmp"></button><button id="fol"></button><button id="arb"></button><button id="ofl"></button><button id="aut" class="on"></button></div></div>
+ <div class="sp" data-p="places" id="sp-places"></div>
+ <div class="sp" data-p="a11y" id="sp-a11y"></div>
+ <div class="sp" data-p="data" id="sp-data"><button id="extb" class="wide">بارگذاری داده‌ی خطوط BRT و اتوبوس (JSON)</button><input type="file" id="extf" accept=".json,application/json" aria-label="وارد کردن فایل JSON" hidden></div>
+</div></div>
 <div class="md" id="perm"><div class="g"><h2>موقعیت شما</h2><p>برای نزدیک‌ترین ایستگاه و جهت شما.</p><button class="btn go" id="pok">اجازه</button><button class="btn s" id="pno">بعداً</button></div></div>
 <div id="ar"><video id="arv" playsinline muted autoplay></video><div id="arl"></div><svg id="rad" viewBox="0 0 96 96"></svg><button id="arx" class="g">بستن</button><div id="arw"></div><div id="arc" class="g"><div id="arinfo"></div><div class="row" id="arch"></div></div></div>
 <div class="md" id="offm"><div class="g"><h2>نقشه آفلاین تهران</h2><p id="offt">ذخیره‌ی نقشه برای استفاده‌ی بدون اینترنت · ۳۰ تا ۸۰ مگابایت</p><div class="pb"><i id="offp"></i></div><button class="btn" id="offg">ذخیره نقشه تهران</button><button class="btn s" id="offc">بستن</button></div></div>

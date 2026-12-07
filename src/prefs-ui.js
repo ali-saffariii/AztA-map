@@ -9,10 +9,36 @@ const idx = (p) => { const S = A().st(); let b = -1, bd = 1e9; S.forEach((s, i) 
 /* ---- دسترس‌پذیری ---- */
 function applyA11y() {
   const a = store.get().a11y, r = document.documentElement;
-  r.style.setProperty('--fs', String(a.fs)); r.classList.toggle('hc', a.hc); r.classList.toggle('rm', a.rm);
+  r.style.setProperty('--fs', String(a.fs)); const mq = (q) => { try { return matchMedia(q).matches; } catch { return false; } };
+  r.classList.toggle('hc', !!a.hc || mq('(prefers-contrast: more)')); r.classList.toggle('rm', !!a.rm || mq('(prefers-reduced-motion: reduce)'));
 }
 export function record(o, d) { const S = A().st(); store.record(pl(o), pl(d)); if (S) renderLists(); }
-window.AztaPrefs_ui = { record };
+window.AztaPrefs_ui = { record, render: () => { renderLists(); renderPlaces(); } };
+
+/* ---- مکان‌های ذخیره‌شده با نام دلخواه ---- */
+const PK = 'azta.places';
+const loadPl = () => { try { const a = JSON.parse(localStorage.getItem(PK) || '[]'); return Array.isArray(a) ? a.filter((p) => p && typeof p.name === 'string' && isFinite(p.la) && isFinite(p.lo)).slice(0, 100) : []; } catch { return []; } };
+const savePl = (a) => { try { localStorage.setItem(PK, JSON.stringify(a.slice(0, 100))); } catch {} };
+function renderPlaces() {
+  const box = $('#npz'); if (!box) return; box.replaceChildren();
+  const S = A().st(), [, D] = A().od(), dp = A().dp();
+  const inp = el('input', { type: 'text', id: 'pnm', maxLength: 40, placeholder: 'نام مکان (مثلاً خانه‌ی مادربزرگ)', 'aria-label': 'نام مکان' });
+  const add = (name, la, lo) => { const nm = (inp.value || name || '').trim().slice(0, 40); if (!nm) return A().toast('یک نام وارد کنید'); const a = loadPl(); a.unshift({ name: nm, la: +la.toFixed(6), lo: +lo.toFixed(6) }); savePl(a); inp.value = ''; renderPlaces(); A().toast('ذخیره شد: ' + nm); };
+  box.append(el('div', { className: 'ds', textContent: 'آدرس‌های ذخیره‌شده با نام دلخواه' }), inp,
+    el('button', { type: 'button', className: 'wide', textContent: 'ذخیره‌ی مقصد فعلی', disabled: D == null, onclick: () => { if (dp) add(S[D][0], dp.la, dp.lo); else add(S[D][0], S[D][1], S[D][2]); } }),
+    el('button', { type: 'button', className: 'wide', textContent: 'ذخیره‌ی نقطه‌ی وسط نقشه', onclick: () => { const c = A().map.getCenter(); add('نقطه‌ی من', c.lat, c.lng); } }));
+  const list = loadPl();
+  list.forEach((p, i) => {
+    const r = el('div', { className: 'pzr' });
+    r.append(el('span', { className: 'pnn', textContent: p.name }),
+      el('button', { type: 'button', textContent: 'مبدأ', 'aria-label': `مبدأ: ${p.name}`, onclick: () => { A().goPt('o', p.la, p.lo); window.AztaSettings && AztaSettings.close(); } }),
+      el('button', { type: 'button', textContent: 'مقصد', 'aria-label': `مقصد: ${p.name}`, onclick: () => { A().goPt('d', p.la, p.lo); window.AztaSettings && AztaSettings.close(); } }),
+      el('button', { type: 'button', textContent: 'نام', 'aria-label': `تغییر نام ${p.name}`, onclick: () => { const n = (prompt('نام جدید', p.name) || '').trim().slice(0, 40); if (n) { const a = loadPl(); a[i].name = n; savePl(a); renderPlaces(); } } }),
+      el('button', { type: 'button', textContent: '×', 'aria-label': `حذف ${p.name}`, onclick: () => { const a = loadPl(); a.splice(i, 1); savePl(a); renderPlaces(); } }));
+    box.append(r);
+  });
+  if (!list.length) box.append(el('p', { className: 'hint', textContent: 'هنوز مکانی ذخیره نشده. مقصدی را روی نقشه انتخاب کنید (۱ ثانیه نگه‌دارید) و اینجا با یک نام ذخیره کنید.' }));
+}
 
 function renderLists() {
   const box = $('#pz'); if (!box) return; const st = store.get(), S = A().st(), [O, D] = A().od();
@@ -50,11 +76,12 @@ function build() {
   };
   const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, 'aria-label': 'وارد کردن داده‌ی شخصی', onchange: async (e) => {
     try { store.importJSON(await e.target.files[0].text()); applyA11y(); renderLists(); A().toast('داده‌ی شخصی وارد شد'); } catch (x) { A().toast('فایل نامعتبر است'); } e.target.value = ''; } });
-  const sec = [
-    el('div', { className: 'ds', textContent: 'مکان‌های من' }), el('div', { id: 'pz' }),
+  const placesSec = [el('div', { id: 'npz' }), el('div', { className: 'ds', textContent: 'خانه، محل کار و علاقه‌مندی‌ها' }), el('div', { id: 'pz' })];
+  const a11ySec = [
     ...seg('اندازه‌ی متن', 'fs', [['عادی', 1], ['بزرگ', 1.25], ['بزرگ‌تر', 1.5]]),
     ...seg('کنتراست بالا', 'hc', [['خاموش', false], ['روشن', true]]),
-    ...seg('کاهش حرکت', 'rm', [['خاموش', false], ['روشن', true]]),
+    ...seg('کاهش حرکت', 'rm', [['خاموش', false], ['روشن', true]])];
+  const sec = [
     el('div', { className: 'ds', textContent: 'داده‌ی شخصی (فقط روی همین دستگاه)' }),
     el('div', { className: 'dg' }, [
       el('button', { type: 'button', textContent: 'خروجی JSON', onclick: () => { const u = URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' })); const a = el('a', { href: u, download: 'azta-personal.json' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } }),
@@ -62,8 +89,9 @@ function build() {
       el('button', { type: 'button', textContent: 'پاک‌کردن تاریخچه', onclick: () => { store.clearHistory(); renderLists(); } }),
       el('button', { type: 'button', textContent: 'پاک‌کردن همه', onclick: () => { if (confirm('همه‌ی داده‌ی شخصی (خانه، کار، علاقه‌مندی‌ها، تاریخچه) پاک شود؟')) { store.clearAll(); applyA11y(); renderLists(); } } })]), file
   ];
-  dr.append(...sec); renderLists();
-  new MutationObserver(() => renderLists()).observe(dr, { attributes: true, attributeFilter: ['class'] });
+  const P1 = $('#sp-places'), P2 = $('#sp-a11y'), P3 = $('#sp-data');
+  if (!P1 || !P2 || !P3) return;
+  P1.append(...placesSec); P2.append(...a11ySec); P3.append(...sec); renderLists(); renderPlaces();
 }
 applyA11y(); build();
 
