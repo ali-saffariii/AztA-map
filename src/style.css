@@ -335,3 +335,68 @@ html.hc,html.hc body,html.hc.lt,html.hc.vt{--bg:#000!important;--p:#000!importan
 /* ===== کاهش حرکت ===== */
 .rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .rm .lpr{animation:none!important;transform:none;opacity:1}
+
+/* ===== AR: طراحی جدید ===== */
+#ar::before,#ar::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+#ar::before{top:0;height:170px;background:linear-gradient(#000b,transparent)}
+#ar::after{bottom:0;height:240px;background:linear-gradient(transparent,#000c)}
+#arl{z-index:1}
+.arl{background:rgba(12,16,28,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #ffffff33;border-inline-start:4px solid var(--c,#fff);border-radius:14px;padding:5px 11px 6px;text-shadow:none;transform:translate(-50%,calc(-100% - 16px));transition:left .14s linear,top .14s linear;will-change:left,top;box-shadow:0 4px 14px #0007;text-align:start}
+.arl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;background:var(--c,#fff);transform:translateX(-50%);opacity:.9}
+.arl b{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.arl span{font-size:11.5px}
+.arl.t{background:#F2C46B;color:#2A1E08;border-color:#F2C46B;box-shadow:0 0 0 4px #F2C46B55,0 6px 18px #000a}
+.arl.t b{font-size:15px}.arl.t::after{background:#F2C46B;height:22px}
+.arside{position:absolute;top:46%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;background:rgba(242,196,107,.94);color:#2A1E08;border-radius:16px;box-shadow:0 4px 16px #0008;max-width:34vw;z-index:1;transition:opacity .2s}
+.arside.r{right:8px}.arside.l{left:8px}.arside svg path{stroke:#2A1E08}
+.arside b{font-size:12px;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arside span{font-size:11px}
+#art{position:absolute;z-index:2;top:calc(24px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-weight:800;font-size:13px;color:#fff;background:#0008;border:1px solid #fff3;border-radius:99px;padding:6px 14px;white-space:nowrap}
+#arx{background:rgba(12,16,28,.72)!important;color:#fff;border:1px solid #ffffff40!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#rad{filter:drop-shadow(0 2px 6px #0009)}
+#arw{inset-inline:auto;left:50%;transform:translateX(-50%);top:calc(124px + env(safe-area-inset-top,0px));background:#000a;padding:6px 14px;border-radius:99px;max-width:90vw;color:#F2C46B;z-index:2}
+#arw:empty{display:none}
+#arc{background:rgba(12,16,28,.8)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff2a!important;color:#fff;z-index:2}
+#arinfo b{font-size:19px;color:#fff}#arinfo span{color:#cdd3e6}
+.arr{width:58px;height:58px;padding:11px;border-radius:50%;background:#F2C46B26;border:2px solid #F2C46B77;transition:transform .15s ease-out}
+#arch{display:flex;gap:6px}
+#arch button{flex:1;min-width:0;padding:9px 6px;border-radius:12px;background:#ffffff1f;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+
+/* ===== پرواز آغازین و سفر بین‌شهری ===== */
+#skip{display:none;position:absolute;z-index:30;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:0 22px;height:46px;border-radius:99px;font-weight:700;align-items:center}
+.intro #skip{display:flex}
+#top,#sheet,#nav,#edge{transition:opacity .6s}
+.intro #top,.intro #sheet,.intro #edge,.intro #nav,.intro #e3b,.intro #rose,.intro #drawer{opacity:0!important;pointer-events:none!important}
+#setg select{width:100%;min-height:46px;padding:0 10px;border-radius:12px;border:1px solid var(--bd);background:var(--f1);color:var(--tx)}
+.ice{display:flex;flex-direction:column;gap:2px;padding:10px 12px;margin:6px 0;border-radius:14px;background:var(--f1)}
+.ice span{color:var(--mu);font-size:12.5px}.ice a{color:var(--ac);font-weight:700}
+
+/* ===== کارت راهبری ماشین ===== */
+#drv{position:absolute;z-index:5;inset-inline:10px;top:calc(72px + env(safe-area-inset-top,0px));max-width:420px;margin-inline:auto;padding:12px 16px 14px;border-radius:26px;background:#121212!important;color:#fff;border:1px solid #ffffff14!important;box-shadow:0 12px 40px #000b}
+#drv[hidden]{display:none}
+.earth #drv,.intro #drv{display:none}
+.dv-head{display:flex;align-items:center;justify-content:space-between;color:#8d8d8d;font-size:12px;margin-bottom:8px}
+.dv-t{width:34px;height:30px;color:#bbb;font-size:16px;border-radius:10px}
+.dv-body{display:flex;gap:10px;align-items:stretch}
+.dv-tl{flex:1;position:relative;display:flex;flex-direction:column;gap:16px;min-width:0}
+.dv-tl::before{content:"";position:absolute;inset-inline-start:15px;top:16px;bottom:16px;border-inline-start:2px dashed #ffffff3d}
+.dv-n{position:relative;display:flex;align-items:center;gap:14px;min-height:32px}
+.dv-n .ring{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #ffffff4d;display:grid;place-items:center;background:#121212;position:relative;z-index:1}
+.dv-n .ring::after{content:"";width:14px;height:14px;border-radius:50%;background:#fff}
+.dv-n.on .ring{border-color:#fff;box-shadow:0 0 16px #ffffff66}
+.dv-n .dot{flex:none;width:10px;height:10px;margin-inline:11px;border-radius:50%;background:#fff;position:relative;z-index:1;box-shadow:0 0 8px #fff8}
+.dv-n.fade{opacity:.35}.dv-n.fade .ring::after{background:#777}
+.dv-n b{font-size:17px;font-weight:600;color:#fff;display:block;word-break:break-word}
+.dv-n small{display:block;color:#9a9a9a;font-size:12.5px;margin-top:1px}
+.dv-turn{display:flex;align-items:center;gap:12px;min-width:0}
+.dv-eta{align-self:flex-end;text-align:center;min-width:64px;flex:none}
+.dv-eta b{display:block;font-size:32px;font-weight:500;line-height:1;color:#fff}
+.dv-eta span{color:#9a9a9a;font-size:12px}
+#drv.cmp .dv-n:not(.turn),#drv.cmp .dv-tl::before{display:none}
+#drv.cmp .dv-n.turn .ring{display:none}
+#drv.cmp .dv-body{align-items:center}
+.dv-arrow{filter:drop-shadow(0 0 8px #38E1C6) drop-shadow(0 2px 3px #000a);pointer-events:none}
+.hc #drv{background:#000!important;border:2px solid #fff!important}
+
+/* ===== نمای کوه (نقشه‌ی طبیعت): برچسب قله‌ها سفید با نقطه ===== */
+body.nat .lbl.pkl{color:#fff!important;text-shadow:0 0 3px #7A3F2E,0 0 3px #7A3F2E,0 0 6px #7A3F2E!important;font-weight:700}
+body.nat .lbl.pkl::before{content:"";display:block;width:6px;height:6px;margin:0 auto 3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #7A3F2E55}

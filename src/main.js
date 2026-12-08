@@ -11,6 +11,7 @@ import '../engine/city.js';
 import '../engine/street.js';
 import '../engine/geocode.js';
 import './vintage.js';
+import './illus.js';
 
 window.maplibregl = maplibregl;
 window.mlcontour = mlcontour;

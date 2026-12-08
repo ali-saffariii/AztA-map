@@ -96,3 +96,7 @@
 - BSD-2-Clause: 3
 - (MIT OR Apache-2.0): 1
 - OFL: 1
+
+
+## maplibre-contour (0.1.0)
+تولید خطوط تراز ارتفاعی از کاشی‌های DEM (Terrarium) برای نمایش کوه به‌صورت خطی. در `src/main.js` به `window.mlcontour` وصل می‌شود و در `src/app.js` لایه‌های `ctr` و `ctl` را می‌سازد.

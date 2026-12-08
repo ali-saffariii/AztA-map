@@ -12,7 +12,21 @@ function tab(k) {
   tabs.forEach((b) => { const on = b.dataset.p === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.setAttribute('role', 'tab'); });
   panels.forEach((p) => { p.hidden = p.dataset.p !== k; p.classList.toggle('on', p.dataset.p === k); });
   if (k === 'places' || k === 'a11y' || k === 'data') window.AztaPrefs_ui && window.AztaPrefs_ui.render && window.AztaPrefs_ui.render();
+  if (k === 'trip') window.AztaTrip && window.AztaTrip.render();
+  if (k === 'look') syncLook();
 }
+/* کیفیت زمین سه‌بعدی و پرواز آغازین */
+function syncLook() {
+  const A = window.AztaApp; if (!A || !A.quality) return;
+  document.querySelectorAll('#q3 button').forEach((b) => b.classList.toggle('on', b.dataset.q === A.quality()));
+  document.querySelectorAll('#esT button').forEach((b) => b.classList.toggle('on', b.dataset.s === A.es()));
+  document.querySelectorAll('#introT button').forEach((b) => b.classList.toggle('on', (b.dataset.i === '1') === A.intro()));
+}
+document.querySelectorAll('#q3 button').forEach((b) => { b.onclick = () => { window.AztaApp.setQuality(b.dataset.q); syncLook(); }; });
+document.querySelectorAll('#esT button').forEach((b) => { b.onclick = () => { window.AztaApp.setES(b.dataset.s); syncLook(); }; });
+document.querySelectorAll('#introT button').forEach((b) => { b.onclick = () => { window.AztaApp.setIntro(b.dataset.i === '1'); syncLook(); }; });
+/* ابزارهایی که صفحه‌ی دیگری باز می‌کنند (AR، دنبال‌کردن، قطب‌نما، آفلاین) پنجره‌ی تنظیمات را می‌بندند تا روی آن‌ها نیفتد */
+document.querySelectorAll('#setm .dg button').forEach((b) => { if (b.id !== 'aut') b.addEventListener('click', () => setTimeout(close, 60)); });
 function open(k) { m.style.display = 'flex'; tab(k || last); }
 function close() { m.style.display = 'none'; }
 $('#gear').onclick = () => open();
