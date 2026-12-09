@@ -3,6 +3,7 @@ import './safe-storage.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import 'vazirmatn/Vazirmatn-font-face.css';
 import './style.css';
+import './modern.css';
 import maplibregl from 'maplibre-gl';
 import rtlPlugin from './vendor/mapbox-gl-rtl-text.min.js?url';
 import '../engine/router.js';
@@ -11,6 +12,7 @@ import '../engine/street.js';
 import '../engine/geocode.js';
 import './vintage.js';
 import './illus.js';
+import { initAnalytics } from './analytics.js';
 
 window.maplibregl = maplibregl;
 window.AZTA_RTL_PLUGIN = rtlPlugin;
@@ -18,6 +20,7 @@ window.AZTA_RTL_PLUGIN = rtlPlugin;
 AztaCity.load(AztaCity.cityUrl())
   .then((c) => { window.CITYD = c; return import('./app.js'); })
   .then(() => import('./companion.js'))
+  .then(() => initAnalytics())
   .catch((e) => {
     console.error(e);
     const d = document.createElement('div');
