@@ -47,5 +47,6 @@
       minLeft: totalMin ? Math.max(1, Math.round(totalMin * (left / (L.total || 1)))) : null, arrived: left < 25 };
   }
   var api = { build: build, project: project, nextTurn: nextTurn, analyze: analyze, pointAt: pointAt, bearing: bearing, hav: hav };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AztaDrive = api;
+  if (typeof window !== 'undefined') window.AztaDrive = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : this);

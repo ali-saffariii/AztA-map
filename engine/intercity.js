@@ -95,5 +95,6 @@
     return out;
   }
   var api = { CITIES: CITIES, AIRPORTS: AIRPORTS, MODES: MODES, cityById: cityById, airportsOf: airportsOf, distanceKm: distanceKm, estimate: estimate, registerProvider: registerProvider, search: search, arc: arc, _reset: function () { providers = []; } };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AztaIntercity = api;
+  if (typeof window !== 'undefined') window.AztaIntercity = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : this);

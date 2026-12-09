@@ -362,10 +362,6 @@ html.hc,html.hc body,html.hc.lt,html.hc.vt{--bg:#000!important;--p:#000!importan
 #arch button{flex:1;min-width:0;padding:9px 6px;border-radius:12px;background:#ffffff1f;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
 
 /* ===== پرواز آغازین و سفر بین‌شهری ===== */
-#skip{display:none;position:absolute;z-index:30;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:0 22px;height:46px;border-radius:99px;font-weight:700;align-items:center}
-.intro #skip{display:flex}
-#top,#sheet,#nav,#edge{transition:opacity .6s}
-.intro #top,.intro #sheet,.intro #edge,.intro #nav,.intro #e3b,.intro #rose,.intro #drawer{opacity:0!important;pointer-events:none!important}
 #setg select{width:100%;min-height:46px;padding:0 10px;border-radius:12px;border:1px solid var(--bd);background:var(--f1);color:var(--tx)}
 .ice{display:flex;flex-direction:column;gap:2px;padding:10px 12px;margin:6px 0;border-radius:14px;background:var(--f1)}
 .ice span{color:var(--mu);font-size:12.5px}.ice a{color:var(--ac);font-weight:700}
@@ -373,7 +369,7 @@ html.hc,html.hc body,html.hc.lt,html.hc.vt{--bg:#000!important;--p:#000!importan
 /* ===== کارت راهبری ماشین ===== */
 #drv{position:absolute;z-index:5;inset-inline:10px;top:calc(72px + env(safe-area-inset-top,0px));max-width:420px;margin-inline:auto;padding:12px 16px 14px;border-radius:26px;background:#121212!important;color:#fff;border:1px solid #ffffff14!important;box-shadow:0 12px 40px #000b}
 #drv[hidden]{display:none}
-.earth #drv,.intro #drv{display:none}
+.earth #drv{display:none}
 .dv-head{display:flex;align-items:center;justify-content:space-between;color:#8d8d8d;font-size:12px;margin-bottom:8px}
 .dv-t{width:34px;height:30px;color:#bbb;font-size:16px;border-radius:10px}
 .dv-body{display:flex;gap:10px;align-items:stretch}
@@ -400,3 +396,7 @@ html.hc,html.hc body,html.hc.lt,html.hc.vt{--bg:#000!important;--p:#000!importan
 /* ===== نمای کوه (نقشه‌ی طبیعت): برچسب قله‌ها سفید با نقطه ===== */
 body.nat .lbl.pkl{color:#fff!important;text-shadow:0 0 3px #7A3F2E,0 0 3px #7A3F2E,0 0 6px #7A3F2E!important;font-weight:700}
 body.nat .lbl.pkl::before{content:"";display:block;width:6px;height:6px;margin:0 auto 3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #7A3F2E55}
+
+/* تب‌های تنظیمات: چندخطی تا هیچ تبی پنهان نماند */
+.stabs{flex-wrap:wrap;overflow:visible}
+.stabs button{flex:1 1 auto}
