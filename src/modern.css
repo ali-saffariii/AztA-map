@@ -1,72 +1,105 @@
-/* AztA — لایه‌ی طراحی مدرن (روی style.css اعمال می‌شود).
-   فقط ظاهر را عوض می‌کند؛ منطق و ساختار دست‌نخورده‌اند. برای برگرداندن، import همین فایل را از main.js بردارید. */
+/* AztA — سیستم طراحی (لایه‌ی روی style.css)
+   اصول: سطح‌های تخت و مات، خط‌های نازک به‌جای سایه‌ی سنگین، یک رنگ تأکید فقط برای عمل اصلی و وضعیت انتخاب،
+   شبکه‌ی ۴/۸ پیکسلی، مقیاس تایپوگرافی ثابت. بدون درخشش و گرادیان روی دکمه‌ها.
+   برای برگرداندن: import همین فایل را از main.js بردارید. */
 :root{
-  --mr1:14px;--mr2:20px;--mr3:28px;
-  --sh1:0 1px 0 #ffffff14 inset,0 10px 30px -10px #000a,0 2px 6px #0005;
-  --sh2:0 1px 0 #ffffff1a inset,0 24px 60px -16px #000c,0 4px 12px #0006;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --bg:#12100D;--p:#1A1814;--s1:#201D18;--s2:#292520;--s3:#34302A;
+  --bd:rgba(255,246,228,.08);--bd2:rgba(255,246,228,.14);
+  --tx:#F2ECDF;--mu:#A69E8D;--ac:#DDA845;--ac2:#241A07;
+  --f1:#fff6e40a;--f2:#fff6e414;--f3:#fff6e440;
+  --r1:12px;--r2:16px;--r3:24px;
+  --sh:0 1px 2px #0006,0 8px 24px -4px #0008;
+  --tint:color-mix(in srgb,var(--ac) 16%,transparent);--tint2:color-mix(in srgb,var(--ac) 42%,transparent);
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
-body{font-weight:500;letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.lt{
+  --bg:#F5F1E8;--p:#FFFDF8;--s1:#FFFFFF;--s2:#F0EBDF;--s3:#E5DFD0;
+  --bd:rgba(40,28,10,.09);--bd2:rgba(40,28,10,.16);
+  --tx:#201A12;--mu:#6C6352;--ac:#8E3B28;--ac2:#FFF8EE;
+  --f1:#2819000a;--f2:#28190014;--f3:#28190040;
+  --sh:0 1px 2px #28190014,0 8px 24px -6px #2819001f;
+}
+body{font-weight:500;font-size:14px;line-height:1.7;letter-spacing:0;-webkit-font-smoothing:antialiased}
 
-/* سطح‌های شیشه‌ای */
-.g{
-  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
-  background:linear-gradient(180deg,#ffffff0d,#ffffff03) , var(--p);
-  border:1px solid #ffffff17;border-radius:var(--mr2);box-shadow:var(--sh1);
-}
-.lt .g{background:linear-gradient(180deg,#fffffff0,#ffffffd8);border-color:#0000000f;box-shadow:0 1px 0 #fff inset,0 12px 32px -12px #1b213355}
-#sheet.g,#drawer.g{box-shadow:var(--sh2)}
+/* پایه‌ی همه‌ی سطح‌ها: مات و تخت */
+.g{background:var(--p);border:1px solid var(--bd);border-radius:var(--r3);box-shadow:var(--sh);-webkit-backdrop-filter:none;backdrop-filter:none}
+button{transition:background-color .18s,border-color .18s,color .18s,transform .18s var(--ease)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:10px}
+.ib{width:40px;height:40px;border-radius:12px;color:var(--mu)}
+.ib:hover{background:var(--f1)}.ib:active{background:var(--f2)}
 
 /* جستجو */
-#top{padding:4px;border-radius:24px}
-.fld{height:52px;gap:10px;padding-inline:8px 6px;border-radius:20px}
-.fld input{font-size:15.5px;font-weight:600}
-.fld input::placeholder{font-weight:500;opacity:.8}
-.dot{width:12px;height:12px;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
-.dot.b{box-shadow:0 0 0 4px #ff7a8a30}
-.ib{width:42px;height:42px;border-radius:14px;transition:background .2s,transform .2s var(--ease)}
-#gps{background:var(--ac);color:var(--ac2);box-shadow:0 6px 16px -4px color-mix(in srgb,var(--ac) 60%,transparent)}
-#sug{border-radius:20px;padding:6px;box-shadow:var(--sh2)}
-.sg{padding:12px 10px;border-radius:14px;transition:background .15s;font-weight:600}
+#top{padding:6px;border-radius:20px}
+.fld{height:48px;gap:8px;padding-inline:10px 4px}
+.fld input{font-size:16px;font-weight:600;color:var(--tx)}
+.fld input::placeholder{color:var(--mu);font-weight:500}
+.dot{width:10px;height:10px;border-width:2.5px;box-shadow:none}
+.dot.b{border-radius:3px}
+.fld #gps{background:var(--tint);color:var(--ac);box-shadow:none}
+#sug{padding:4px;border-radius:18px;box-shadow:var(--sh)}
+.sg{padding:12px;border-radius:12px;font-weight:600;font-size:14.5px;border-radius:12px}
+.sg+.sg{box-shadow:0 -1px 0 var(--bd)}
+.sg small{font-weight:500;font-size:12px}
 
-/* دکمه‌ها و انتخاب‌گرها */
-button{transition:transform .18s var(--ease),background .2s,box-shadow .2s,filter .2s}
-button:active{transform:scale(.965)}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:12px}
-.btn{min-height:54px;border-radius:18px;letter-spacing:0}
-.btn.go,.chips button.on,.dg button.on,#seg button.on,.stabs button.on,#e3b button.on{
-  background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 72%,#fff));color:var(--ac2);
-}
-.btn.go{box-shadow:0 12px 26px -8px color-mix(in srgb,var(--ac) 70%,transparent),0 1px 0 #fff5 inset}
-.btn.s{background:var(--f2);border:1px solid var(--bd)}
-.chips button,.dg button,.wide,.stabs button{border-radius:16px;border:1px solid #ffffff12;background:#ffffff0a;font-weight:700}
-.lt .chips button,.lt .dg button,.lt .wide,.lt .stabs button{border-color:#0000000f;background:#00000008}
-.chips button.on,.dg button.on,.stabs button.on{border-color:transparent;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ac) 70%,transparent)}
-#seg{padding:4px;border-radius:18px;background:#ffffff0a;border:1px solid #ffffff12}
-#seg button{border-radius:14px;font-weight:700}
-.stabs{gap:8px}
+/* انتخاب‌گرها: همه‌جا «انتخاب‌شده = رنگ تأکید کم‌رنگ + خط تأکید» */
+.chips{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.chips button,.dg button,.wide,.stabs button,#e3b button{
+  background:var(--s1);border:1px solid var(--bd);border-radius:var(--r1);color:var(--tx);
+  font-size:12.5px;font-weight:600;min-height:44px;box-shadow:none}
+.chips button.on,.dg button.on,.stabs button.on,#e3b button.on{
+  background:var(--f2);background:var(--tint);border-color:var(--tint2);color:var(--ac);box-shadow:none}
+.lt .chips button.on,.lt .dg button.on,.lt .stabs button.on,.lt #e3b button.on{color:var(--ac)}
+.stabs{gap:8px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.stabs button{border-radius:99px;min-height:38px;padding:0 16px;flex:none}
+/* بخش‌بندی دوربین مثل کنترل سه‌قسمتی */
+#seg{padding:3px;border-radius:14px;background:var(--s2);border:0;gap:2px}
+#seg button{border-radius:11px;color:var(--mu);font-size:12.5px;font-weight:700;padding:9px 4px;background:none}
+#seg button.on{background:var(--s3);color:var(--tx);box-shadow:0 1px 2px #0005}
+.ds{margin:20px 2px 8px;font-size:12px;font-weight:700;color:var(--mu);letter-spacing:0;text-transform:none}
 
-/* کشو و برگه‌ها */
-#drawer{padding:16px;border-radius:26px;width:min(84vw,330px)}
-.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.dh b{font-size:26px;font-weight:900;letter-spacing:.5px;background:linear-gradient(135deg,var(--tx),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ds{margin:18px 4px 8px;font-size:11.5px;letter-spacing:.3px;text-transform:uppercase;opacity:.85}
-#sheet{border-radius:30px 30px 0 0;border-bottom:0}
-#grab{width:38px;height:4px;border-radius:9px;background:#ffffff40;margin:8px auto 12px;opacity:1}
-#edge i{width:4px;background:#ffffff40;border-radius:4px}
+/* دکمه‌های اصلی: تخت، بدون درخشش */
+.btn{min-height:52px;border-radius:var(--r2);font-size:15px;font-weight:800;box-shadow:none;margin:8px 0}
+.btn.go{background:var(--ac);color:var(--ac2);box-shadow:none}
+.btn.go:hover{filter:brightness(1.06)}
+.btn.s{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
+.sq2{background:var(--s2);color:var(--tx);border:1px solid var(--bd);border-radius:var(--r2)}
 
-/* پنجره‌های گفتگو */
-.md{background:radial-gradient(ellipse at 50% 30%,#0a1020aa,#03050acc);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.md>div{border-radius:var(--mr3);padding:26px;box-shadow:var(--sh2);animation:mdIn .4s var(--ease)}
-.md h2{font-size:21px;font-weight:900}
-.md p{font-size:13.5px}
-@keyframes mdIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+/* کشو */
+#drawer{padding:16px;border-radius:var(--r3);width:min(84vw,328px)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;margin-bottom:4px;border-bottom:1px solid var(--bd)}
+.dh b{font-size:22px;font-weight:900;color:var(--tx);background:none;-webkit-text-fill-color:currentColor}
+.dg{gap:8px}.dg button{padding:12px;font-size:12.5px;line-height:1.5}
+.wide{margin-top:4px}
 
-/* اعلان و ناوبری */
-#toast{border-radius:99px;padding:11px 18px;font-weight:700;box-shadow:var(--sh2)}
-#nav.g{border-radius:24px;padding:16px}
-#nav .ic{border-radius:18px;box-shadow:0 8px 20px -6px color-mix(in srgb,var(--c,var(--ac)) 70%,transparent)}
-.pb{height:6px}.pb i{background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff))}
+/* برگه‌ی پایین (نتیجه‌ی مسیر) */
+#sheet{border-radius:var(--r3) var(--r3) 0 0;border-bottom:0;padding-inline:16px}
+#grab{width:36px;height:4px;background:var(--f3);opacity:1;margin:8px auto 14px}
+.rt2{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);padding:4px 8px;gap:6px}
+.nm{background:none;height:44px;line-height:44px;padding:0 8px;font-size:15px;font-weight:700;border-radius:10px}
+#sw2{background:var(--s2);border:1px solid var(--bd);width:40px;height:40px}
+.modes{padding:4px;gap:2px;border-radius:var(--r2);background:var(--s1);border:1px solid var(--bd);margin-bottom:14px}
+.modes button{border:1px solid transparent;border-radius:12px;color:var(--mu);font-size:10.5px;font-weight:700;min-width:44px;padding:8px 4px 6px}
+.modes button.on{background:var(--tint);border-color:var(--tint2);color:var(--ac)}
+.sum{padding:4px 2px 8px}
+.big b{font-weight:900;font-size:46px;line-height:1.1;letter-spacing:-1px;font-feature-settings:"tnum"}
+.meta{color:var(--mu);font-size:12.5px;font-weight:500;gap:10px}
+.acc{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);padding:12px 14px;line-height:1.8;font-size:13px;color:var(--tx)}
+.acts{gap:8px;margin-top:8px}
+.leg,details.leg{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2)}
+.tc-tg{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);min-height:48px;font-weight:700}
 
-/* حرکت را برای کسانی که کم می‌خواهند آرام کن */
+/* پنجره‌ها و اعلان */
+.md{background:rgba(8,7,5,.72)}
+.md>div{border-radius:var(--r3);padding:24px;box-shadow:var(--sh);animation:mdIn .32s var(--ease)}
+.md h2{font-size:20px;font-weight:900;margin-bottom:6px}
+.md p{font-size:13.5px;color:var(--mu)}
+@keyframes mdIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#toast{background:var(--s3);color:var(--tx);border:1px solid var(--bd2);border-radius:14px;font-weight:600;font-size:13px;padding:10px 16px;box-shadow:var(--sh)}
+#nav.g{border-radius:var(--r2);padding:14px}
+#nav .ic{border-radius:14px;box-shadow:none}
+.pb{height:6px;background:var(--s3)}.pb i{background:var(--ac)}
+.maplibregl-popup-content{background:var(--p)!important;color:var(--tx)!important;border:1px solid var(--bd);border-radius:14px!important;box-shadow:var(--sh)!important;font-family:inherit;font-size:13px;line-height:1.7;padding:10px 14px!important}
+.maplibregl-popup-tip{display:none}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
