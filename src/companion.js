@@ -167,7 +167,7 @@
     var l = pickTwo(T, S.cat).map(mini).join('');
     return '<div class="tc" id="tc-slot"><button class="tc-tg" data-tc="toggle" aria-expanded="true" aria-controls="tc-body"><span class="tc-t">' + head + '</span><span class="tc-caret" aria-hidden="true">▴</span></button>' +
       '<div id="tc-body">' + chips() + (l ? '<div class="tc-g">' + l + '</div>' : '<div class="tc-empty">برای این دسته هنوز محتوایی ثبت نشده است.</div>') +
-      '<button class="tc-all tc-pa" data-tc="all">مشاهده همه</button></div></div>';
+      '<div class="tc-hint">اگر در مسیر اینترنت ضعیف است، قبل از شروع سفر دانلود کنید.</div><button class="tc-all tc-pa" data-tc="all">مشاهده همه</button></div></div>';
   }
 
   /* ---------- فهرست کامل ---------- */

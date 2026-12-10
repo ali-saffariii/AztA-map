@@ -10,6 +10,8 @@ import '../engine/router.js';
 import '../engine/city.js';
 import '../engine/street.js';
 import '../engine/geocode.js';
+import '../engine/prefs.js';
+import '../engine/share.js';
 import './vintage.js';
 import './illus.js';
 import { initAnalytics } from './analytics.js';
@@ -20,6 +22,7 @@ window.AZTA_RTL_PLUGIN = rtlPlugin;
 AztaCity.load(AztaCity.cityUrl())
   .then((c) => { window.CITYD = c; return import('./app.js'); })
   .then(() => import('./companion.js'))
+  .then(() => import('./home-ui.js'))
   .then(() => initAnalytics())
   .catch((e) => {
     console.error(e);

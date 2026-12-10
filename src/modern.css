@@ -122,3 +122,13 @@ button:active{transform:scale(.97)}
 .ice .mi{display:inline-flex;color:var(--ac)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- v0.12: میانبرهای صفحه‌ی اصلی ---- */
+#qk{display:flex;gap:6px;overflow-x:auto;padding:6px 4px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#qk::-webkit-scrollbar{display:none}
+#qk[hidden]{display:none}
+.qkb{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--tint);color:var(--ac);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.qkb.ins{background:var(--ac);color:var(--bg,#fff)}
+.qkb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.md>.g p{line-height:1.9;margin:8px 0;word-break:break-all}
+#nav .ib.on{background:var(--ac);color:var(--bg,#fff)}

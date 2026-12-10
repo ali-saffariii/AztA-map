@@ -20,7 +20,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     st = ev(pg, "({n:mmAlt.length,legs:mmAlt[0]&&mmAlt[0].legs.map(l=>l.type+(l.code||'')).join('>'),min:mmAlt[0]&&Math.round(mmAlt[0].totalMin),est:mmAlt[0]&&mmAlt[0].estimated,chips:document.querySelectorAll('#pmd [data-pm]').length})")
     chk('bus route found and labelled estimated', st['n'] > 0 and 'bus' in st['legs'] and st['est'] is True, st)
-    chk('mode chooser has 6 modes', st['chips'] == 6, st['chips'])
+    chk('mode chooser has 7 modes', st['chips'] == 7, st['chips'])
     html = pg.evaluate("document.querySelector('#sc').innerText")
     chk('panel shows Persian bus label', 'اتوبوس' in html)
     ev(pg, "document.querySelector('#go').click()"); pg.wait_for_timeout(200)
