@@ -1,3 +1,18 @@
+/* فونت اصلی برنامه: فقط یک وزن دارد، پس برای همه‌ی وزن‌ها همین استفاده می‌شود (بدون بولد ساختگی) */
+@font-face{font-family:"Gramophone";src:url("./fonts/GramophoneFaNum-Clean.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--font:"Gramophone",Vazirmatn,system-ui,sans-serif}
+html,body,button,input,select,textarea,option{font-family:var(--font)}
+/* نوار اسکرول در همه‌جا پنهان است، اسکرول کار می‌کند */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+/* منوی کشویی: رنگ متن و زمینه‌ی گزینه‌ها باید خوانا باشد */
+select{color-scheme:dark}.lt select{color-scheme:light}
+select option{background:var(--p);color:var(--tx);font-size:15px}
+select option:checked{background:var(--s3)}
+#setg select,.stabs+* select{-webkit-appearance:none;appearance:none;width:100%;min-height:50px;padding:0 14px 0 40px;border-radius:var(--r2);border:1px solid var(--bd2);background-color:var(--s1);color:var(--tx);font-size:15px;font-weight:600;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A69E8D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
+#setg select:focus{border-color:var(--ac)}
+
 /* AztA — سیستم طراحی (لایه‌ی روی style.css)
    اصول: سطح‌های تخت و مات، خط‌های نازک به‌جای سایه‌ی سنگین، یک رنگ تأکید فقط برای عمل اصلی و وضعیت انتخاب،
    شبکه‌ی ۴/۸ پیکسلی، مقیاس تایپوگرافی ثابت. بدون درخشش و گرادیان روی دکمه‌ها.
@@ -101,5 +116,9 @@ button:active{transform:scale(.97)}
 .pb{height:6px;background:var(--s3)}.pb i{background:var(--ac)}
 .maplibregl-popup-content{background:var(--p)!important;color:var(--tx)!important;border:1px solid var(--bd);border-radius:14px!important;box-shadow:var(--sh)!important;font-family:inherit;font-size:13px;line-height:1.7;padding:10px 14px!important}
 .maplibregl-popup-tip{display:none}
+
+/* آیکون وسیله در نتایج بین‌شهری */
+.ice b{display:flex;align-items:center;gap:8px;font-size:15px}
+.ice .mi{display:inline-flex;color:var(--ac)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

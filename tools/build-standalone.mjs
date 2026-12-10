@@ -27,7 +27,7 @@ const shim = {
 
 const r = await build({
   entryPoints: ['src/main.js'], bundle: true, format: 'iife', write: false, outdir: 'out', minify: false,
-  target: 'es2020', legalComments: 'none', plugins: [shim], logLevel: 'error',
+  target: 'es2020', loader: { '.woff2': 'dataurl' }, legalComments: 'none', plugins: [shim], logLevel: 'error',
   define: { 'import.meta.env.MODE': '"production"' }
 });
 const js = r.outputFiles.find((f) => f.path.endsWith('.js')).text;

@@ -5,7 +5,8 @@ const I = window.AztaIntercity, $ = (s) => document.querySelector(s), A = () => 
 const nf = (n) => n.toLocaleString('fa-IR');
 const el = (t, p = {}, kids = []) => { const e = document.createElement(t); Object.keys(p).forEach((k) => (k in e ? (e[k] = p[k]) : e.setAttribute(k, p[k]))); kids.forEach((k) => e.append(k)); return e; };
 const FC = (f) => ({ type: 'FeatureCollection', features: f });
-const ICON = { car: '🚗', bus: '🚌', train: '🚆', plane: '✈️' };
+const ICON = { car: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11v5"/><path d="M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg>', bus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4" width="15" height="13" rx="2.5"/><path d="M4.5 11h15M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg>', train: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-3.5M16 21l-2-3.5"/><circle cx="9" cy="14.5" r=".6"/><circle cx="15" cy="14.5" r=".6"/></svg>', plane: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5 3 11l1-1.8 7.5 1.4L16 5.5a1.6 1.6 0 0 1 2.4 2.1l-3.2 5.2.6 7-1.8.9-2.6-5.6z" transform="rotate(10 12 12)"/></svg>' };
+  const ib = (mode, text) => { const b = el('b'); const s = el('span', { className: 'mi' }); s.innerHTML = ICON[mode]; b.append(s, document.createTextNode(' ' + text)); return b; };
 const dur = (m) => (m >= 60 ? nf(Math.floor(m / 60)) + ' ساعت' + (m % 60 ? ' و ' + nf(m % 60) + ' دقیقه' : '') : nf(m) + ' دقیقه');
 let from = 'tehran', to = 'mashhad';
 
@@ -36,8 +37,8 @@ async function render() {
   const r = await I.search({ from, to, date: new Date().toISOString().slice(0, 10) });
   if (!r.estimates.length) { box.append(el('p', { className: 'hint', textContent: 'مبدأ و مقصد باید متفاوت باشند.' })); return; }
   box.append(el('div', { className: 'ds', textContent: 'تخمین سرانگشتی از روی فاصله‌ی هوایی' }));
-  r.estimates.forEach((e) => box.append(el('div', { className: 'ice' }, [el('b', { textContent: ICON[e.mode] + ' ' + e.label }), el('span', { textContent: '≈ ' + nf(e.distanceKm) + ' کیلومتر · ≈ ' + dur(e.durationMin) })])));
-  r.offers.forEach((o) => box.append(el('div', { className: 'ice' }, [el('b', { textContent: ICON[o.mode] + ' ' + (o.title || o.provider) }), el('span', { textContent: (o.price != null ? nf(o.price) + ' ' + (o.currency || '') + ' · ' : '') + o.depart + ' ← ' + o.arrive }), o.bookingUrl ? el('a', { href: o.bookingUrl, target: '_blank', rel: 'noopener', textContent: 'خرید بلیت' }) : el('span')])));
+  r.estimates.forEach((e) => box.append(el('div', { className: 'ice' }, [ib(e.mode, e.label), el('span', { textContent: '≈ ' + nf(e.distanceKm) + ' کیلومتر · ≈ ' + dur(e.durationMin) })])));
+  r.offers.forEach((o) => box.append(el('div', { className: 'ice' }, [ib(o.mode, o.title || o.provider), el('span', { textContent: (o.price != null ? nf(o.price) + ' ' + (o.currency || '') + ' · ' : '') + o.depart + ' ← ' + o.arrive }), o.bookingUrl ? el('a', { href: o.bookingUrl, target: '_blank', rel: 'noopener', textContent: 'خرید بلیت' }) : el('span')])));
   box.append(el('p', { className: 'hint', textContent: r.offers.length ? '' : 'این اعداد تخمینی‌اند؛ هنوز هیچ منبع واقعی قیمت و بلیت متصل نیست. مسیریابی درون‌شهری فعلاً فقط برای تهران است.' }));
 }
 window.AztaTrip = { render };
