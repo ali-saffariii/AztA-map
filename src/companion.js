@@ -63,7 +63,7 @@
 
   function apply(d) {
     S.data = normalize(d);
-    if (S.pending) { S.pending = false; try { if (typeof window.show === 'function') window.show(); } catch (e) {} }
+    if (S.pending) { S.pending = false; try { if (window.AztaApp && window.AztaApp.show) window.AztaApp.show(); } catch (e) {} }
     if (S.popT) showPop(S.popT);
     if (S.open) paintOv();
   }

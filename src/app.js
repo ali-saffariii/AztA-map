@@ -36,8 +36,8 @@ const rw=(a,b,c,d)=>['match',['get','class'],['motorway','trunk'],a,['primary'],
 const o='o',sl=(id,type,l,paint,extra={})=>({id,type,source:o,'source-layer':l,paint,...extra});
 const CITY=['lc','pk','wt','ww','rd','bd'],OPK={lc:'fill-opacity',pk:'fill-opacity',wt:'fill-opacity',ww:'line-opacity',rd:'line-opacity',bd:'fill-extrusion-opacity'},OPV={lc:.9,pk:1,wt:1,ww:1,rd:1,bd:.94};
 try{maplibregl.setRTLTextPlugin(window.AZTA_RTL_PLUGIN,true)}catch{}
-const map=new maplibregl.Map({container:'map',center:CITYD.center,zoom:CITYD.zoom,maxZoom:21,minZoom:8,maxPitch:85,pixelRatio:Math.min(devicePixelRatio||1,2),fadeDuration:0,attributionControl:{compact:true,customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> داده‌ی <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
- style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',light:{anchor:'viewport',color:'#9FB3FF',intensity:.35,position:[1.4,210,45]},sources:{o:{type:'vector',tiles:['tc://{z}/{x}/{y}'],minzoom:0,maxzoom:14}},layers:[
+const map=new maplibregl.Map({container:'map',center:CITYD.center,zoom:CITYD.zoom,maxZoom:21,minZoom:8,maxPitch:85,pixelRatio:Math.min(devicePixelRatio||1,2),fadeDuration:0,transformRequest:(u,t)=>{if(t==='Glyphs'){const m=/\/(\d+)-\d+\.pbf$/.exec(u);if(m&&![0,1536,8192,64256,65024].includes(+m[1]))return{url:u.replace(/\/\d+-\d+\.pbf$/,'/8192-8447.pbf')}}},attributionControl:{compact:true,customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> داده‌ی <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
+ style:{version:8,glyphs:new URL('./',location.href).href+'glyphs/{fontstack}/{range}.pbf',light:{anchor:'viewport',color:'#9FB3FF',intensity:.35,position:[1.4,210,45]},sources:{o:{type:'vector',tiles:['tc://{z}/{x}/{y}'],minzoom:0,maxzoom:14}},layers:[
  {id:'bg',type:'background',paint:{'background-color':'#0B1020'}},
  sl('lc','fill','landcover',{'fill-color':'#0F1D2B','fill-opacity':.9}),sl('pk','fill','park',{'fill-color':'#10263A'}),
  sl('wt','fill','water',{'fill-color':'#0A2C4A'}),sl('ww','line','waterway',{'line-color':'#0A2C4A','line-width':1}),
@@ -160,12 +160,15 @@ function setY(h,a){cy=Math.max(40,Math.min(H,h));sh.style.transition=a?'transfor
 function snap(k){ss=k;setY(snaps()[k],true);sh.classList.toggle('full',k==='full')}
 function sizeSheet(){H=Math.round(innerHeight*.86);sh.style.height=H+'px';setY(snaps()[ss],false)}
 addEventListener('resize',sizeSheet);sizeSheet();
-sh.addEventListener('pointerdown',e=>{prevSS=null;clearTimeout(mvT);document.body.classList.remove('mv');ds={x:e.clientX,y:e.clientY,ly:e.clientY,lt:e.timeStamp,v:0,m:null,y0:cy,id:e.pointerId,el:e.target.closest('[data-n]'),hd:!!e.target.closest('#hd')}});
+const scEl=$('#sc'),freeSc=()=>{scEl.style.touchAction=''};
+/* کشیدن پنل از هر نقطه: در حالت کامل اگر محتوا بالاست (scrollTop=0) و انگشت پایین برود، پنل پایین می‌آید؛ اگر بالا برود، محتوا اسکرول می‌شود. */
+sh.addEventListener('pointerdown',e=>{prevSS=null;clearTimeout(mvT);document.body.classList.remove('mv');const hd=!!e.target.closest('#hd'),top=ss==='full'&&!hd&&scEl.scrollTop<=0;if(top)scEl.style.touchAction='none';ds={x:e.clientX,y:e.clientY,ly:e.clientY,lt:e.timeStamp,v:0,m:null,y0:cy,id:e.pointerId,el:e.target.closest('[data-n]'),hd,top,s0:0}});
 sh.addEventListener('pointermove',e=>{if(!ds)return;const dx=e.clientX-ds.x,dy=e.clientY-ds.y;
- if(!ds.m){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(ds.el&&Math.abs(dx)>Math.abs(dy))ds.m='x';else if(ss!=='full'||ds.hd)ds.m='y';else{ds=null;return}try{sh.setPointerCapture(ds.id)}catch{}}
- if(ds.m==='y'){const dt=e.timeStamp-ds.lt;if(dt>0)ds.v=(e.clientY-ds.ly)/dt;ds.ly=e.clientY;ds.lt=e.timeStamp;setY(ds.y0-dy,false)}
+ if(!ds.m){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(ds.el&&Math.abs(dx)>Math.abs(dy))ds.m='x';else if(ss!=='full'||ds.hd)ds.m='y';else if(ds.top){if(dy>0)ds.m='y';else{ds.m='s';ds.s0=scEl.scrollTop}}else{ds=null;return}try{sh.setPointerCapture(ds.id)}catch{}}
+ if(ds.m==='s'){scEl.scrollTop=ds.s0-dy;if(scEl.scrollTop<=0&&dy>0){ds.m='y';ds.y0=cy;ds.y=e.clientY-0;ds.x=e.clientX;ds.ly=e.clientY;ds.lt=e.timeStamp;ds.v=0}else return}
+ if(ds.m==='y'){const dt=e.timeStamp-ds.lt;if(dt>0)ds.v=(e.clientY-ds.ly)/dt;ds.ly=e.clientY;ds.lt=e.timeStamp;setY(ds.y0-(e.clientY-ds.y),false)}
  else{ds.el.style.transform=`translateX(${dx}px)`;ds.el.dataset.lab=Math.abs(dx)>20?(dx>0?'مبدأ':'مقصد'):'';ds.el.dataset.side=dx>0?'r':'l';ds.el.style.background=Math.abs(dx)>70?(dx>0?'#D9A44133':'#A7402B33'):''}});
-const endDrag=e=>{if(!ds)return;const d=ds;ds=null;if(!d.m)return;supp=true;setTimeout(()=>supp=false,60);
+const endDrag=e=>{freeSc();if(!ds)return;const d=ds;ds=null;if(!d.m)return;supp=true;setTimeout(()=>supp=false,60);if(d.m==='s')return;
  if(d.m==='y'){const O3=['min','peek','half','full'],S=snaps();let k;if(Math.abs(d.v)>.45)k=O3[Math.max(0,Math.min(3,O3.indexOf(ss)+(d.v<0?1:-1)))];else k=O3.reduce((m,x)=>Math.abs(S[x]-cy)<Math.abs(S[m]-cy)?x:m,'peek');snap(k)}
  else{const dx=e.clientX-d.x,el=d.el;el.style.transform='';el.style.background='';delete el.dataset.lab;if(Math.abs(dx)>80)pick(+el.dataset.n,dx>0?'o':'d')}};
 sh.addEventListener('pointerup',endDrag);sh.addEventListener('pointercancel',endDrag);
@@ -539,7 +542,7 @@ async function ensureContours(){if(ctrBusy||map.getSource('ctrs')||!map.getLayer
   map.addSource('ctrs',{type:'vector',minzoom:8,maxzoom:15,tiles:[cs.contourProtocolUrl({thresholds:{8:[200,1000],10:[100,500],12:[50,250],13:[20,100],15:[10,50]},contourLayer:'contours',elevationKey:'ele',levelKey:'level',extent:4096,buffer:1})]});
   const cc=TH[th].cc;
   map.addLayer({id:'ctr',type:'line',source:'ctrs','source-layer':'contours',layout:{'line-join':'round'},paint:{'line-color':cc||'#8A6B43','line-opacity':cc?.85:.6,'line-width':['match',['get','level'],1,1.3,.5]}},'mc');
-  map.addLayer({id:'ctl',type:'symbol',source:'ctrs','source-layer':'contours',filter:['>',['get','level'],0],layout:{'symbol-placement':'line','text-field':['concat',['to-string',['get','ele']],' م'],'text-font':['Noto Sans Regular'],'text-size':10},paint:{'text-color':cc||'#6B4F2C','text-halo-color':cc?'#7A3F2E':'#ffffff','text-halo-width':1.4}},'mc');
+  map.addLayer({id:'ctl',type:'symbol',source:'ctrs','source-layer':'contours',filter:['>',['get','level'],0],layout:{'symbol-placement':'line','text-field':['concat',['to-string',['get','ele']],' م'],'text-font':['Gramophone'],'text-size':10},paint:{'text-color':cc||'#6B4F2C','text-halo-color':cc?'#7A3F2E':'#ffffff','text-halo-width':1.4}},'mc');
   vis(['ctr','ctl'],LS.mt||th==='nature')}catch(e){console.warn('contours',e);ctrBusy=false}}
 function illFx(on){if(window.AztaIllus)vis(AztaIllus.LAYERS,on);if(on)vis(['vtw','vtp','vtf'],true);
  PP('bd','fill-extrusion-pattern',on&&map.hasImage('il-win')?'il-win':null);PP('bd','fill-extrusion-vertical-gradient',!on)}
@@ -602,7 +605,7 @@ map.on('load',()=>{ if(map.getSource('dem'))return;
  map.addLayer({id:'mtl',type:'line',source:'mtr',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FC4C02','line-width':['interpolate',['linear'],['zoom'],10,3.4,16,7.5]}},'ac');
   map.addLayer({id:'mtp',type:'circle',source:'mtr',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,6,16,10],'circle-color':['match',['get','k'],'s','#1FA34A','#111111'],'circle-stroke-color':'#ffffff','circle-stroke-width':3}},'ac');
  /* نام خیابان/کوچه و پلاک */
-  const NM=['coalesce',['get','name:fa'],['get','name'],['get','name_en']],FN=['Noto Sans Regular'];
+  const NM=['coalesce',['get','name:fa'],['get','name'],['get','name_en']],FN=['Gramophone'];
   map.addLayer({id:'rn',type:'symbol',source:o,'source-layer':'transportation_name',minzoom:13.5,layout:{'symbol-placement':'line','text-field':NM,'text-font':FN,'text-size':['interpolate',['linear'],['zoom'],13.5,10,17,14],'text-max-angle':35,'symbol-spacing':260},paint:{'text-color':'#B8C2E6','text-halo-color':'#0B1020','text-halo-width':1.6}});
   map.addLayer({id:'hn',type:'symbol',source:o,'source-layer':'housenumber',minzoom:16.5,layout:{'text-field':['get','housenumber'],'text-font':FN,'text-size':['interpolate',['linear'],['zoom'],16.5,10,19,13]},paint:{'text-color':'#8E99B8','text-halo-color':'#0B1020','text-halo-width':1.4}});
   try{loadExt(JSON.parse(localStorage.getItem('ext')||'null'))}catch{}
@@ -679,5 +682,5 @@ window.show=show;
 /* فقط در build تست: دسترسی تست‌های مرورگر به وضعیت داخلی ماژول (در build تولید حذف می‌شود) */
 if(import.meta.env.MODE==='test')window.__aztaEval=c=>eval(c);
 /* پل کوچک برای ماژول‌های جانبی (شخصی‌سازی): فقط خواندن داده و فرمان مسیریابی */
-window.AztaApp={map,crowd:crowdAt,mode:()=>mode,pickPoint:(la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,mode,{lo,la})},setES:v=>{if(v!=='illus'&&v!=='real')return;ES=v;try{localStorage.setItem('es',v)}catch{}Object.assign(TH.earth,v==='real'?REAL:ILL);applyTheme(th,false)},es:()=>ES,setQuality:q=>{if(!['low','mid','high'].includes(q))return;Q3=q;try{localStorage.setItem('q3',q)}catch{}applyLayers()},quality:()=>Q3,me:()=>me,mm:()=>mmMode,sel:()=>sel,dp:()=>DP,op:()=>OP,goPt:(role,la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,role==='o'?'o':'d',b>=12?{lo,la}:null)},alt:()=>[mmAlt,mmI],setAlt:(i,r)=>{mmAlt[i]=r},redraw:()=>mmDraw(false),st:()=>ST,od:()=>[O,D],toast,nearest:()=>nearest(),selectSt:i=>selectSt(i),go:(o,d)=>{if(o!=null){O=o;OP=null}if(d!=null){D=d;DP=null}plan()}};
+window.AztaApp={map,crowd:crowdAt,mode:()=>mode,pickPoint:(la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,mode,{lo,la})},setES:v=>{if(v!=='illus'&&v!=='real')return;ES=v;try{localStorage.setItem('es',v)}catch{}Object.assign(TH.earth,v==='real'?REAL:ILL);applyTheme(th,false)},es:()=>ES,setQuality:q=>{if(!['low','mid','high'].includes(q))return;Q3=q;try{localStorage.setItem('q3',q)}catch{}applyLayers()},quality:()=>Q3,me:()=>me,mm:()=>mmMode,sel:()=>sel,dp:()=>DP,op:()=>OP,goPt:(role,la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,role==='o'?'o':'d',b>=12?{lo,la}:null)},alt:()=>[mmAlt,mmI],setAlt:(i,r)=>{mmAlt[i]=r},redraw:()=>mmDraw(false),st:()=>ST,od:()=>[O,D],toast,nearest:()=>nearest(),selectSt:i=>selectSt(i),show:()=>show(),go:(o,d)=>{if(o!=null){O=o;OP=null}if(d!=null){D=d;DP=null}plan()}};
 import('./settings-ui.js');import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');import('./street-ui.js');import('./offline-ui.js');import('./extras-ui.js');import('./geo-ui.js');import('./viz-ui.js');

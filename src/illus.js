@@ -35,7 +35,7 @@
     add({ id: 'icar', type: 'symbol', source: src, 'source-layer': 'transportation', minzoom: 17.5, filter: ['in', ['get', 'class'], ['literal', ['trunk', 'primary', 'secondary', 'tertiary', 'minor']]],
       layout: { 'symbol-placement': 'line', 'symbol-spacing': 280, 'icon-image': 'il-car', 'icon-size': ['interpolate', ['linear'], ['zoom'], 16, 0.7, 19, 1.35], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true } }, beforeTop);
     add({ id: 'itag', type: 'symbol', source: src, 'source-layer': 'poi', minzoom: 15.5, filter: ['all', ['has', 'name'], ['in', ['get', 'class'], ['literal', ['hospital', 'school', 'college', 'museum', 'attraction', 'monument', 'stadium', 'zoo', 'library', 'theatre', 'cinema', 'town_hall', 'place_of_worship', 'park', 'lodging', 'bank']]]],
-      layout: { 'icon-image': 'il-tag', 'icon-text-fit': 'both', 'icon-text-fit-padding': [3, 8, 3, 8], 'text-field': NAME, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-max-width': 9, 'text-padding': 6, 'text-anchor': 'center', 'icon-allow-overlap': false },
+      layout: { 'icon-image': 'il-tag', 'icon-text-fit': 'both', 'icon-text-fit-padding': [3, 8, 3, 8], 'text-field': NAME, 'text-font': ['Gramophone'], 'text-size': 11, 'text-max-width': 9, 'text-padding': 6, 'text-anchor': 'center', 'icon-allow-overlap': false },
       paint: { 'text-color': '#ffffff' } });
   }
   window.AztaIllus = { load: load, addLayers: addLayers, LAYERS: ['icar', 'itag'], keys: function () { return Object.keys(IMAGES); }, svg: function (k) { var d = IMAGES[k]; return wrap(d[0], d[1], d[2]); } };

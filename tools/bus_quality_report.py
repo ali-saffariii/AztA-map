@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """گزارش کیفیت داده‌ی اتوبوس (بدون تغییر داده): یال‌های طولانی، ایستگاه‌های بدون مسیر، مسیرهای خیلی کوتاه، ایستگاه‌های خارج محدوده.
-خروجی: docs/DATA-QUALITY.md   اجرا: python3 tools/bus_quality_report.py"""
+خروجی: docs/GUIDE.md   اجرا: python3 tools/bus_quality_report.py"""
 import json, math, os, collections
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 b = json.load(open(os.path.join(root, 'public/data/tehran-bus.json'), encoding='utf-8'))
@@ -27,5 +27,5 @@ L = ['# کیفیت داده‌ی اتوبوس (خودکار، `tools/bus_quality
 for d, c, m, a, z in sorted(long_edges, reverse=True): L.append(f'| {d} | {c} | {m} | {a} | {z} |')
 L += ['', '## ایستگاه‌های خارج محدوده', ''] + [f'- {s[1]} ({s[2]}, {s[3]})' for s in out]
 L += ['', '## مسیرهای کوتاه', ''] + [f'- {i} (خط {c}): {n} ایستگاه' for i, c, n in short[:50]]
-open(os.path.join(root, 'docs/DATA-QUALITY.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+open(os.path.join(root, 'docs/GUIDE.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('unused', len(unused), 'out', len(out), 'short', len(short), 'long', len(long_edges))

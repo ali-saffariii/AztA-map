@@ -88,8 +88,11 @@ async function shareRoute() {
   try { if (navigator.share) { await navigator.share({ title: 'مسیر در AztA', text: 'این مسیر را در AztA ببین', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); toast('لینک مسیر کپی شد'); } catch { modal('لینک مسیر', [url], [['بستن']]); }
 }
+const SVG_CMP = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
 function injectShare() {
-  const acts = document.querySelector('#hd .acts'); if (!acts || $('#shr')) return;
+  const acts = document.querySelector('#hd .acts'); if (!acts) return;
+  if (!$('#cmpb') && window.Companion) { const c = el('button', { type: 'button', id: 'cmpb', className: 'ib sq2', 'aria-label': 'همراه سفر؛ کتاب و پادکست هم‌اندازه‌ی مسیر' }); c.innerHTML = SVG_CMP; c.onclick = () => { try { window.Companion.open(); } catch (e) { console.warn(e); } }; acts.append(c); }
+  if ($('#shr')) return;
   const b = el('button', { type: 'button', id: 'shr', className: 'ib sq2', 'aria-label': 'اشتراک‌گذاری مسیر' }); b.innerHTML = SVG_SHARE; b.onclick = shareRoute; acts.append(b);
 }
 

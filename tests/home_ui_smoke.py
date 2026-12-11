@@ -48,6 +48,16 @@ with sync_playwright() as p:
         chk('out-of-city link ignored', ev(pg3, "O==null&&D==null"))
         pg4, errs4 = boot(ctx, BASE + '?o=zz&d=<script>'); pg4.wait_for_timeout(1000)
         chk('garbage link ignored', ev(pg4, "O==null&&D==null") and not errs4, errs4)
+    # دکمه‌ی همراه سفر کنار «شروع»
+    chk('companion button next to start', q('#cmpb') == 1)
+    pg.evaluate("document.querySelector('#cmpb').click()"); pg.wait_for_timeout(600)
+    chk('companion overlay opens from button', pg.evaluate("!!document.querySelector('.tc-ov, #tc-ov, [class*=tc-ov]')"))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    # کشیدن پنل از هر نقطه: در حالت کامل، کشیدن روی محتوا باید پنل را پایین بیاورد
+    ev(pg, "snap('full')"); pg.wait_for_timeout(600)
+    box = pg.evaluate("(()=>{const r=document.querySelector('#sc').getBoundingClientRect();return [r.left+r.width/2,r.top+60]})()")
+    pg.mouse.move(box[0], box[1]); pg.mouse.down(); pg.mouse.move(box[0], box[1] + 60, steps=4); pg.mouse.move(box[0], box[1] + 260, steps=8); pg.mouse.up(); pg.wait_for_timeout(700)
+    chk('drag on content (not header) lowers a full sheet', ev(pg, "ss") != 'full', ev(pg, "ss"))
     # هشدار نزدیک‌شدن
     ev(pg, "O=0;D=ST.length-1;mmMode='metro';plan()"); pg.wait_for_timeout(1000)
     pg.evaluate("document.querySelector('#go').click()"); pg.wait_for_timeout(600)
