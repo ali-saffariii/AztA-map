@@ -58,6 +58,17 @@ with sync_playwright() as p:
     box = pg.evaluate("(()=>{const r=document.querySelector('#sc').getBoundingClientRect();return [r.left+r.width/2,r.top+60]})()")
     pg.mouse.move(box[0], box[1]); pg.mouse.down(); pg.mouse.move(box[0], box[1] + 60, steps=4); pg.mouse.move(box[0], box[1] + 260, steps=8); pg.mouse.up(); pg.wait_for_timeout(700)
     chk('drag on content (not header) lowers a full sheet', ev(pg, "ss") != 'full', ev(pg, "ss"))
+    # بازشدن همراه سفر پنل را کامل می‌کند و همه‌ی دکمه‌ها با اسکرول قابل‌دسترس‌اند
+    pg.set_viewport_size({'width': 375, 'height': 764}); pg.wait_for_timeout(400)
+    ev(pg, "snap('half')"); pg.wait_for_timeout(500)
+    tg = pg.evaluate("!!document.querySelector('#tc-slot [data-tc=toggle]')")
+    if tg:
+        pg.evaluate("document.querySelector('#tc-slot [data-tc=toggle]').click()"); pg.wait_for_timeout(900)
+        chk('expanding companion opens the sheet fully', ev(pg, "ss") == 'full', ev(pg, "ss"))
+    pg.evaluate("document.querySelector('#sheet').scrollTop=99999"); pg.wait_for_timeout(300)
+    low = pg.evaluate("""(()=>{const vh=innerHeight;return [...document.querySelectorAll('#sheet button')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect().bottom).reduce((a,b)=>Math.max(a,b),0)<=vh+0.5})()""")
+    chk('lowest sheet button is inside the screen after scrolling', low)
+    pg.evaluate("document.querySelector('#sheet').scrollTop=0")
     # هشدار نزدیک‌شدن
     ev(pg, "O=0;D=ST.length-1;mmMode='metro';plan()"); pg.wait_for_timeout(1000)
     pg.evaluate("document.querySelector('#go').click()"); pg.wait_for_timeout(600)

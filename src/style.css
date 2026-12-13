@@ -400,3 +400,6 @@ body.nat .lbl.pkl::before{content:"";display:block;width:6px;height:6px;margin:0
 /* تب‌های تنظیمات: چندخطی تا هیچ تبی پنهان نماند */
 .stabs{flex-wrap:wrap;overflow:visible}
 .stabs button{flex:1 1 auto}
+
+/* ===== شهر ایزومتریک: انتخاب‌گر زمان فقط وقتی این سبک فعال است ===== */
+#isoT,#isoL{display:none}body.isoOn #isoL{display:block}body.isoOn #isoT{display:grid;grid-template-columns:1.5fr 1fr 1fr}

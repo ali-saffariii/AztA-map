@@ -132,3 +132,13 @@ button:active{transform:scale(.97)}
 .qkb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .md>.g p{line-height:1.9;margin:8px 0;word-break:break-all}
 #nav .ib.on{background:var(--ac);color:var(--bg,#fff)}
+
+/* ---- v0.12.2: پنل مسیر در حالت کامل یکپارچه اسکرول می‌شود؛ هیچ دکمه‌ای بیرون پنل نمی‌ماند ---- */
+#sheet.full{overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#sheet.full>#hd{flex:none}
+#sheet.full>#sc{overflow:visible;flex:none;min-height:auto;touch-action:auto;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+/* کشو: ردیف‌های یکدست (به‌جای ردیف آخرِ تک‌دکمه) و فاصله‌ی دکمه‌های پایین */
+#drawer{max-height:calc(100% - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#drawer .chips{display:flex;flex-wrap:wrap;gap:6px}
+#drawer .chips button{flex:1 1 calc(25% - 6px);min-width:64px;padding-inline:4px}
+#drawer>button,#drawer>.wide{display:block;width:100%;margin-top:8px}

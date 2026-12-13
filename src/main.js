@@ -14,6 +14,7 @@ import '../engine/prefs.js';
 import '../engine/share.js';
 import './vintage.js';
 import './illus.js';
+import './iso.js';
 import { initAnalytics } from './analytics.js';
 
 window.maplibregl = maplibregl;

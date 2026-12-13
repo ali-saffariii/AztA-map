@@ -274,7 +274,7 @@
     var b = e.target.closest('[data-tc]');
     if (!b) return;
     var a = b.dataset.tc;
-    if (a === 'toggle') { S.exp = !S.exp; refresh(); }
+    if (a === 'toggle') { S.exp = !S.exp; refresh(); if (S.exp && window.AztaApp && window.AztaApp.full) { try { window.AztaApp.full(); } catch (e) {} } }
     else if (a === 'cat') { S.cat = b.dataset.id; refresh(); }
     else if (a === 'pclose') hidePop(false);
     else if (a === 'all') { hidePop(false); openAll(); }
