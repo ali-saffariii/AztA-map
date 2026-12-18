@@ -406,3 +406,19 @@ body.nat .lbl.pkl::before{content:"";display:block;width:6px;height:6px;margin:0
 
 /* متن فقط برای خواننده‌ی صفحه (و innerText)؛ دیده نمی‌شود. چیپ خط اتوبوس/BRT فقط عدد دارد و بدون این، «اتوبوس» بودنش برای صفحه‌خوان معلوم نبود. */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ===== چیدمان پنل مسیر: فاصله‌ی یکنواخت، بدون چسبیدن و روی‌هم‌افتادن ===== */
+/* علت اصلی: .btn حاشیه‌ی عمودی ۸px داشت ولی دکمه‌های مربعی کنارش نه؛ در ردیف .acts ناهم‌تراز می‌شدند و کل ردیف به بلوک بالا/پایین می‌چسبید */
+.acts{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;margin:4px 0 14px}
+.acts .btn{margin:0;flex:1 1 0;min-width:0;min-height:54px}
+.acts .sq2{flex:none;width:54px;height:54px;padding:0;display:flex;align-items:center;justify-content:center}
+.acc{display:flex;margin:0 0 10px}
+.acc.warn{align-items:flex-start;line-height:1.9}
+.lt .acc.warn{background:#c98a1a18;border-color:#b9791f66;color:#7A4B0A}
+.alts{margin:0 0 12px}
+.sum{margin-bottom:10px}
+.seq{margin-bottom:12px}
+.modes,.rt2{margin-bottom:12px}
+.leg,details.leg{margin:0 0 10px}
+#sc>.leg:last-child,#sc>details.leg:last-child{margin-bottom:0}
+@media (max-width:370px){.acts{gap:8px}.acts .sq2{width:48px;height:48px}}

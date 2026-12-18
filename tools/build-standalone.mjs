@@ -36,7 +36,7 @@ const css = (r.outputFiles.find((f) => f.path.endsWith('.css')) || { text: '' })
 const rd = (p) => readFileSync(p, 'utf8');
 let html = rd('index.html');
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,
-  `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src * data: blob:; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">`);
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src * data: blob:; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">`);
 html = html.replace(/<link rel="(apple-touch-icon|icon|manifest)"[^>]*>/g, '');
 html = html.replace('</head>',
   `<link rel="stylesheet" href="${CDN}/maplibre-gl@${ML}/dist/maplibre-gl.css">\n<link rel="stylesheet" href="${CDN}/vazirmatn@${VZ}/Vazirmatn-font-face.css">\n<style>\n/* ===== CSS: style.css + modern.css ===== */\n${css}\n</style>\n</head>`);

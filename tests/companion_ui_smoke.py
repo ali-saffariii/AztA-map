@@ -20,6 +20,13 @@ with sync_playwright() as p:
     chk('tap opens suggestions', q('#tc-slot .tc-mc') > 0 and pg.evaluate("document.querySelector('#tc-slot [data-tc=toggle]').getAttribute('aria-expanded')") == 'true', q('#tc-slot .tc-mc'))
     pg.evaluate("document.querySelector('#tc-slot [data-tc=toggle]').click()"); pg.wait_for_timeout(400)
     chk('tap again collapses', q('#tc-slot .tc-mc') == 0)
+    # --- جلد و پخش‌کننده (داده‌ی پیش‌فرض audio ندارد، پس دکمه‌ی پخش نباید باشد) ---
+    pg.evaluate("document.querySelector('#tc-slot [data-tc=toggle]').click()"); pg.wait_for_timeout(400)
+    chk('items without audio have no play button', q('#tc-slot .tc-pb') == 0)
+    chk('items without audio keep platform link', q('#tc-slot .tc-lk') > 0)
+    chk('cover tiles have no gradient', pg.evaluate("[...document.querySelectorAll('.tc-cv')].every(e=>!/gradient/.test(getComputedStyle(e).backgroundImage))"))
+    chk('player bar hidden until something plays', pg.evaluate("!document.querySelector('.tc-bar')||!document.querySelector('.tc-bar').classList.contains('on')"))
+    pg.evaluate("document.querySelector('#tc-slot [data-tc=toggle]').click()"); pg.wait_for_timeout(300)
     pg.evaluate("document.querySelector('#go').click()"); pg.wait_for_timeout(800)
     chk('starting the ride does NOT pop up suggestions', q('.tc-pop') == 0)
     chk('no page errors', not errs, errs)
