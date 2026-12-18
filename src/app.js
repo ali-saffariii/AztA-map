@@ -229,7 +229,7 @@ function mmHtml(){
  const meta=[`<span>${Ic(IC.clock,14)}${arr.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</span>`,`<span>${dtxt(r.distanceM)}</span>`];
  if(!solo&&r.transfers)meta.push(`<span>${nf(r.transfers)} تعویض</span>`);
  if(r.ascent!=null)meta.push(`<span>${Ic(IC.up,14)}${nf(r.ascent)} متر</span>`);
- const seq=r.legs.map(l=>{const t=Math.max(1,Math.round(l.min+(l.wait||0)));const c=mmColor(l);return`<span class="sq" style="--c:${c}">${l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${l.type==='walk'||l.type==='bike'||l.type==='car'?'var(--f2)':c};${l.type==='walk'||l.type==='bike'||l.type==='car'?'color:var(--tx)':''}">${Ic(IC[l.type==='brt'?'brt':l.type],14)}${l.type==='bus'?nf(+l.code):l.type==='brt'?nf(+l.line.slice(1)):''}</span>`}<small>${nf(t)}</small></span>`}).join('<i class="gt">›</i>');
+ const seq=r.legs.map(l=>{const t=Math.max(1,Math.round(l.min+(l.wait||0)));const c=mmColor(l);return`<span class="sq" style="--c:${c}">${l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${l.type==='walk'||l.type==='bike'||l.type==='car'?'var(--f2)':c};${l.type==='walk'||l.type==='bike'||l.type==='car'?'color:var(--tx)':''}">${Ic(IC[l.type==='brt'?'brt':l.type],14)}${l.type==='bus'?'<span class="vh">اتوبوس </span>'+nf(+l.code):l.type==='brt'?'<span class="vh">BRT </span>'+nf(+l.line.slice(1)):''}</span>`}<small>${nf(t)}</small></span>`}).join('<i class="gt">›</i>');
  let hd=top+`<div class="sum" role="status" aria-label="مدت مسیر تقریبی"><div class="big"><small>≈</small><b>${nf(mins)}</b><span>دقیقه</span></div><div class="meta">${meta.join('')}</div></div><div class="seq" aria-hidden="true">${seq}</div>`;
   const hm=t=>new Date(t).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}),wk=x=>nf(Math.max(1,Math.round(x.min)));
   if(r.access){const t0=Date.now()+r.access.min*6e4;hd+=`<div class="acc" role="note">${Ic(IC.walk,16)}<span>پیاده تا ایستگاه <b>${esc(r.access.station)}</b>: ${wk(r.access)} دقیقه (${dtxt(r.access.m)}) · حدود ساعت ${hm(t0)} به ایستگاه می‌رسید</span></div>`}
@@ -238,7 +238,7 @@ function mmHtml(){
  if(mmAlt.length>1)hd+=`<div class="alts">`+mmAlt.map((a,k)=>`<button data-alt="${k}" class="${k===mmI?'on':''}" aria-label="${MCN[a.criteria]}"><b>${nf(Math.round(a.totalMin))}</b><span>${MCN[a.criteria]}</span></button>`).join('')+`</div>`;
  hd+=`<div class="acts"><button class="btn go" id="go">${Ic(IC.play,18)}<span>شروع</span></button><button class="ib sq2" id="arb2" aria-label="راهنمای واقعیت افزوده">${Ic(IC.ar,22)}</button></div>`+(window.Companion?Companion.html(mins):'');
  const bd=r.legs.map(l=>{const col=mmColor(l),tr=l.stops,tm=nf(Math.max(1,Math.round(l.min)));
-  const ico=l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${l.type==='walk'||l.type==='bike'||l.type==='car'?'var(--f2)':col};${l.type==='walk'||l.type==='bike'||l.type==='car'?'color:var(--tx)':''}">${Ic(IC[l.type==='brt'?'brt':l.type],14)}${l.type==='bus'?nf(+l.code):l.type==='brt'?nf(+l.line.slice(1)):''}</span>`;
+  const ico=l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${l.type==='walk'||l.type==='bike'||l.type==='car'?'var(--f2)':col};${l.type==='walk'||l.type==='bike'||l.type==='car'?'color:var(--tx)':''}">${Ic(IC[l.type==='brt'?'brt':l.type],14)}${l.type==='bus'?'<span class="vh">اتوبوس </span>'+nf(+l.code):l.type==='brt'?'<span class="vh">BRT </span>'+nf(+l.line.slice(1)):''}</span>`;
   const sub=tr?`${nf(l.stops.length-1)} ایستگاه`:dtxt(l.m);
   const head=`<span class="lg">${ico}<b>${esc(l.to==='مقصد'?lab(D,DP):l.to)}</b></span><span class="lm">${sub} · ${tm} د</span>`;
   return tr?`<details class="leg"><summary>${head}</summary>${l.stops.map(x=>`<div class="stp" style="--c:${col}"><i></i>${esc(x)}</div>`).join('')}</details>`:`<div class="leg"><div class="sm">${head}</div></div>`}).join('');
@@ -302,7 +302,7 @@ function jAdvance(){if(!J||!me||me.acc>=150)return;let moved=false;
     if(hav(me.la,me.lo,p.la,p.lo)<near){rp=j;moved=true;break}}
   if(moved){hap(15);navBar();focusRp()}else checkOff()}
 function startRide(){const r=mmAlt[mmI];if(!r)return;apr=new Set();lastSpoken='';J=jBuild(r);ride=true;rp=0;offRoute=false;offN=0;startLoc(true);navBar();show();snap('peek');setView('d3');lockScreen();hap(25)}
-function endRide(){try{hasTTS()&&speechSynthesis.cancel()}catch{}lastSpoken='';ride=false;J=null;offRoute=false;window.Companion&&Companion.hidePopup();navBar();show();wl&&wl.release()}
+function endRide(){try{hasTTS()&&speechSynthesis.cancel()}catch{}lastSpoken='';ride=false;J=null;offRoute=false;window.Companion&&Companion.hidePopup();navBar();show();unlockScreen()}
 /* راهنمای صوتی فارسی (Web Speech): اختیاری و پیش‌فرض خاموش؛ به صدای فارسیِ نصب‌شده روی دستگاه بستگی دارد. */
 let voiceOn=false,lastSpoken='';
 const hasTTS=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch{return false}};
@@ -319,7 +319,12 @@ function stepRide(d){if(!J)return;rp=Math.max(0,Math.min(J.pts.length-1,rp+d));h
 function focusRp(){if(!fol&&J){const p=J.pts[rp];map.easeTo({center:[p.lo,p.la],padding:{bottom:snaps().peek+30},duration:600})}}
 let nsx=null;const nv=$('#nav');nv.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))nsx=e.clientX});
 nv.addEventListener('pointerup',e=>{if(nsx==null)return;const dx=e.clientX-nsx;nsx=null;if(dx<-60)stepRide(1);else if(dx>60)stepRide(-1)});
-let wl=null;async function lockScreen(){try{wl=await navigator.wakeLock.request('screen')}catch{}}
+let wl=null,wlBusy=false;
+/* قفل روشن‌ماندن صفحه: مرورگر قفل را وقتی صفحه پنهان می‌شود خودش رها می‌کند؛ پس با برگشتن دوباره می‌گیریم. فقط تا وقتی سفر یا AR فعال است نگه داشته می‌شود. */
+const lockWanted=()=>!!(ride||arOn);
+async function lockScreen(){if(wlBusy||!navigator.wakeLock||document.hidden||(wl&&!wl.released))return;wlBusy=true;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null});if(!lockWanted()){wl.release();wl=null}}catch{}wlBusy=false}
+function unlockScreen(){if(lockWanted())return;try{wl&&wl.release()}catch{}wl=null}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lockWanted())lockScreen()});
 /* ---------- منوی کناری و تمام‌صفحه‌ی خودکار ---------- */
 const dr=$('#drawer'),ed=$('#edge');let eg=null,dgs=null;
 try{autoHide=localStorage.getItem('ah')!=='0'}catch{}
@@ -393,7 +398,7 @@ async function startCompass(){if(sensOn)return;sensOn=true;
 $('#fol').onclick=()=>{startLoc(true);fol=(fol+1)%3;fb();if(fol&&me)map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),15),bearing:fol===2&&me.hdg!=null?me.hdg:map.getBearing(),duration:700})};
 $('#pok').onclick=()=>{$('#perm').style.display='none';startLoc(true);maybeGuide()};$('#pno').onclick=()=>{$('#perm').style.display='none';maybeGuide()};
 (async()=>{let st='prompt';try{st=(await navigator.permissions.query({name:'geolocation'})).state}catch{}
- if(st==='granted'){startLoc(false);addEventListener('pointerdown',()=>startCompass(),{once:true});maybeGuide()}else if(st==='prompt')$('#perm').style.display='flex';else maybeGuide()})();
+ if(st==='granted'){startLoc(false);['click','touchend'].forEach(t=>addEventListener(t,()=>startCompass(),{once:true,passive:true}));maybeGuide()}else if(st==='prompt')$('#perm').style.display='flex';else maybeGuide()})();
 /* ---------- AR ---------- */
 const arE=$('#ar'),arV=$('#arv'),arL=$('#arl'),arI=$('#arinfo'),arC=$('#arch'),arR=$('#rad');let arOn=false,arS=null,arF=0,arT=null,arLt=0,arK='';
 /* به‌روزرسانی هوشمند DOM: عناصر قبلی دوباره استفاده می‌شوند و فقط موقعیتشان عوض می‌شود (حرکت نرم، بدون پرش) */
@@ -411,7 +416,7 @@ async function openAR(){drawer(false);if(dev.R==null)sensOn=false;startLoc(true)
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(isSecureContext?'دوربین در این مرورگر در دسترس نیست':'دوربین فقط روی HTTPS کار می‌کند');return}
  try{arS=await cam();arV.setAttribute('playsinline','');arV.muted=true;arV.srcObject=arS;await arV.play().catch(()=>{})}catch(e){toast(e&&e.name==='NotAllowedError'?'اجازه‌ی دوربین داده نشد؛ از تنظیمات مرورگر مجاز کنید':'دوربین در دسترس نیست');return}
  arOn=true;arK='';arE.style.display='block';hap(15);lockScreen();arLoop()}
-function closeAR(){arOn=false;cancelAnimationFrame(arF);if(arS)arS.getTracks().forEach(t=>t.stop());arS=null;arV.srcObject=null;arE.style.display='none'}
+function closeAR(){arOn=false;cancelAnimationFrame(arF);if(arS)arS.getTracks().forEach(t=>t.stop());arS=null;arV.srcObject=null;arE.style.display='none';unlockScreen()}
 $('#arb').onclick=openAR;$('#arx').onclick=closeAR;document.addEventListener('visibilitychange',()=>{if(arOn&&!document.hidden)arV.play().catch(()=>{})});addEventListener('orientationchange',()=>{if(arOn)arL._h=null});
 function arLoop(t){if(!arOn)return;arF=requestAnimationFrame(arLoop);if(t-arLt<50)return;arLt=t;try{arDraw()}catch(e){console.warn(e)}}
 /* مسیر زمینی در AR: پای پیاده/دوچرخه/ماشین‌ِ فعلی روی خیابان، به‌صورت نوار روی زمین و فلش‌های جهت */
