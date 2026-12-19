@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "cities": [
+  {
+   "id": "tehran",
+   "fa": "تهران",
+   "en": "Tehran",
+   "country": "IR"
+  }
+ ],
+ "note": "برای افزودن شهر: فایل data/<id>.json (tools/build_city_data.py) و اختیاری data/<id>-places.json را بسازید و اینجا ثبت کنید."
+}

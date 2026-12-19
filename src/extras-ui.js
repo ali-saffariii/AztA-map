@@ -33,6 +33,6 @@ function decorate() {
   if (!r || !r.distanceM || r.mode === 'walk' || r.mode === 'bike') { old && old.remove(); return; }
   const km = r.distanceM / 1000, own = r.legs.reduce((a, l) => a + (l.m / 1000) * (l.type === 'metro' ? EF.metro : (l.type === 'brt' || l.type === 'bus') ? EF.bus : 0), 0), saved = Math.max(0, km * EF.car - own);   // هر پا با ضریب وسیله‌ی خودش؛ پیاده/دوچرخه صفر
   const txt = `اثر زیست‌محیطی (تخمینی): نسبت به خودروی شخصی حدود ${nf(Math.round(saved * 100) / 100)} کیلوگرم CO₂ کمتر برای ${nf(Math.round(km * 10) / 10)} کیلومتر.`;
-  if (old) { if (old.textContent !== txt) old.textContent = txt; } else if (!sc.querySelector('#eco')) { const d = document.createElement('div'); d.id = 'eco'; d.style.cssText = 'font-size:12px;color:var(--mu);margin:8px 0'; d.textContent = txt; sc.append(d); }
+  if (old) { if (old.dataset.src !== txt) { old.dataset.src = txt; old.textContent = txt; } } else if (!sc.querySelector('#eco')) { const d = document.createElement('div'); d.id = 'eco'; d.dataset.src = txt; d.style.cssText = 'font-size:12px;color:var(--mu);margin:8px 0'; d.textContent = txt; sc.append(d); }
 }
 new MutationObserver(() => { try { decorate(); } catch (e) {} }).observe($('#sheet'), { childList: true, subtree: true, attributes: true });

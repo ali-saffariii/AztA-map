@@ -325,3 +325,39 @@ assert.strictEqual(S.build('https://x.y/', null, { la: 1, lo: 1 }), null);
 console.log('share.test.js OK');
 
 }
+
+// ===== i18n (فارسی ← انگلیسی) و داده‌ی گردشگری =====
+{
+const assert = require('assert');
+const I = require('../engine/i18n.js');
+const city = require('../public/data/tehran.json');
+const places = require('../public/data/tehran-places.json');
+let n = 0;
+const t = (name, f) => { f(); n++; console.log('ok  ' + name); };
+I.setStations(city.metro.stations.map((s) => [s.n, s.en]));
+t('i18n: every station has an English name', () => assert(city.metro.stations.every((s) => s.en && /^[\x20-\x7e]+$/.test(s.en))));
+t('i18n: navigation sentences', () => {
+  assert.strictEqual(I.translate('۳ ایستگاه تا میدان آزادی'), '3 stops to Meydan-e Azadi');
+  assert.strictEqual(I.translate('ایستگاه بعد پیاده شوید'), 'Get off at the next stop');
+  assert.strictEqual(I.translate('سوار خط ۴ شوید'), 'Board Line 4');
+  assert.strictEqual(I.translate('پس از ۳۰۰ متر به راست بپیچید'), 'In 300 m, turn right');
+  assert.strictEqual(I.translate('۱۱ ایستگاه · ۲۵ د'), '11 stops · 25 min');
+});
+t('i18n: text without Persian is untouched, unknown Persian is left as is', () => {
+  assert.strictEqual(I.translate('Hello 12'), 'Hello 12');
+  assert(/[\u0600-\u06FF]/.test(I.translate('یک جمله‌ی ناشناخته')));
+});
+t('i18n: digits and separators', () => assert.strictEqual(I.translate('۲۳٫۴ کیلومتر'), '23.4 km'));
+t('places: schema, unique ids, valid coordinates inside city bounds', () => {
+  const ids = new Set(); const [w, s, e, nn] = city.bounds;
+  places.places.forEach((p) => {
+    assert(p.id && !ids.has(p.id)); ids.add(p.id);
+    assert(p.fa && p.en && p.dfa && p.den && p.cat);
+    assert(p.lon >= w - 0.3 && p.lon <= e && p.lat >= s - 0.3 && p.lat <= nn, p.id);
+    assert(places.categories.some((c) => c.id === p.cat), p.id + ' category');
+  });
+  places.tours.forEach((x) => { assert(x.stops.length >= 2); x.stops.forEach((id) => assert(ids.has(id), id)); });
+  assert(places.note_fa && places.note_en);
+});
+console.log(n + ' i18n/places tests passed');
+}

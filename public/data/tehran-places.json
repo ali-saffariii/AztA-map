@@ -1,0 +1,250 @@
+{
+ "schema": 1,
+ "city": "tehran",
+ "note_fa": "مختصات تقریبی‌اند (چند ده تا چند صد متر خطا) و زنده یا تأییدشده نیستند. ساعت کار و قیمت بلیت در این داده نیست؛ پیش از رفتن بررسی کنید.",
+ "note_en": "Coordinates are approximate (tens to a few hundred metres) and not live or verified. Opening hours and ticket prices are not in this data; check before you go.",
+ "categories": [
+  {
+   "id": "history",
+   "fa": "تاریخی",
+   "en": "History"
+  },
+  {
+   "id": "culture",
+   "fa": "فرهنگی",
+   "en": "Culture"
+  },
+  {
+   "id": "view",
+   "fa": "نمادها و دید",
+   "en": "Landmarks & views"
+  },
+  {
+   "id": "park",
+   "fa": "بوستان",
+   "en": "Parks"
+  },
+  {
+   "id": "market",
+   "fa": "بازار",
+   "en": "Markets"
+  },
+  {
+   "id": "gateway",
+   "fa": "ورود و خروج شهر",
+   "en": "Getting in & out"
+  }
+ ],
+ "places": [
+  {
+   "id": "golestan",
+   "cat": "history",
+   "lat": 35.6798,
+   "lon": 51.42,
+   "fa": "کاخ گلستان",
+   "en": "Golestan Palace",
+   "dfa": "مجموعه‌ی سلطنتی دوره‌ی قاجار در قلب تهران قدیم؛ معروف به آینه‌کاری و کاشی‌کاری و ثبت‌شده در فهرست میراث جهانی یونسکو.",
+   "den": "A Qajar-era royal complex in the heart of old Tehran, known for its mirror work and tilework. A UNESCO World Heritage Site."
+  },
+  {
+   "id": "bazaar",
+   "cat": "market",
+   "lat": 35.6725,
+   "lon": 51.4215,
+   "fa": "بازار بزرگ تهران",
+   "en": "Grand Bazaar of Tehran",
+   "dfa": "بازار سرپوشیده و تاریخی تهران با راسته‌های بی‌شمار؛ فرش، ادویه، طلا، مس‌کاری و بسیاری چیزهای دیگر.",
+   "den": "Tehran's huge historic covered market, a maze of lanes organised by trade: carpets, spices, gold, copperware and much more."
+  },
+  {
+   "id": "museum",
+   "cat": "history",
+   "lat": 35.687,
+   "lon": 51.421,
+   "fa": "موزه‌ی ملی ایران",
+   "en": "National Museum of Iran",
+   "dfa": "موزه‌ی اصلی باستان‌شناسی ایران با آثاری از دوران پیش از تاریخ تا دوره‌ی اسلامی.",
+   "den": "Iran's main archaeological museum, with collections from prehistoric times through the Islamic period."
+  },
+  {
+   "id": "azadi",
+   "cat": "view",
+   "lat": 35.6997,
+   "lon": 51.338,
+   "fa": "برج آزادی",
+   "en": "Azadi Tower",
+   "dfa": "شناخته‌شده‌ترین نماد تهران که در سال ۱۳۵۰ (۱۹۷۱ میلادی) با نام شهیاد ساخته شد و در ورودی غربی شهر است؛ زیر آن موزه قرار دارد.",
+   "den": "Tehran's best-known landmark, completed in 1971 as the Shahyad Tower at the western gateway of the city. There is a museum beneath it."
+  },
+  {
+   "id": "milad",
+   "cat": "view",
+   "lat": 35.7448,
+   "lon": 51.3753,
+   "fa": "برج میلاد",
+   "en": "Milad Tower",
+   "dfa": "برج مخابراتی با ارتفاع ۴۳۵ متر، دارای بام‌های دیدبانی و رستوران؛ از آن می‌توان تمام شهر را دید.",
+   "den": "A 435 m telecommunications tower with observation decks and restaurants, offering views over the whole city."
+  },
+  {
+   "id": "tabiat",
+   "cat": "park",
+   "lat": 35.7519,
+   "lon": 51.4225,
+   "fa": "پل طبیعت",
+   "en": "Tabiat Bridge",
+   "dfa": "پل عابر پیاده‌ای که از سال ۱۳۹۳ دو بوستان را بالای یک بزرگراه به هم وصل می‌کند؛ برای پیاده‌روی و تماشای شهر، به‌ویژه نزدیک غروب، محبوب است.",
+   "den": "A pedestrian bridge (opened 2014) linking two parks over a highway; popular for a walk and city views, especially around sunset."
+  },
+  {
+   "id": "tajrish",
+   "cat": "market",
+   "lat": 35.8043,
+   "lon": 51.4338,
+   "fa": "میدان و بازار تجریش",
+   "en": "Tajrish Square & Bazaar",
+   "dfa": "میدان و بازار سنتی و پرجنب‌وجوش در انتهای شمالی خط ۱ مترو، کنار امامزاده صالح؛ مناسب خوردن و خرید میوه و سبزی.",
+   "den": "A lively traditional square and bazaar at the northern end of Metro Line 1, next to the Imamzadeh Saleh shrine. Good for food and fresh produce."
+  },
+  {
+   "id": "mellat",
+   "cat": "park",
+   "lat": 35.7763,
+   "lon": 51.413,
+   "fa": "بوستان ملت",
+   "en": "Mellat Park",
+   "dfa": "بوستان بزرگ شهری در شمال مرکزی تهران با مسیرهای پیاده‌روی؛ برای استراحت از شلوغی شهر.",
+   "den": "A large city park in north-central Tehran with walking paths; a good break from the traffic."
+  },
+  {
+   "id": "laleh",
+   "cat": "park",
+   "lat": 35.7065,
+   "lon": 51.3912,
+   "fa": "بوستان لاله و موزه‌ی فرش",
+   "en": "Laleh Park & Carpet Museum",
+   "dfa": "بوستانی در مرکز شهر؛ موزه‌ی فرش ایران در کناره‌ی آن قرار دارد. ایستگاه مترو «بوستان لاله» (خط ۶) نزدیک است.",
+   "den": "A central park; the Carpet Museum of Iran stands at its edge. Bustan-e Laleh station (Line 6) is close by."
+  },
+  {
+   "id": "books",
+   "cat": "culture",
+   "lat": 35.7012,
+   "lon": 51.3999,
+   "fa": "دانشگاه تهران و کتاب‌فروشی‌های انقلاب",
+   "en": "Tehran University & Enghelab book shops",
+   "dfa": "پردیس دانشگاه تهران و کتاب‌فروشی‌های خیابان انقلاب، مرکز فرهنگ کتاب در تهران.",
+   "den": "Tehran University's campus and the book shops along Enghelab Street, the centre of the city's book culture."
+  },
+  {
+   "id": "theatre",
+   "cat": "culture",
+   "lat": 35.7012,
+   "lon": 51.4051,
+   "fa": "مجموعه‌ی تئاتر شهر",
+   "en": "City Theatre complex",
+   "dfa": "مجموعه‌ی اصلی تئاتر تهران در بوستان دانشجو؛ ایستگاه مترو «تئاتر شهر» (خط ۳ و ۴) همان‌جاست.",
+   "den": "Tehran's main theatre complex in Daneshjoo Park, right at Teatr-e Shahr station (Lines 3 and 4)."
+  },
+  {
+   "id": "shrine",
+   "cat": "history",
+   "lat": 35.545,
+   "lon": 51.3735,
+   "fa": "حرم امام خمینی",
+   "en": "Imam Khomeini Mausoleum",
+   "dfa": "مجموعه‌ی آرامگاه بزرگی در جنوب تهران که با خط ۱ مترو در دسترس است. در اماکن مذهبی پوشش مناسب لازم است.",
+   "den": "A large mausoleum complex in southern Tehran reachable by Metro Line 1. Modest dress is expected at religious sites."
+  },
+  {
+   "id": "ika",
+   "cat": "gateway",
+   "lat": 35.4068,
+   "lon": 51.1542,
+   "fa": "فرودگاه بین‌المللی امام خمینی",
+   "en": "Imam Khomeini International Airport",
+   "dfa": "ایستگاه فرودگاه در داده‌ی خط ۱ ثبت شده است؛ پیش از رفتن وضعیت خدمات قطار را از مترو بپرسید.",
+   "den": "An airport station is listed on Line 1 in the app data. Check the current train service before you rely on it."
+  },
+  {
+   "id": "mehrabad",
+   "cat": "gateway",
+   "lat": 35.6958,
+   "lon": 51.3241,
+   "fa": "فرودگاه مهرآباد (پایانه ۱ و ۲)",
+   "en": "Mehrabad Airport (Terminals 1 & 2)",
+   "dfa": "فرودگاه داخلی شهر؛ ایستگاه‌های مترو خط ۴ برای پایانه‌ها وجود دارد.",
+   "den": "Tehran's domestic airport. Metro Line 4 has stations for the terminals."
+  },
+  {
+   "id": "rail",
+   "cat": "gateway",
+   "lat": 35.6587,
+   "lon": 51.3983,
+   "fa": "راه‌آهن تهران",
+   "en": "Tehran Railway Station",
+   "dfa": "ایستگاه راه‌آهن مرکزی؛ ایستگاه مترو «راه آهن» (خط ۳) کنار آن است.",
+   "den": "The central railway station; Rah Ahan metro station (Line 3) is next to it."
+  },
+  {
+   "id": "south",
+   "cat": "gateway",
+   "lat": 35.6508,
+   "lon": 51.4166,
+   "fa": "پایانه‌ی مسافربری جنوب",
+   "en": "Southern Bus Terminal",
+   "dfa": "پایانه‌ی اتوبوس‌های بین‌شهری؛ ایستگاه «پایانه جنوبی» (خط ۱) کنار آن است.",
+   "den": "Terminal for intercity buses; Payaneh Jonoub station (Line 1) is next to it."
+  }
+ ],
+ "tours": [
+  {
+   "id": "old",
+   "fa": "تهران قدیم (نیم‌روز)",
+   "en": "Old Tehran (half day)",
+   "dfa": "از موزه‌ی ملی شروع کنید، به کاخ گلستان بروید و در بازار بزرگ تمام کنید. بیشتر مسیر با پای پیاده یا یک ایستگاه مترو است.",
+   "den": "Start at the National Museum, go on to Golestan Palace and end in the Grand Bazaar. Mostly walking or a single metro hop.",
+   "stops": [
+    "museum",
+    "golestan",
+    "bazaar"
+   ]
+  },
+  {
+   "id": "landmarks",
+   "fa": "نمادهای مدرن تهران",
+   "en": "Tehran landmarks",
+   "dfa": "برج آزادی، برج میلاد و پل طبیعت؛ فاصله‌ها زیاد است و استفاده از مترو و اتوبوس تندرو لازم می‌شود.",
+   "den": "Azadi Tower, Milad Tower and Tabiat Bridge. Distances are long, so plan to use the metro and BRT.",
+   "stops": [
+    "azadi",
+    "milad",
+    "tabiat"
+   ]
+  },
+  {
+   "id": "culture",
+   "fa": "پارک و فرهنگ",
+   "en": "Parks & culture",
+   "dfa": "بوستان لاله و موزه‌ی فرش، دانشگاه تهران و کتاب‌فروشی‌ها، و تئاتر شهر؛ هر سه در مرکز شهر هستند.",
+   "den": "Laleh Park & Carpet Museum, Tehran University & book shops, and City Theatre; all three are in the city centre.",
+   "stops": [
+    "laleh",
+    "books",
+    "theatre"
+   ]
+  },
+  {
+   "id": "north",
+   "fa": "شمال تهران",
+   "en": "North Tehran",
+   "dfa": "از بازار تجریش شروع کنید و به بوستان ملت و پل طبیعت بروید.",
+   "den": "Start at Tajrish Bazaar and continue to Mellat Park and Tabiat Bridge.",
+   "stops": [
+    "tajrish",
+    "mellat",
+    "tabiat"
+   ]
+  }
+ ]
+}

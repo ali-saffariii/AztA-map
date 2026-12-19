@@ -84,15 +84,15 @@ document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>setView(b.data
 $('#seg [data-v=top]').classList.add('on');
 $('#cmp').onclick=()=>map.easeTo({bearing:0,duration:500});
 /* ---------- جستجو ---------- */
-const nz=s=>s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u200c\s]/g,'').toLowerCase();
-const IDX=ST.map((s,i)=>[nz(s[0]),i]),pill=$('#fb'),sh=$('#sheet');let autoHide=true,mvT=null,prevSS=null,mode='d',ds=null,lastShow=0,ss='peek',H=0,cy=0,supp=false;
+const nz=s=>s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u200c\s'’.-]/g,'').toLowerCase();
+const IDX=ST.map((s,i)=>[nz(s[0]),i]).concat(ST.map((s,i)=>{const e=CITYD.data.metro.stations[i]&&CITYD.data.metro.stations[i].en;return e?[nz(e),i]:null}).filter(Boolean)),pill=$('#fb'),sh=$('#sheet');let autoHide=true,mvT=null,prevSS=null,mode='d',ds=null,lastShow=0,ss='peek',H=0,cy=0,supp=false;
 const hap=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
 /* اگر سرور کاشی در دسترس نباشد MapLibre ممکن است هرگز «load» نفرستد؛ لایه‌های خودِ برنامه (مترو، مسیر) نباید به آن وابسته باشند */
 const loadFallback=()=>{if(!map.getSource('ml')&&map.isStyleLoaded())map.fire('load')};setTimeout(loadFallback,2500);setTimeout(loadFallback,6000);map.on('styledata',()=>{if(!map.getSource('ml')&&map.isStyleLoaded())setTimeout(loadFallback,1500)});
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
 $('#clr').innerHTML=Ic(IC.x,18);
 function setMode(m){mode=m;tapForce=m;pill.placeholder=m==='o'?'ایستگاه مبدأ را جستجو کنید':'کجا می‌روید؟';pill.value=m==='o'?'':(D!=null?lab(D,DP):'');pill.focus()}
-function sug(q){const el=$('#sug'),n=nz(q);let r=IDX.filter(x=>!n||x[0].includes(n)).map(x=>x[1]);if(!n&&me)r.sort((a,b)=>dm(a)-dm(b));r=r.slice(0,8);
+function sug(q){const el=$('#sug'),n=nz(q);let r=[...new Set(IDX.filter(x=>!n||x[0].includes(n)).map(x=>x[1]))];if(!n&&me)r.sort((a,b)=>dm(a)-dm(b));r=r.slice(0,8);
  if(!r.length){el.style.display='none';return}
  el.innerHTML=r.map(i=>`<button class="sg" data-i="${i}">${ST[i][3].map(lchip).join('')}<span>${esc(ST[i][0])}</span>${me?`<small>${dtxt(dm(i))}</small>`:''}</button>`).join('');el.style.display='block';
  el.querySelectorAll('.sg').forEach(b=>b.onclick=()=>pick(+b.dataset.i,mode))}
@@ -310,8 +310,9 @@ function endRide(){try{hasTTS()&&speechSynthesis.cancel()}catch{}lastSpoken='';r
 /* راهنمای صوتی فارسی (Web Speech): اختیاری و پیش‌فرض خاموش؛ به صدای فارسیِ نصب‌شده روی دستگاه بستگی دارد. */
 let voiceOn=false,lastSpoken='';
 const hasTTS=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch{return false}};
-function say(t){if(!voiceOn||!hasTTS()||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';const v=speechSynthesis.getVoices().find(x=>/^fa/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}}
-function toggleVoice(){if(!hasTTS()){toast('این دستگاه از خواندن صدا پشتیبانی نمی‌کند');return}voiceOn=!voiceOn;lastSpoken='';if(!voiceOn){try{speechSynthesis.cancel()}catch{}toast('راهنمای صوتی خاموش شد')}else{let fa=true;try{const vs=speechSynthesis.getVoices();fa=!vs.length||vs.some(x=>/^fa/i.test(x.lang))}catch{}toast(fa?'راهنمای صوتی روشن شد':'صدای فارسی روی این دستگاه نصب نیست؛ ممکن است متن درست خوانده نشود')}if(ride)navBar()}
+const spk=t=>window.AztaLang?AztaLang.speech(t):{text:t,lang:'fa-IR',re:/^fa/i};
+function say(t){if(!voiceOn||!hasTTS()||!t)return;try{speechSynthesis.cancel();const k=spk(t),u=new SpeechSynthesisUtterance(k.text);u.lang=k.lang;const v=speechSynthesis.getVoices().find(x=>k.re.test(x.lang));if(v)u.voice=v;u.rate=window.AztaLang&&AztaLang.isEn()?.92:1;speechSynthesis.speak(u)}catch{}}
+function toggleVoice(){if(!hasTTS()){toast('این دستگاه از خواندن صدا پشتیبانی نمی‌کند');return}voiceOn=!voiceOn;lastSpoken='';if(!voiceOn){try{speechSynthesis.cancel()}catch{}toast('راهنمای صوتی خاموش شد')}else{let fa=true;try{const vs=speechSynthesis.getVoices();fa=!vs.length||vs.some(x=>spk('').re.test(x.lang))}catch{}toast(fa?'راهنمای صوتی روشن شد':'صدای فارسی روی این دستگاه نصب نیست؛ ممکن است متن درست خوانده نشود')}if(ride)navBar()}
 let apr=new Set();/* هشدار نزدیک‌شدن به پیاده‌شدن: لرزش و پیام، بدون صدای ناخواسته؛ برای هر پا فقط یک بار در ۲ و ۱ ایستگاه مانده */
 function approach(k,L){if(!L||!jTr(L))return;const left=L.e-rp;if(left!==2&&left!==1)return;const key=k+':'+L.e+':'+left;if(apr.has(key))return;apr.add(key);const end=J.pts[L.e].n;toast(left===2?'دو ایستگاه تا '+end:'ایستگاه بعد پیاده شوید: '+end);hap(left===2?[180,90,180]:[300,120,300,120,300]);say(left===2?'دو ایستگاه تا '+end:'ایستگاه بعد پیاده شوید')}
 function navBar(){const el=$('#nav');if(!ride||!J){el.style.display='none';$('#top').style.display='';return}$('#top').style.display='none';
@@ -622,7 +623,7 @@ map.on('load',()=>{ if(map.getSource('dem'))return;
  map.addLayer({id:'mtl',type:'line',source:'mtr',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FC4C02','line-width':['interpolate',['linear'],['zoom'],10,3.4,16,7.5]}},'ac');
   map.addLayer({id:'mtp',type:'circle',source:'mtr',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,6,16,10],'circle-color':['match',['get','k'],'s','#1FA34A','#111111'],'circle-stroke-color':'#ffffff','circle-stroke-width':3}},'ac');
  /* نام خیابان/کوچه و پلاک */
-  const NM=['coalesce',['get','name:fa'],['get','name'],['get','name_en']],FN=['Gramophone'];
+  const NM=window.AztaLang&&AztaLang.isEn()?['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']]:['coalesce',['get','name:fa'],['get','name'],['get','name_en']],FN=['Gramophone'];
   map.addLayer({id:'rn',type:'symbol',source:o,'source-layer':'transportation_name',minzoom:13.5,layout:{'symbol-placement':'line','text-field':NM,'text-font':FN,'text-size':['interpolate',['linear'],['zoom'],13.5,10,17,14],'text-max-angle':35,'symbol-spacing':260},paint:{'text-color':'#B8C2E6','text-halo-color':'#0B1020','text-halo-width':1.6}});
   map.addLayer({id:'hn',type:'symbol',source:o,'source-layer':'housenumber',minzoom:16.5,layout:{'text-field':['get','housenumber'],'text-font':FN,'text-size':['interpolate',['linear'],['zoom'],16.5,10,19,13]},paint:{'text-color':'#8E99B8','text-halo-color':'#0B1020','text-halo-width':1.4}});
   try{loadExt(JSON.parse(localStorage.getItem('ext')||'null'))}catch{}
@@ -703,4 +704,4 @@ window.show=show;
 if(import.meta.env.MODE==='test')window.__aztaEval=c=>eval(c);
 /* پل کوچک برای ماژول‌های جانبی (شخصی‌سازی): فقط خواندن داده و فرمان مسیریابی */
 window.AztaApp={resnap:()=>setY(snaps()[ss],true),iso:()=>({mode:IM,state:isoLast}),setIsoMode:m=>{if(!['auto','day','night'].includes(m))return;IM=m;try{localStorage.setItem('im',m)}catch{}if(th==='iso')applyTheme('iso',false)},map,crowd:crowdAt,mode:()=>mode,pickPoint:(la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,mode,{lo,la})},setES:v=>{if(v!=='illus'&&v!=='real')return;ES=v;try{localStorage.setItem('es',v)}catch{}Object.assign(TH.earth,v==='real'?REAL:ILL);applyTheme(th,false)},es:()=>ES,setQuality:q=>{if(!['low','mid','high'].includes(q))return;Q3=q;try{localStorage.setItem('q3',q)}catch{}applyLayers()},quality:()=>Q3,me:()=>me,mm:()=>mmMode,sel:()=>sel,dp:()=>DP,op:()=>OP,goPt:(role,la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,role==='o'?'o':'d',b>=12?{lo,la}:null)},alt:()=>[mmAlt,mmI],setAlt:(i,r)=>{mmAlt[i]=r},redraw:()=>mmDraw(false),st:()=>ST,od:()=>[O,D],toast,nearest:()=>nearest(),selectSt:i=>selectSt(i),show:()=>show(),full:()=>snap('full'),go:(o,d)=>{if(o!=null){O=o;OP=null}if(d!=null){D=d;DP=null}plan()}};
-import('./settings-ui.js');import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');import('./street-ui.js');import('./offline-ui.js');import('./extras-ui.js');import('./geo-ui.js');import('./viz-ui.js');import('./places-ui.js');
+import('./settings-ui.js');import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');import('./street-ui.js');import('./offline-ui.js');import('./extras-ui.js');import('./geo-ui.js');import('./viz-ui.js');

@@ -7,7 +7,7 @@ def chk(n, c, info=''):
     if not c: fails += 1
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
-    ctx = b.new_context(viewport={'width': 400, 'height': 800}); pg = ctx.new_page()
+    ctx = b.new_context(locale='fa-IR', viewport={'width': 400, 'height': 800}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
     for attempt in range(3):   # لود نقشه در sandbox گاهی کند است؛ تا ۳ بار تلاش

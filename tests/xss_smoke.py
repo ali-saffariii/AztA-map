@@ -8,7 +8,7 @@ fails = 0
 def chk(n, c, i=''):
     global fails; print(('PASS ' if c else 'FAIL ') + n, i); fails += (not c)
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']); pg = b.new_context(service_workers='block', viewport={'width': 400, 'height': 800}).new_page()
+    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']); pg = b.new_context(locale='fa-IR', service_workers='block', viewport={'width': 400, 'height': 800}).new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
     def city(r):

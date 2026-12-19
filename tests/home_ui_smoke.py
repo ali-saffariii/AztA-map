@@ -14,7 +14,7 @@ def boot(ctx, url):
     return pg, errs
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
-    ctx = b.new_context(service_workers='block', viewport={'width': 400, 'height': 800})
+    ctx = b.new_context(locale='fa-IR', service_workers='block', viewport={'width': 400, 'height': 800})
     ctx.grant_permissions([], origin='http://localhost:8765')
     pg, errs = boot(ctx, BASE)
     q = lambda s: pg.evaluate(f"document.querySelectorAll('{s}').length")

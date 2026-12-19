@@ -14,7 +14,7 @@ STATE = ("({alts:mmAlt.length,min:mmAlt[0]&&Math.round(mmAlt[0].totalMin),"
          "chips:document.querySelectorAll('#hd [data-pm]').length})")
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
-    pg = b.new_page(viewport={'width': 400, 'height': 800})
+    pg = b.new_page(locale='fa-IR', viewport={'width': 400, 'height': 800})
     pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)[:200]))
     pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
     for attempt in range(3):   # لود نقشه در sandbox گاهی کند است؛ تا ۳ بار تلاش

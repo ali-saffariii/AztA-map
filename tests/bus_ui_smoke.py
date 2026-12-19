@@ -6,7 +6,7 @@ fails = 0
 def chk(n, c, i=''):
     global fails; print(('PASS ' if c else 'FAIL ') + n, i); fails += (not c)
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']); pg = b.new_page(viewport={'width': 400, 'height': 800})
+    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']); pg = b.new_page(locale='fa-IR', viewport={'width': 400, 'height': 800})
     errs = []; reqs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('request', lambda r: reqs.append(r.url))
     pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())

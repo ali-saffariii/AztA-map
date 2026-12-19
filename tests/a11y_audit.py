@@ -16,7 +16,7 @@ JS = """() => {
  });
  return {bad:[...new Set(bad)].slice(0,25),small:[...new Set(small)].slice(0,25)};}"""
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']); pg = b.new_page(viewport={'width': 400, 'height': 800})
+    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']); pg = b.new_page(locale='fa-IR', viewport={'width': 400, 'height': 800})
     pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_function("window.__aztaEval&&window.__aztaEval(\"!!map.getSource('rt')\")", timeout=30000); pg.wait_for_timeout(800)
     pg.evaluate("document.querySelector('#perm')&&document.querySelector('#perm').remove()")

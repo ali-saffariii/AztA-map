@@ -8,7 +8,7 @@ def run(name, ctx_kw={}, init=None, actions=None):
     perr=[]; rej=[]
     with sync_playwright() as p:
         b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
-        ctx=b.new_context(viewport={'width':400,'height':800},**ctx_kw); pg=ctx.new_page()
+        ctx=b.new_context(locale='fa-IR', viewport={'width':400,'height':800},**ctx_kw); pg=ctx.new_page()
         pg.on('pageerror',lambda e: perr.append(str(e)[:160]))
         pg.on('console',lambda m: rej.append(m.text[:160]) if 'UNHANDLED' in m.text else None)
         pg.add_init_script("window.addEventListener('unhandledrejection',e=>console.error('UNHANDLED '+String(e.reason).slice(0,120)))")
