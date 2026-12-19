@@ -71,6 +71,7 @@
       if (!(it.minutes > 0)) return;
       items.push(it);
     });
+    if (window.AztaLang && window.AztaLang.isEn()) { var rk = function (x) { return (x.lang || 'fa') === 'fa' ? 1 : 0; }; items.sort(function (a, b) { return rk(a) - rk(b); }); }   /* انگلیسی/بی‌کلام اول؛ ماژول هرگز پنهان نمی‌شود */
     return { cats: cats, catList: (d.categories || []).filter(function (c) { return c && c.id; }), plats: plats, platList: d.platforms || [], items: items };
   }
 
@@ -151,7 +152,8 @@
     if (it.unit > 0 && it.unit !== it.minutes) {
       t = (it.unitLabel || 'هر بخش') + ' ' + dur(it.unit) + (full ? ' · کل ' + dur(it.minutes) : '');
     } else t = dur(it.minutes);
-    return '<span class="tc-tag" style="color:' + esc(c.color || 'var(--ac)') + '">' + esc(c.label) + '</span><span>' + t + '</span><span>' + esc(p.name) + '</span>';
+    var fa = window.AztaLang && window.AztaLang.isEn() && (it.lang || 'fa') === 'fa' ? '<span class="tc-tag">FA Audio</span>' : '';
+    return fa + '<span class="tc-tag" style="color:' + esc(c.color || 'var(--ac)') + '">' + esc(c.label) + '</span><span>' + t + '</span><span>' + esc(p.name) + '</span>';
   }
   /* دکمه‌ها: اگر audio دارد «پخش» (داخل برنامه) + لینک پلتفرم؛ وگرنه فقط لینک */
   function actions(it, L) {

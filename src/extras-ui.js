@@ -5,11 +5,17 @@ const FAC = [['elevator', 'آسانسور'], ['escalator', 'پله‌برقی'],
 const val = (v) => v === true ? 'دارد (طبق منبع)' : v === false ? 'ندارد (ادعای تأییدنشده‌ی منبع)' : 'نامعلوم';
 const https = (u) => typeof u === 'string' && /^https:\/\//.test(u);
 
+/* سه سطح وضعیت امکانات: ثبت‌شده در مشخصات (آبی) · گزارش مخزن عمومی (زرد) · تأییدشده‌ی زنده (سبز، وقتی پنل ادمین وصل شود) */
+const FAC_ST = { static_documented: ['ثبت‌شده در مشخصات ایستگاه', '#4aa3ff'], reported_unverified: ['گزارش مخزن عمومی', '#e0b341'], community_reported: ['گزارش مخزن عمومی', '#e0b341'], live_verified: ['تأییدشده‌ی زنده', '#3dbb7a'] };
+function facChip(meta) {
+  const s = FAC_ST[meta && meta.status] || FAC_ST.reported_unverified;
+  return `<span style="display:inline-block;padding:1px 8px;border-radius:999px;font-size:.8em;color:${s[1]};background:${s[1]}22;border:1px solid ${s[1]}66">${s[0]}</span>`;
+}
 function profile(i) {
   const st = window.AztaApp.st()[i], extra = (window.CITYD.data.metro.stations[i]) || {};
   const f = extra.facilities || null, en = extra.entrances || null, ph = extra.photos || null;
   const meta = extra.facilitiesMeta || null, wc = window.AztaCity.wheelchairStatus(extra);
-  let h = `<h2>${esc(st[0])}</h2><p>خط‌ها: ${st[3].map((l) => nf(l)).join('، ')}</p><div class="ds">امکانات${meta && !meta.verified ? ' (گزارش مخزن عمومی، تأییدنشده)' : ''}</div><ul>`;
+  let h = `<h2>${esc(st[0])}</h2><p>خط‌ها: ${st[3].map((l) => nf(l)).join('، ')}</p><div class="ds">امکانات ${facChip(meta)}</div>${meta && meta.status === 'static_documented' ? '<p><small>وضعیت خرابی لحظه‌ای در نسخه‌ی سازمانی از پنل ادمین متصل می‌شود.</small></p>' : ''}<ul>`;
   FAC.forEach(([k, t]) => { h += `<li>${t}: <b>${f ? val(f[k]) : 'نامعلوم'}</b></li>`; });
   h += `<li>دسترسی ویلچر: <b>${wc === 'verified_yes' ? 'تأییدشده' : 'نامعلوم'}</b>${wc === 'verified_yes' ? '' : ' <small>(آسانسور به‌تنهایی دسترسی کامل ویلچر را ثابت نمی‌کند)</small>'}</li>`;
   if (meta && meta.upstream_disabled === true) h += '<li>وضعیت ایستگاه در منبع: <b>غیرفعال گزارش شده</b> <small>(این وضعیت مربوط به دسترسی معلولان نیست)</small></li>';

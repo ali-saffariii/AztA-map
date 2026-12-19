@@ -1,6 +1,6 @@
 /* زبان رابط (فارسی/انگلیسی) برای گردشگران: جهت صفحه، ترجمه‌ی متن‌های نمایش‌داده‌شده و صدا.
- * منطق ترجمه در engine/i18n.js است. انتخاب کاربر در localStorage می‌ماند؛ اگر هنوز انتخاب نکرده و مرورگرش
- * هیچ زبان فارسی‌ای ندارد، انگلیسی انتخاب می‌شود. تغییر زبان صفحه را دوباره بارگذاری می‌کند (ساده و بی‌خطا). */
+ * منطق ترجمه در engine/i18n.js است. انتخاب کاربر در localStorage می‌ماند؛ اگر هنوز انتخاب نکرده، فارسی پیش‌فرض است؛
+ * فقط وقتی مرورگر هیچ زبان فارسی‌ای ندارد و منطقه‌ی زمانی هم Asia/Tehran نیست، انگلیسی انتخاب می‌شود. تغییر زبان صفحه را دوباره بارگذاری می‌کند (ساده و بی‌خطا). */
 import '../engine/i18n.js';
 
 const I = window.AztaI18n;
@@ -8,7 +8,10 @@ function detect() {
   try { const q = /[?&]lang=(fa|en)\b/.exec(location.search); if (q) { localStorage.setItem('lang', q[1]); return q[1]; } } catch (e) { /* ignore */ }
   try { const s = localStorage.getItem('lang'); if (s === 'fa' || s === 'en') return s; } catch (e) { /* ignore */ }
   const l = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'fa']);
-  return l.some((x) => /^fa/i.test(x)) ? 'fa' : 'en';
+  if (l.some((x) => /^fa/i.test(x))) return 'fa';
+  /* بیشتر گوشی‌های ایران زبان سیستم انگلیسی دارند؛ پس فقط اگر منطقه‌ی زمانی هم ایران نیست انگلیسی می‌شود. */
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* ignore */ }
+  return tz === 'Asia/Tehran' || tz === 'Iran' ? 'fa' : 'en';
 }
 const LANG = detect();
 const EN = LANG === 'en';
