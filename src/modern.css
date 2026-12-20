@@ -148,3 +148,6 @@ button:active{transform:scale(.97)}
 #sug .sg-empty small{opacity:.75;line-height:1.7}
 #net{position:fixed;z-index:60;inset-inline:10px;top:calc(env(safe-area-inset-top,0px) + 8px);padding:10px 14px;border-radius:14px;background:#3A2814;color:#F1E8D8;font-size:13px;line-height:1.7;box-shadow:0 6px 20px rgba(0,0,0,.35);border:1px solid #E8A87C66}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* برچسب ایستگاه‌ها و عددهای روی نقشه: maplibre-gl.css روی .maplibregl-map فونت Helvetica می‌گذارد و فونت اپ به آن‌ها نمی‌رسید */
+.maplibregl-map,.maplibregl-marker,.maplibregl-popup,.maplibregl-ctrl,.lbl,.num{font-family:var(--font)}

@@ -32,7 +32,7 @@ function ensureOv() {
   if (S.ov) return S.ov;
   const el = document.createElement('div');
   el.className = 'ex-ov'; el.id = 'exo'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', L('گردشگری', 'Explore'));
-  el.innerHTML = '<div class="ex-h"><button type="button" class="ex-back" data-ex="close" aria-label="' + L('بازگشت', 'Back') + '">' + ico(I.back, 22) + '</button><div class="ex-t"><b>' + L('گردشگری', 'Explore') + '</b><small id="ex-sub"></small></div><div id="ex-ct"></div><button type="button" class="ex-lg" data-ex="lang" aria-label="' + L('English', 'فارسی') + '">' + ico(I.globe, 16) + '<span>' + L('EN', 'فا') + '</span></button></div>' +
+  el.innerHTML = '<div class="ex-h"><button type="button" class="ex-back" data-ex="close" aria-label="' + L('بازگشت', 'Back') + '">' + ico(I.back, 22) + '</button><div class="ex-t"><b>' + L('گردشگری', 'Explore') + '</b><small id="ex-sub"></small></div><div id="ex-ct"></div></div>' +
     '<div class="ex-tabs" role="tablist"></div><div class="ex-b" id="ex-b"></div>';
   document.body.appendChild(el);
   el.addEventListener('click', onClick);
@@ -104,7 +104,6 @@ function toast(t) { try { A().toast(t); } catch (e) { /* ignore */ } }
 function onClick(e) {
   const b = e.target.closest('[data-ex]'); if (!b) return; const a = b.dataset.ex;
   if (a === 'close') closeEx(false);
-  else if (a === 'lang') LG.set(EN ? 'fa' : 'en');
   else if (a === 'tab') { S.tab = b.dataset.k; paint(); S.ov.querySelector('#ex-b').scrollTop = 0; }
   else if (a === 'cat') { S.cat = b.dataset.id; paint(); }
   else if (a === 'fac') { S.fac = b.dataset.id; paint(); }
@@ -128,13 +127,12 @@ function drawerBtns() {
   const b = document.createElement('button'); b.id = 'exb'; b.type = 'button'; b.className = 'wide'; b.innerHTML = ico(I.explore, 18) + '<span>' + L('گردشگری · جاهای دیدنی و امکانات', 'Explore · sights & facilities') + '</span>';
   b.onclick = () => { try { document.querySelector('#edge i') && A(); } catch (e) { /* ignore */ } dr.classList.remove('open'); openEx(); };
   only ? only.before(b) : dr.append(b);
-  const dh = dr.querySelector('.dh'); if (dh && !$('#lng')) { const g = document.createElement('button'); g.id = 'lng'; g.type = 'button'; g.className = 'ib'; g.setAttribute('aria-label', L('English', 'فارسی')); g.innerHTML = '<span>' + L('EN', 'فا') + '</span>'; g.onclick = () => LG.set(EN ? 'fa' : 'en'); dh.append(g); }
 }
 function homeBtns() {
   const h = $('#hd .homeh'); if (!h || $('#exh')) return;
   const w = document.createElement('div'); w.id = 'exh'; w.className = 'ex-home';
-  w.innerHTML = `<button type="button" class="ex-pb" data-ex="open">${ico(I.explore, 16)}<span>${L('گردشگری', 'Explore')}</span></button><button type="button" class="ex-lk ex-lg" data-ex="lang">${ico(I.globe, 15)}<span>${L('English', 'فارسی')}</span></button>`;
-  w.addEventListener('click', (e) => { const b = e.target.closest('[data-ex]'); if (!b) return; if (b.dataset.ex === 'open') openEx(); else if (b.dataset.ex === 'lang') LG.set(EN ? 'fa' : 'en'); });
+  w.innerHTML = `<button type="button" class="ex-pb" data-ex="open">${ico(I.explore, 16)}<span>${L('گردشگری', 'Explore')}</span></button>`;
+  w.addEventListener('click', (e) => { const b = e.target.closest('[data-ex]'); if (!b) return; if (b.dataset.ex === 'open') openEx(); });
   h.after(w);
 }
 const css = document.createElement('style');
@@ -145,7 +143,6 @@ css.textContent = [
   '.ex-t{flex:1;min-width:0}.ex-t b{display:block;font-size:17px}.ex-t small{color:var(--mu);font-size:12px}',
   '.ex-back{width:38px;height:38px;border-radius:12px;background:var(--f1);display:flex;align-items:center;justify-content:center;flex:none}',
   'html[dir=ltr] .ex-back svg{transform:scaleX(-1)}',
-  '.ex-lg{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:99px;background:var(--f2);font-size:12.5px;font-weight:700}',
   '#ex-ct select{height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--f1);padding:0 8px}',
   '.ex-tabs{flex:none;display:flex;gap:6px;padding:4px 14px 10px;border-bottom:1px solid var(--bd)}',
   '.ex-tab{flex:1 1 0;min-width:0;padding:9px 4px;border-radius:99px;background:var(--f1);color:var(--mu);font-size:12.5px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -167,7 +164,6 @@ css.textContent = [
   '.ex-fr .ex-row{align-items:center}.ex-note{color:var(--mu);font-size:11.5px;line-height:1.9;margin:14px 2px 0}',
   '.ex-home{display:flex;align-items:center;gap:12px;margin:2px 0 10px}',
   '#exb{display:flex;align-items:center;gap:10px;justify-content:flex-start;margin-bottom:8px}',
-  '#lng{width:auto;min-width:40px;padding:0 10px;height:36px;border-radius:12px;background:var(--f2);font-size:12.5px;font-weight:800;margin-inline-start:8px}',
   /* در حالت انگلیسی بخش «همراه سفر» (کتاب و پادکست فارسی) پنهان است */
   'html[lang=en] #tc-slot,html[lang=en] #cmpb,html[lang=en] .tc-pop,html[lang=en] .tc-ov{display:none!important}'
 ].join('');

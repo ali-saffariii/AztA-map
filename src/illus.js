@@ -28,7 +28,8 @@
       });
     }));
   }
-  var NAME = ['coalesce', ['get', 'name:fa'], ['get', 'name'], ['get', 'name_en']];
+  var EN_ = window.AztaLang && window.AztaLang.isEn();
+  var NAME = EN_ ? ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name']] : ['coalesce', ['get', 'name'], ['get', 'name:fa'], ['get', 'name:nonlatin'], ['get', 'name_en']];
   /* لایه‌ها فقط در سبک تصویری دیده می‌شوند */
   function addLayers(map, src, beforeTop) {
     var add = function (l, b) { if (!map.getLayer(l.id)) map.addLayer(Object.assign({}, l, { layout: Object.assign({ visibility: 'none' }, l.layout || {}) }), b); };
