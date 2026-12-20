@@ -289,6 +289,16 @@ let t = 0; const T = async (n, f) => { await f(); t++; console.log('ok  ' + n); 
     const s = S.create({ type: 'osrm', urls: { walk: 'https://h/routed-foot', bike: 'https://h/routed-bike/' }, profile: 'driving' }, f);
     await s(A, B, 'walk'); await s(A, B, 'bike');
     assert(seen[0].startsWith('https://h/routed-foot/route/v1/driving/') && seen[1].startsWith('https://h/routed-bike/route/v1/driving/'), seen.join(' | ')); });
+  await T('osrm car uses its own car endpoint (not the foot graph)', async () => { const seen = []; const f = async (u) => { seen.push(u); return { ok: true, json: async () => ({ code: 'Ok', routes: [{ distance: 5000, duration: 600, geometry: enc(pts, 6) }] }) }; };
+    const s = S.create({ type: 'osrm', urls: { walk: 'https://h/routed-foot', bike: 'https://h/routed-bike', car: 'https://h/routed-car' }, profile: 'driving' }, f);
+    const r = await s(A, B, 'car'); assert(seen[0].startsWith('https://h/routed-car/route/v1/driving/'), seen[0]); assert.strictEqual(r.coords.length, 3); assert(r.exact); });
+  await T('osrm car without a car url -> null (never routed over the foot graph)', async () => { let called = 0; const f = async () => { called++; return { ok: true, json: async () => ({}) }; };
+    const s = S.create({ type: 'osrm', urls: { walk: 'https://h/routed-foot', bike: 'https://h/routed-bike' }, profile: 'driving' }, f);
+    assert.strictEqual(await s(A, B, 'car'), null); assert.strictEqual(called, 0); });
+  await T('refine replaces a straight car leg with the street geometry', async () => {
+    const route = { mode: 'car', totalMin: 5, walkMin: 0, walkM: 0, distanceM: 1500, estimated: true, legs: [{ type: 'car', min: 5, m: 1500, coords: [[51.43, 35.8], [51.44, 35.79]] }] };
+    const s = S.create({ type: 'osrm', url: 'http://x' }, F({ code: 'Ok', routes: [{ distance: 2500, duration: 300, geometry: enc(pts, 6) }] }));
+    const o = await S.refine(route, s); assert.strictEqual(o.legs[0].coords.length, 3); assert.strictEqual(o.estimated, false); assert(o.legs[0].exact); });
   console.log('\n' + t + ' tests passed');
 })();
 

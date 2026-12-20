@@ -61,6 +61,7 @@
             return kind === 'bike' ? pickBike(cs) : (cs[0] || null); })
           .catch(function () { return null; });
       }
+      if (kind === 'car' && cfg.urls && !cfg.urls.car && !cfg.url) return Promise.resolve(null);   /* بدون آدرس ماشین، مسیر ماشین روی گراف پیاده/دوچرخه نمی‌افتد؛ برگشت به برآورد «تخمینی» */
       var kb = (cfg.urls && cfg.urls[kind]) ? String(cfg.urls[kind]).replace(/\/+$/, '') : base, prof = cfg.profile || (kind === 'bike' ? 'bike' : kind === 'car' ? 'car' : 'foot'), u = kb + '/route/v1/' + prof + '/' + from.lon + ',' + from.lat + ';' + to.lon + ',' + to.lat + '?overview=full&geometries=polyline6' + (kind === 'bike' ? '&alternatives=3&steps=true' : '&steps=true');
       return withTimeout(fetchFn, u, {}, ms).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
