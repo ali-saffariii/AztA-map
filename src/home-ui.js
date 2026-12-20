@@ -40,7 +40,7 @@ function modal(title, lines, actions) {
 function install() {
   lsSet(IH, '1');
   if (deferred) { const d = deferred; deferred = null; d.prompt(); return; }
-  if (isIOS()) return modal('نصب AztA روی آیفون', ['در Safari دکمه‌ی اشتراک‌گذاری (مربع با پیکان رو به بالا) را بزنید.', 'گزینه‌ی «Add to Home Screen» (افزودن به صفحه‌ی اصلی) را انتخاب کنید.'], [['متوجه شدم', null, 'go']]);
+  if (isIOS()) return modal('نصب AztA روی آیفون', ['در Safari دکمه‌ی اشتراک‌گذاری (مربع با پیکان رو به بالا) را بزنید.', 'گزینه‌ی «افزودن به صفحه‌ی اصلی» را انتخاب کنید.'], [['متوجه شدم', null, 'go']]);
   toast('از منوی مرورگر گزینه‌ی «نصب برنامه» را بزنید');
 }
 const canOfferInstall = () => !standalone() && lsGet(IH) !== '1' && (!!deferred || isIOS());
@@ -52,7 +52,7 @@ function items() {
   out.push({ t: 'نزدیک‌ترین ایستگاه', f: nearestStation, k: 'near' });
   if (p.home) out.push({ t: 'خانه: ' + p.home.n, f: () => A().goPt('d', p.home.la, p.home.lo), k: 'home' + p.home.n });
   if (p.work) out.push({ t: 'محل کار: ' + p.work.n, f: () => A().goPt('d', p.work.la, p.work.lo), k: 'work' + p.work.n });
-  if (!p.home && !p.work) out.push({ t: '＋ تعیین خانه و کار', f: () => window.AztaSettings && window.AztaSettings.open('places'), k: 'setup' });
+  if (!p.home && !p.work) out.push({ t: '+ تعیین خانه و کار', f: () => window.AztaSettings && window.AztaSettings.open('places'), k: 'setup' });
   const h = p.hist[0];
   if (h) out.push({ t: 'آخرین مسیر: ' + h.b.n, f: () => { A().goPt('o', h.a.la, h.a.lo); A().goPt('d', h.b.la, h.b.lo); }, k: 'last' + h.a.n + h.b.n });
   named().forEach((x) => out.push({ t: x.name, f: () => A().goPt('d', x.la, x.lo), k: 'n' + x.name }));
@@ -85,7 +85,7 @@ async function shareRoute() {
   const city = new URLSearchParams(location.search).get('city');
   const url = window.AztaShare.build(location.origin + location.pathname, r.o, r.d, { city });
   if (!url) return toast('ساخت لینک ممکن نشد');
-  try { if (navigator.share) { await navigator.share({ title: 'مسیر در AztA', text: 'این مسیر را در AztA ببین', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ title: window.AztaLang.tr(window.AztaLang.isEn() ? 'مسیر در AztA' : 'مسیر در ازتا'), text: window.AztaLang.tr(window.AztaLang.isEn() ? 'این مسیر را در AztA ببین' : 'این مسیر را در ازتا ببین'), url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); toast('لینک مسیر کپی شد'); } catch { modal('لینک مسیر', [url], [['بستن']]); }
 }
 const SVG_CMP = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';

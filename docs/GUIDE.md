@@ -223,7 +223,6 @@ AztaIntercity.registerProvider({
 | tinyqueue | 3.0.0 | ISC |
 | tinyqueue | 3.0.0 | ISC |
 | toad-cache | 3.7.4 | MIT |
-| vazirmatn | 33.0.3 | OFL |
 
 ### خلاصه
 - MIT: 54
@@ -250,7 +249,6 @@ AztaIntercity.registerProvider({
 | BRT و اتوبوس | public/data/tehran.json، tehran-bus.json | tehran-bus-data (mosayeb-a) | ODbL 1.0 | منشأ اولیه تأیید نشده؛ BRT فقط ۱۰ خط روزانه‌ی ۱۰۱ تا ۱۱۰ |
 | هندسه‌ی ریل | public/data/tehran-tracks.json | OpenStreetMap (ساخته‌ی tools/build_tracks.py) | ODbL 1.0 | مسیر رسمی مهندسی نیست؛ ۳۴ یال هنوز خط مستقیم‌اند (stats.fallback) |
 | نقشه‌ی پایه و ارتفاع (زمان اجرا) | سرورهای OpenFreeMap و AWS | شخص ثالث | شرایط استفاده‌ی خودشان | برای محصول تجاری سرور یا قرارداد لازم است |
-| فونت وزیرمتن | vazirmatn (npm) | Saber Rastikerdar | SIL OFL 1.1 | داخل بسته؛ attribution با خود فونت |
 | MapLibre GL JS 5.24.1 | npm | MapLibre | BSD-3-Clause | داخل بسته |
 | افزونه‌ی RTL متن | src/vendor | Mapbox | ISC | فایل و مجوز داخل پروژه |
 | «همراه سفر» | src/companion.js، public/companion-data.json | کد خود پروژه؛ لینک به پلتفرم‌های ثالث | — | تصمیم ماندن یا حذف در بسته‌ی فروش با شما |
@@ -261,7 +259,7 @@ AztaIntercity.registerProvider({
 - attribution نقشه‌ی داخل برنامه اکنون OpenFreeMap، OpenMapTiles و OpenStreetMap را نام می‌برد.
 
 ### وابستگی‌ها
-`npm run audit` (npm audit --omit=dev) را پیش از واگذاری اجرا و خروجی را ضمیمه کنید. وابستگی‌های زمان اجرا: maplibre-gl، @mapbox/mapbox-gl-rtl-text، vazirmatn.
+`npm run audit` (npm audit --omit=dev) را پیش از واگذاری اجرا و خروجی را ضمیمه کنید. وابستگی‌های زمان اجرا: maplibre-gl، @mapbox/mapbox-gl-rtl-text.
 
 
 ### افزوده‌ی v0.7 — داده‌ی اتوبوس

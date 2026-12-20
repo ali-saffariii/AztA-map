@@ -6,7 +6,7 @@
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const ML = '5.24.1', VZ = '33.0.3';
+const ML = '5.24.1';
 const CDN = 'https://cdn.jsdelivr.net/npm';
 const RTL = CDN + '/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js';
 
@@ -14,7 +14,7 @@ const shim = {
   name: 'standalone-shims',
   setup(b) {
     b.onResolve({ filter: /^maplibre-gl$/ }, () => ({ path: 'maplibre-gl', namespace: 'g' }));
-    b.onResolve({ filter: /^(maplibre-gl|vazirmatn)\/.*\.css$/ }, () => ({ path: 'empty', namespace: 'e' }));
+    b.onResolve({ filter: /^maplibre-gl\/.*\.css$/ }, () => ({ path: 'empty', namespace: 'e' }));
     b.onResolve({ filter: /mapbox-gl-rtl-text\.min\.js\?url$/ }, () => ({ path: 'rtl', namespace: 'r' }));
     // ماژول‌های engine هم با window و هم با module.exports کار می‌کنند؛ در bundle باید فقط window را بگیرند.
     b.onLoad({ filter: /[\\/]engine[\\/][^\\/]+\.js$/ }, (a) => ({
@@ -39,7 +39,7 @@ html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,
   `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src * data: blob:; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">`);
 html = html.replace(/<link rel="(apple-touch-icon|icon|manifest)"[^>]*>/g, '');
 html = html.replace('</head>',
-  `<link rel="stylesheet" href="${CDN}/maplibre-gl@${ML}/dist/maplibre-gl.css">\n<link rel="stylesheet" href="${CDN}/vazirmatn@${VZ}/Vazirmatn-font-face.css">\n<style>\n/* ===== CSS: style.css + modern.css ===== */\n${css}\n</style>\n</head>`);
+  `<link rel="stylesheet" href="${CDN}/maplibre-gl@${ML}/dist/maplibre-gl.css">\n<style>\n/* ===== CSS: style.css + modern.css ===== */\n${css}\n</style>\n</head>`);
 html = html.replace(/<script type="module" src="\/src\/main.js"><\/script>/, '');
 
 const SHIM = (inline) => `<script>

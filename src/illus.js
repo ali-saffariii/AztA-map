@@ -29,7 +29,7 @@
     }));
   }
   var EN_ = window.AztaLang && window.AztaLang.isEn();
-  var NAME = EN_ ? ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name']] : ['coalesce', ['get', 'name'], ['get', 'name:fa'], ['get', 'name:nonlatin'], ['get', 'name_en']];
+  var NAME = EN_ ? ['case',['has','name:en'],['get','name:en'],['has','name:latin'],['get','name:latin'],['all',['has','name_en'],['!=',['get','name_en'],['get','name']]],['get','name_en'],''] : ['case',['has','name:nonlatin'],['get','name:nonlatin'],['has','name:fa'],['get','name:fa'],['has','name:latin'],'',['get','name']];
   /* لایه‌ها فقط در سبک تصویری دیده می‌شوند */
   function addLayers(map, src, beforeTop) {
     var add = function (l, b) { if (!map.getLayer(l.id)) map.addLayer(Object.assign({}, l, { layout: Object.assign({ visibility: 'none' }, l.layout || {}) }), b); };

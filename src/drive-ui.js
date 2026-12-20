@@ -21,7 +21,7 @@ function streetAt(pt) {
   const k = pt[0].toFixed(4) + ',' + pt[1].toFixed(4); if (k === nameKey) return nameVal; nameKey = k; nameVal = '';
   try {
     let best = 40; const fs = A().map.querySourceFeatures('o', { sourceLayer: 'transportation_name' });
-    fs.forEach((f) => { const n = f.properties.name || f.properties['name:fa'] || f.properties['name:nonlatin']; if (!n) return; const g = f.geometry, ls = g.type === 'MultiLineString' ? g.coordinates : g.type === 'LineString' ? [g.coordinates] : [];
+    fs.forEach((f) => { const P = f.properties, n = (window.AztaLang && window.AztaLang.isEn()) ? (P['name:en'] || P['name:latin'] || P.name) : (P['name:nonlatin'] || P['name:fa'] || P.name); if (!n) return; const g = f.geometry, ls = g.type === 'MultiLineString' ? g.coordinates : g.type === 'LineString' ? [g.coordinates] : [];
       ls.forEach((c) => c.forEach((q) => { const d = D.hav(q, pt); if (d < best) { best = d; nameVal = n; } })); });
   } catch {}
   return nameVal;

@@ -2,7 +2,6 @@
 import './safe-storage.js';
 import { initStations } from './i18n-ui.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import 'vazirmatn/Vazirmatn-font-face.css';
 import './style.css';
 import './modern.css';
 import maplibregl from 'maplibre-gl';

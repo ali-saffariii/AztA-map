@@ -234,7 +234,7 @@ function mmHtml(){
  if(!solo&&r.transfers)meta.push(`<span>${nf(r.transfers)} تعویض</span>`);
  if(r.ascent!=null)meta.push(`<span>${Ic(IC.up,14)}${nf(r.ascent)} متر</span>`);
  const seq=r.legs.map(l=>{const t=Math.max(1,Math.round(l.min+(l.wait||0)));const c=mmColor(l);return`<span class="sq" style="--c:${c}">${l.type==='metro'?lchip(+l.line.slice(1)):`<span class="ch" style="background:${l.type==='walk'||l.type==='bike'||l.type==='car'?'var(--f2)':c};${l.type==='walk'||l.type==='bike'||l.type==='car'?'color:var(--tx)':''}">${Ic(IC[l.type==='brt'?'brt':l.type],14)}${l.type==='bus'?'<span class="vh">اتوبوس </span>'+nf(+l.code):l.type==='brt'?'<span class="vh">BRT </span>'+nf(+l.line.slice(1)):''}</span>`}<small>${nf(t)}</small></span>`}).join('<i class="gt">›</i>');
- let hd=top+`<div class="sum" role="status" aria-label="مدت مسیر تقریبی"><div class="big"><small>≈</small><b>${nf(mins)}</b><span>دقیقه</span></div><div class="meta">${meta.join('')}</div></div><div class="seq" aria-hidden="true">${seq}</div>`;
+ let hd=top+`<div class="sum" role="status" aria-label="مدت مسیر تقریبی"><div class="big"><small>حدود</small><b>${nf(mins)}</b><span>دقیقه</span></div><div class="meta">${meta.join('')}</div></div><div class="seq" aria-hidden="true">${seq}</div>`;
   const hm=t=>new Date(t).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}),wk=x=>nf(Math.max(1,Math.round(x.min)));
   if(r.access){const t0=Date.now()+r.access.min*6e4;hd+=`<div class="acc" role="note">${Ic(IC.walk,16)}<span>پیاده تا ایستگاه <b>${esc(r.access.station)}</b>: ${wk(r.access)} دقیقه (${dtxt(r.access.m)}) · حدود ساعت ${hm(t0)} به ایستگاه می‌رسید</span></div>`}
   if(r.egress)hd+=`<div class="acc" role="note">${Ic(IC.walk,16)}<span>از ایستگاه <b>${esc(r.egress.station)}</b> تا مقصد: ${wk(r.egress)} دقیقه پیاده (${dtxt(r.egress.m)})</span></div>`;
@@ -556,7 +556,7 @@ async function ensureContours(){if(ctrBusy||map.getSource('ctrs')||!map.getLayer
   map.addSource('ctrs',{type:'vector',minzoom:8,maxzoom:15,tiles:[cs.contourProtocolUrl({thresholds:{8:[200,1000],10:[100,500],12:[50,250],13:[20,100],15:[10,50]},contourLayer:'contours',elevationKey:'ele',levelKey:'level',extent:4096,buffer:1})]});
   const cc=TH[th].cc;
   map.addLayer({id:'ctr',type:'line',source:'ctrs','source-layer':'contours',layout:{'line-join':'round'},paint:{'line-color':cc||'#8A6B43','line-opacity':cc?.85:.6,'line-width':['match',['get','level'],1,1.3,.5]}},'mc');
-  map.addLayer({id:'ctl',type:'symbol',source:'ctrs','source-layer':'contours',filter:['>',['get','level'],0],layout:{'symbol-placement':'line','text-field':['concat',['to-string',['get','ele']],' م'],'text-font':['Gramophone'],'text-size':10},paint:{'text-color':cc||'#6B4F2C','text-halo-color':cc?'#7A3F2E':'#ffffff','text-halo-width':1.4}},'mc');
+  map.addLayer({id:'ctl',type:'symbol',source:'ctrs','source-layer':'contours',filter:['>',['get','level'],0],layout:{'symbol-placement':'line','text-field':['concat',['to-string',['get','ele']],window.AztaLang&&AztaLang.isEn()?' m':' م'],'text-font':['Gramophone'],'text-size':10},paint:{'text-color':cc||'#6B4F2C','text-halo-color':cc?'#7A3F2E':'#ffffff','text-halo-width':1.4}},'mc');
   vis(['ctr','ctl'],LS.mt||th==='nature')}catch(e){console.warn('contours',e);ctrBusy=false}}
 function illFx(on){if(window.AztaIllus)vis(AztaIllus.LAYERS,on);if(on)vis(['vtw','vtp','vtf'],true);
  PP('bd','fill-extrusion-pattern',on&&map.hasImage('il-win')?'il-win':null);PP('bd','fill-extrusion-vertical-gradient',!on)}
@@ -623,12 +623,12 @@ map.on('load',()=>{ if(map.getSource('dem'))return;
  map.addLayer({id:'mtl',type:'line',source:'mtr',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FC4C02','line-width':['interpolate',['linear'],['zoom'],10,3.4,16,7.5]}},'ac');
   map.addLayer({id:'mtp',type:'circle',source:'mtr',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,6,16,10],'circle-color':['match',['get','k'],'s','#1FA34A','#111111'],'circle-stroke-color':'#ffffff','circle-stroke-width':3}},'ac');
  /* نام خیابان/کوچه و پلاک */
-  const NM=window.AztaLang&&AztaLang.isEn()?['coalesce',['get','name:en'],['get','name:latin'],['get','name_en'],['get','name']]:['coalesce',['get','name'],['get','name:fa'],['get','name:nonlatin'],['get','name_en']],FN=['Gramophone'];
+  const NM=window.AztaLang&&AztaLang.isEn()?['case',['has','name:en'],['get','name:en'],['has','name:latin'],['get','name:latin'],['all',['has','name_en'],['!=',['get','name_en'],['get','name']]],['get','name_en'],'']:['case',['has','name:nonlatin'],['get','name:nonlatin'],['has','name:fa'],['get','name:fa'],['has','name:latin'],'',['get','name']],FN=['Gramophone'];
   map.addLayer({id:'rn',type:'symbol',source:o,'source-layer':'transportation_name',minzoom:13.5,layout:{'symbol-placement':'line','text-field':NM,'text-font':FN,'text-size':['interpolate',['linear'],['zoom'],13.5,10,17,14],'text-max-angle':35,'symbol-spacing':260},paint:{'text-color':'#B8C2E6','text-halo-color':'#0B1020','text-halo-width':1.6}});
   map.addLayer({id:'hn',type:'symbol',source:o,'source-layer':'housenumber',minzoom:16.5,layout:{'text-field':['get','housenumber'],'text-font':FN,'text-size':['interpolate',['linear'],['zoom'],16.5,10,19,13]},paint:{'text-color':'#8E99B8','text-halo-color':'#0B1020','text-halo-width':1.4}});
   try{loadExt(JSON.parse(localStorage.getItem('ext')||'null'))}catch{}
  applyTheme(th,false);
- map.on('click','pk2',e=>{const f=e.features[0],p=f.properties;if(lpFired)return;mtPick({name:p.name||p['name:latin']||p.name_en||'قله',ele:p.ele,lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]})});
+ map.on('click','pk2',e=>{const f=e.features[0],p=f.properties;if(lpFired)return;mtPick({name:pkName(p)||'قله',ele:p.ele,lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]})});
 });
 document.querySelectorAll('#lyr button').forEach(b=>b.onclick=()=>{LS[b.dataset.l]=!LS[b.dataset.l];applyLayers();hap(8)});
 document.querySelectorAll('#e3b button').forEach(b=>b.onclick=()=>earthView(b.dataset.e));
@@ -640,9 +640,10 @@ $('#only').onclick=()=>{LS={metro:false,brt:false,bus:false,mt:false};applyLayer
 $('#extb').onclick=()=>$('#extf').click();
 $('#extf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.lines)throw 0;localStorage.setItem('ext',JSON.stringify(d));loadExt(d);LS.bus=true;applyLayers();toast('داده‌ی خطوط بارگذاری شد')}catch{toast('فرمت فایل درست نیست')}};
 /* ---------- مسیر کوه ---------- */
+const pkName=p=>window.AztaLang&&AztaLang.isEn()?(p['name:en']||p['name:latin']||p.name||p.name_en):(p['name:nonlatin']||p['name:fa']||p.name);
 let mtS=null,mtNum=[];const pkMk=new Map();let pkT=null;
 function updPeaks(){clearTimeout(pkT);pkT=setTimeout(()=>{if(!(LS.mt||th==='nature')||!map.getSource('o')||map.getZoom()<9)return;
- const c=map.getCenter(),seen=new Set(),L=[];map.querySourceFeatures('o',{sourceLayer:'mountain_peak'}).forEach(f=>{const p=f.properties,g=f.geometry.coordinates,n=p.name||p['name:latin']||p.name_en;if(!n)return;const k=n+g[0].toFixed(3);if(seen.has(k))return;seen.add(k);L.push({k,n,e:p.ele,g,d:hav(c.lat,c.lng,g[1],g[0])})});
+ const c=map.getCenter(),seen=new Set(),L=[];map.querySourceFeatures('o',{sourceLayer:'mountain_peak'}).forEach(f=>{const p=f.properties,g=f.geometry.coordinates,n=pkName(p);if(!n)return;const k=n+g[0].toFixed(3);if(seen.has(k))return;seen.add(k);L.push({k,n,e:p.ele,g,d:hav(c.lat,c.lng,g[1],g[0])})});
  L.sort((a,b)=>a.d-b.d);const top=L.slice(0,45),keep=new Set(top.map(x=>x.k));pkMk.forEach((m,k)=>{if(!keep.has(k)){m.remove();pkMk.delete(k)}});
  top.forEach(x=>{if(pkMk.has(x.k))return;const e=document.createElement('div');e.className='lbl pkl';e.textContent=x.n+(x.e?' · '+nf(x.e)+' م':'');pkMk.set(x.k,new maplibregl.Marker({element:e,anchor:'top'}).setLngLat(x.g).addTo(map))})},500)}
 map.on('moveend',updPeaks);

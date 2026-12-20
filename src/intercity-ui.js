@@ -37,7 +37,7 @@ async function render() {
   const r = await I.search({ from, to, date: new Date().toISOString().slice(0, 10) });
   if (!r.estimates.length) { box.append(el('p', { className: 'hint', textContent: 'مبدأ و مقصد باید متفاوت باشند.' })); return; }
   box.append(el('div', { className: 'ds', textContent: 'تخمین سرانگشتی از روی فاصله‌ی هوایی' }));
-  r.estimates.forEach((e) => box.append(el('div', { className: 'ice' }, [ib(e.mode, e.label), el('span', { textContent: '≈ ' + nf(e.distanceKm) + ' کیلومتر · ≈ ' + dur(e.durationMin) })])));
+  r.estimates.forEach((e) => box.append(el('div', { className: 'ice' }, [ib(e.mode, e.label), el('span', { textContent: 'حدود ' + nf(e.distanceKm) + ' کیلومتر · حدود ' + dur(e.durationMin) })])));
   r.offers.forEach((o) => box.append(el('div', { className: 'ice' }, [ib(o.mode, o.title || o.provider), el('span', { textContent: (o.price != null ? nf(o.price) + ' ' + (o.currency || '') + ' · ' : '') + o.depart + ' ← ' + o.arrive }), o.bookingUrl ? el('a', { href: o.bookingUrl, target: '_blank', rel: 'noopener', textContent: 'خرید بلیت' }) : el('span')])));
   box.append(el('p', { className: 'hint', textContent: r.offers.length ? '' : 'این اعداد تخمینی‌اند؛ هنوز هیچ منبع واقعی قیمت و بلیت متصل نیست. مسیریابی درون‌شهری فعلاً فقط برای تهران است.' }));
 }

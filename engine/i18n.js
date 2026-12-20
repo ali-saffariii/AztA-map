@@ -164,7 +164,131 @@
     'پخش انیمیشن سفر': 'Play trip animation', 'نقشه‌ی تراکم (تخمینی)': 'Density map (estimated)',
     'آدرس': 'Address', 'خط': 'Line', 'ایستگاه': 'station', 'متر': 'm', 'کیلومتر': 'km'
   };
+  /* ---- افزوده‌ها (تکمیل ترجمه‌ی همه‌ی متن‌های رابط) ---- */
+  var PH2 = {
+    'تا': 'to', 'و': 'and', 'یا': 'or', 'از': 'from', 'با': 'with', 'برای': 'for', 'در': 'in', 'حدود': 'about',
+    'تا ایستگاه': 'to the station', 'تا مقصد': 'to destination', 'رو به': 'facing', 'جهت‌یاب فعال نیست': 'compass inactive', 'در حرکت': 'moving', 'ایستاده': 'stationary',
+    'مبدأ: موقعیت شما · مسیریاب بهترین ایستگاه را انتخاب می‌کند': 'Origin: your location · the router picks the best station',
+    'پیاده‌روی': 'Walk', 'قله': 'Peak', 'ارتفاع': 'Elevation', 'ارتفاع (متر)': 'Elevation (m)', 'فاصله‌ی مستقیم از شما': 'in a straight line from you',
+    'نقطه‌ی بعد': 'next point', 'اکنون': 'Now',
+    'داده‌ی خطوط بارگذاری شد': 'Line data loaded', 'فرمت فایل درست نیست': 'The file format is not valid',
+    'در حال تحلیل مسیرهای پیاده‌روی…': 'Analysing walking trails…',
+    'مسیر پیاده‌روی نزدیک پیدا نشد؛ نقشه را روی منطقه ببرید و بزرگ‌نمایی کنید': 'No nearby trail found; move the map to the area and zoom in',
+    'اتصالی بین مبدأ و مقصد در داده‌های این ناحیه پیدا نشد': 'No connection between the origin and destination was found in this area’s data',
+    'نیمرخ ارتفاعی در دسترس نیست (اینترنت لازم است)': 'Elevation profile unavailable (internet required)',
+    'مقصد کوهنوردی': 'Hiking destination', 'طول مسیر': 'Trail length', 'صعود': 'Ascent', 'زمان تخمینی': 'Estimated time', 'بستن مسیر': 'Close trail', 'حدود ساعت': 'around',
+    'مسیر از داده‌های OpenStreetMap و ارتفاع از مدل رقومی زمین محاسبه شده و تقریبی است. قبل از صعود وضعیت هوا و مسیر را بررسی کنید و با هم‌گروهی و تجهیزات مناسب بروید. عدد روی خط، کیلومتر مسیر است.':
+      'The trail is computed from OpenStreetMap data and elevation from a digital terrain model, and is approximate. Check the weather and trail conditions before climbing, and go with a partner and suitable gear. The number on the line is the trail distance in km.',
+    'مسیر کوهنوردی از موقعیت من': 'Hiking route from my location', 'مسیر کوهنوردی از مرکز نقشه': 'Hiking route from the map centre',
+    'ذخیره شد و آفلاین در دسترس است.': 'saved and available offline.',
+    'دسترسی به موقعیت رد شد. مبدأ را با جست‌وجوی ایستگاه انتخاب کنید یا از تنظیمات مرورگر، «موقعیت مکانی» را مجاز کنید.': 'Location access was denied. Choose your origin by searching for a station, or allow “Location” in your browser settings.',
+    /* حالت رانندگی */
+    'راهبری': 'Navigation', 'پیش‌نمایش مسیر': 'Route preview', 'بزرگ‌کردن کارت': 'Expand card', 'کوچک‌کردن کارت': 'Collapse card',
+    'کمی به چپ بپیچید': 'Turn slightly left', 'کمی به راست بپیچید': 'Turn slightly right',
+    /* پروفایل ایستگاه */
+    '(آسانسور به‌تنهایی دسترسی کامل ویلچر را ثابت نمی‌کند)': '(an elevator alone does not prove full wheelchair access)',
+    '(این وضعیت مربوط به دسترسی معلولان نیست)': '(this status is not about accessibility)',
+    /* خانه و نصب */
+    'نصب AztA روی آیفون': 'Install AztA on iPhone', 'در Safari دکمه‌ی اشتراک‌گذاری (مربع با پیکان رو به بالا) را بزنید.': 'In Safari, tap the Share button (the square with an up arrow).',
+    'گزینه‌ی «افزودن به صفحه‌ی اصلی» را انتخاب کنید.': 'Choose “Add to Home Screen”.', 'از منوی مرورگر گزینه‌ی «نصب برنامه» را بزنید': 'In the browser menu, tap “Install app”',
+    '+ تعیین خانه و کار': '+ Set home & work', 'مسیر در AztA': 'Route in AztA', 'این مسیر را در AztA ببین': 'Check out this route in AztA',
+    'همراه سفر؛ کتاب و پادکست هم‌اندازه‌ی مسیر': 'Travel companion: a book or podcast that fits your trip',
+    /* سفر بین‌شهری */
+    'شهر مبدأ': 'Origin city', 'شهر مقصد': 'Destination city', '(نقشه‌ی درون‌شهری)': '(city map available)', 'نمایش مسیر روی نقشه': 'Show route on map', 'رفتن به شهر مقصد': 'Go to destination city',
+    'پاک‌کردن خط': 'Clear line', 'مبدأ و مقصد باید متفاوت باشند.': 'Origin and destination must be different.', 'تخمین سرانگشتی از روی فاصله‌ی هوایی': 'Rough estimate based on straight-line distance',
+    'خرید بلیت': 'Buy tickets', 'این اعداد تخمینی‌اند؛ هنوز هیچ منبع واقعی قیمت و بلیت متصل نیست. مسیریابی درون‌شهری فعلاً فقط برای تهران است.': 'These figures are estimates; no real price or ticket source is connected yet. Inside-city routing is currently available only for Tehran.',
+    'ماشین شخصی': 'Private car', 'قطار': 'Train', 'هواپیما': 'Plane',
+    'تهران': 'Tehran', 'کرج': 'Karaj', 'مشهد': 'Mashhad', 'اصفهان': 'Isfahan', 'شیراز': 'Shiraz', 'تبریز': 'Tabriz', 'اهواز': 'Ahvaz', 'قم': 'Qom', 'کرمانشاه': 'Kermanshah', 'ارومیه': 'Urmia', 'رشت': 'Rasht',
+    'کرمان': 'Kerman', 'یزد': 'Yazd', 'بندرعباس': 'Bandar Abbas', 'زاهدان': 'Zahedan', 'همدان': 'Hamadan', 'ساری': 'Sari', 'گرگان': 'Gorgan', 'اردبیل': 'Ardabil',
+    'فرودگاه امام خمینی': 'Imam Khomeini Airport', 'فرودگاه مهرآباد': 'Mehrabad Airport', 'فرودگاه مشهد': 'Mashhad Airport', 'فرودگاه اصفهان': 'Isfahan Airport', 'فرودگاه شیراز': 'Shiraz Airport', 'فرودگاه تبریز': 'Tabriz Airport',
+    /* آفلاین */
+    'نقشه‌ی ذخیره‌شده‌ی آفلاین حذف شود؟': 'Delete the saved offline map?', 'به‌روزرسانی (حذف و دانلود دوباره)': 'Update (delete and download again)', 'محدوده‌ی انتخاب‌شده': 'Selected area',
+    /* مکان‌ها و ترجیحات */
+    'نام مکان (مثلاً خانه‌ی مادربزرگ)': 'Place name (e.g. Grandma’s house)', 'نام مکان': 'Place name', 'یک نام وارد کنید': 'Enter a name', 'ذخیره شد:': 'Saved:',
+    'آدرس‌های ذخیره‌شده با نام دلخواه': 'Saved places with a name of your choice', 'ذخیره‌ی مقصد فعلی': 'Save current destination', 'ذخیره‌ی نقطه‌ی وسط نقشه': 'Save the map centre', 'نقطه‌ی من': 'My point',
+    'تغییر نام': 'Rename', 'نام جدید': 'New name', 'حذف': 'Delete',
+    'هنوز مکانی ذخیره نشده. مقصدی را روی نقشه انتخاب کنید (۱ ثانیه نگه‌دارید) و اینجا با یک نام ذخیره کنید.': 'No places saved yet. Pick a destination on the map (press and hold for 1 second) and save it here with a name.',
+    'این مکان در داده‌ی فعلی نیست': 'This place is not in the current data', 'تنظیم نشده': 'Not set', 'برو': 'Go', 'رفتن به': 'Go to', 'ثبت از مقصد': 'Set from destination', 'ثبت مقصد فعلی به‌عنوان': 'Save current destination as',
+    'حذف مقصد فعلی از علاقه‌مندی‌ها': 'Remove current destination from favourites', 'افزودن مقصد فعلی به علاقه‌مندی‌ها': 'Add current destination to favourites', 'ذخیره‌ی مسیر فعلی': 'Save current route',
+    'علاقه‌مندی‌ها': 'Favourites', 'مسیرهای ذخیره‌شده': 'Saved routes', 'مسیر در داده‌ی فعلی نیست': 'This route is not in the current data', 'حذف مسیر ذخیره‌شده': 'Delete saved route', 'تاریخچه': 'History',
+    'وارد کردن داده‌ی شخصی': 'Import personal data', 'داده‌ی شخصی وارد شد': 'Personal data imported', 'فایل نامعتبر است': 'The file is not valid', 'خانه، محل کار و علاقه‌مندی‌ها': 'Home, work and favourites',
+    'اندازه‌ی متن': 'Text size', 'عادی': 'Normal', 'بزرگ': 'Large', 'بزرگ‌تر': 'Larger', 'کنتراست بالا': 'High contrast', 'کاهش حرکت': 'Reduce motion', 'داده‌ی شخصی (فقط روی همین دستگاه)': 'Personal data (on this device only)',
+    'خروجی JSON': 'Export JSON', 'ورود JSON': 'Import JSON', 'پاک‌کردن تاریخچه': 'Clear history', 'پاک‌کردن همه': 'Clear all', 'همه‌ی داده‌ی شخصی (خانه، کار، علاقه‌مندی‌ها، تاریخچه) پاک شود؟': 'Delete all personal data (home, work, favourites, history)?',
+    'نقشه‌ی مترو و حمل‌ونقل عمومی': 'Metro and public transport map', 'ابزارها و تنظیمات': 'Tools & settings', 'قطب‌نما': 'Compass', 'دنبال کردن سفر': 'Follow trip', 'چرخش خودکار': 'Auto rotate', 'دکمه': 'Button',
+    'وارد کردن فایل JSON': 'Import JSON file', 'بارگذاری داده‌ی خطوط BRT و اتوبوس (JSON)': 'Load BRT & bus line data (JSON)',
+    'تراکم تخمینی: ایستگاه‌ها، توقف‌گاه‌ها، مکان‌ها و ساختمان‌های کل نقشه × الگوی ساعتی (نه داده‌ی زنده)': 'Estimated density: stations, stops, places and buildings across the whole map × hourly pattern (not live data)',
+    'اینترنت قطع است. مسیریابی بین ایستگاه‌ها کار می‌کند؛ نقشه فقط در محدوده‌ی ذخیره‌شده‌ی آفلاین نمایش داده می‌شود و جست‌وجوی آدرس ممکن نیست.': 'You are offline. Routing between stations still works; the map only shows the area saved offline, and address search is unavailable.',
+    'سه راه': '3-Way Jct.', 'چهار راه': 'Crossroad', 'پس از': 'In', 'دقت': 'Accuracy', 'نقشه‌ی آفلاین': 'Offline map', 'آیت الله': 'Ayatollah', 'پمپ بنزین': 'Gas Station', 'آتش نشانی': 'Fire Station', 'راه آهن': 'Railway Station', 'تره بار': 'Produce Market', 'آموزش و پرورش': 'Education Dept.', 'مترو': 'Metro'
+  };
+  Object.keys(PH2).forEach(function (k) { PH[k] = PH2[k]; });
+
   var PHK = null, PHM = {}, ST = [], STK = null;
+  /* واژه‌نامه‌ی نام‌های جای‌ها (ایستگاه‌های اتوبوس/BRT): کلمه‌های پرتکرار. کلمه‌ای که این‌جا نباشد با آوانویسی قاعده‌مند نوشته می‌شود. */
+  var W = {
+    'شهید': 'Shahid', 'شهدای': 'Shohada', 'شهدا': 'Shohada', 'میدان': 'Sq.', 'پایانه': 'Terminal', 'مدرسه': 'School', 'آباد': 'Abad', 'شهرک': 'Town', 'مسجد': 'Mosque', 'امام': 'Imam', 'پارک': 'Park', 'راه': 'Road', 'پل': 'Bridge',
+    'متری': 'Metri', 'دانشگاه': 'University', 'ولیعصر': 'Valiasr', 'چهارراه': 'Crossroad', 'آزادی': 'Azadi', 'بیمارستان': 'Hospital', 'صنعت': 'Sanat', 'ع': '(AS)', 'عج': '(AJ)', 'س': '(AS)', 'م': 'Sq.', 'بوستان': 'Park',
+    'مجتمع': 'Complex', 'خیابان': 'St.', 'بانک': 'Bank', 'شهرداری': 'Municipality', 'فلکه': 'Circle', 'بهشتی': 'Beheshti', 'خمینی': 'Khomeini', 'صادقیه': 'Sadeghieh', 'آیت': 'Ayat.', 'خاوران': 'Khavaran', 'رسالت': 'Resalat',
+    'انقلاب': 'Enghelab', 'پمپ': 'Pump', 'درمانگاه': 'Clinic', 'تره': 'Produce', 'بار': 'Market', 'مطهری': 'Motahhari', 'تیر': 'Tir', 'ابتدای': 'Start of', 'انتهای': 'End of', 'گلستان': 'Golestan', 'طالقانی': 'Taleghani',
+    'شهر': 'City', 'اسلامی': 'Eslami', 'الله': 'Allah', 'مخابرات': 'Telecom', 'علی': 'Ali', 'شاهد': 'Shahed', 'حسین': 'Hossein', 'ورزشگاه': 'Stadium', 'ایران': 'Iran', 'معلم': 'Moallem', 'بهارستان': 'Baharestan', 'آب': 'Water',
+    'کوثر': 'Kowsar', 'سید': 'Seyed', 'بنزین': 'Gasoline', 'شریعتی': 'Shariati', 'فیاض': 'Fayyaz', 'بخش': 'Section', 'سازمان': 'Organization', 'باغ': 'Garden', 'محلاتی': 'Mahallati', 'آزادگان': 'Azadegan', 'علم': 'Elm', 'یاس': 'Yas',
+    'ره': 'Rah', 'لاله': 'Laleh', 'هنرستان': 'Technical School', 'قائم': 'Ghaem', 'والفجر': 'Valfajr', 'بلوار': 'Blvd.', 'داروخانه': 'Pharmacy', 'کلانتری': 'Police Station', 'جمهوری': 'Jomhouri', 'دانش': 'Danesh', 'کوهسار': 'Kouhsar',
+    'نو': 'Nou', 'باقری': 'Bagheri', 'دولت': 'Dowlat', 'بهمن': 'Bahman', 'بروجردی': 'Borujerdi', 'قدس': 'Quds', 'ابوذر': 'Abuzar', 'ونک': 'Vanak', 'بنفشه': 'Banafsheh', 'آهن': 'Ahan', 'شهرری': 'Shahr-e Rey', 'کوی': 'Kuy',
+    'دانشکده': 'Faculty', 'فرهنگ': 'Farhang', 'افشار': 'Afshar', 'بهار': 'Bahar', 'تهران': 'Tehran', 'امامزاده': 'Imamzadeh', 'بازار': 'Bazaar', 'نور': 'Noor', 'فروشگاه': 'Store', 'لویزان': 'Lavizan', 'جنت': 'Jannat', 'گاز': 'Gas',
+    'شمیران': 'Shemiran', 'شیخ': 'Sheikh', 'دکتر': 'Dr.', 'خانی': 'Khani', 'کوچه': 'Alley', 'عباسی': 'Abbasi', 'فاز': 'Phase', 'بوتان': 'Butane', 'آتش': 'Fire', 'نشانی': 'Station', 'حسینی': 'Hosseini', 'معین': 'Moein',
+    'هاشمی': 'Hashemi', 'بهشت': 'Behesht', 'صاحب': 'Saheb', 'شکوفه': 'Shokoufeh', 'الغدیر': 'Al-Ghadir', 'تهرانپارس': 'Tehranpars', 'اسلام': 'Islam', 'شهران': 'Shahran', 'زاده': 'Zadeh', 'یافت': 'Yaft', 'سبلان': 'Sabalan',
+    'کاوه': 'Kaveh', 'فردوسی': 'Ferdowsi', 'البرز': 'Alborz', 'خانه': 'House', 'شوش': 'Shush', 'امیر': 'Amir', 'شهریور': 'Shahrivar', 'آفتاب': 'Aftab', 'نصر': 'Nasr', 'زمزم': 'Zamzam', 'نعمت': 'Nemat', 'شقایق': 'Shaghayegh',
+    'استاد': 'Ostad', 'استقلال': 'Esteghlal', 'بهاران': 'Baharan', 'بعثت': 'Besat', 'الزمان': 'Al-Zaman', 'مسکن': 'Maskan', 'خراسان': 'Khorasan', 'بیمه': 'Insurance', 'فرهنگیان': 'Farhangian', 'کرمان': 'Kerman', 'همت': 'Hemmat',
+    'مولوی': 'Molavi', 'توحید': 'Tohid', 'پارس': 'Pars', 'صدف': 'Sadaf', 'فرهنگسرای': 'Cultural Center', 'بسیج': 'Basij', 'گل': 'Gol', 'کاج': 'Kaj', 'بوعلی': 'Bu Ali', 'آذربایجان': 'Azarbaijan', 'سپاه': 'Sepah', 'پور': 'Pour',
+    'چمران': 'Chamran', 'خلیج': 'Gulf', 'رجایی': 'Rajaei', 'حسینیه': 'Hosseiniyeh', 'پیام': 'Payam', 'آبان': 'Aban', 'باشگاه': 'Club', 'مختاری': 'Mokhtari', 'حر': 'Horr', 'خودرو': 'Khodro', 'دروازه': 'Gate', 'ظفر': 'Zafar',
+    'فردوس': 'Ferdows', 'ارم': 'Eram', 'برج': 'Tower', 'حسن': 'Hassan', 'گلها': 'Golha', 'علوم': 'Oloom', 'سازی': 'Sazi', 'شریف': 'Sharif', 'مدیریت': 'Management', 'تجریش': 'Tajrish', 'ولایت': 'Velayat', 'برق': 'Electric',
+    'ابریشم': 'Abrisham', 'دریا': 'Darya', 'سر': 'Sar', 'یادگار': 'Yadegar', 'پادگان': 'Barracks', 'ملت': 'Mellat', 'مهر': 'Mehr', 'شهروند': 'Shahrvand', 'خیام': 'Khayyam', 'درختی': 'Derakhti', 'ائمه': 'Imams', 'اطهار': 'Athar',
+    'مدرس': 'Modarres', 'زرین': 'Zarrin', 'رازی': 'Razi', 'وصال': 'Vesal', 'بیهقی': 'Beyhaghi', 'رضوان': 'Rezvan', 'سبز': 'Sabz', 'دوراهی': 'Fork', 'شمشیری': 'Shamshiri', 'الوند': 'Alvand', 'پیچ': 'Bend', 'موزه': 'Museum',
+    'سروری': 'Sarvari', 'دریاچه': 'Lake', 'وردآورد': 'Vardavard', 'ملک': 'Malek', 'جوادیه': 'Javadieh', 'جوانمرد': 'Javanmard', 'آسیاب': 'Asiab', 'تختی': 'Takhti', 'آموزش': 'Education', 'پرورش': 'Training', 'کمربندی': 'Ring Road',
+    'فروردین': 'Farvardin', 'منوچهری': 'Manouchehri', 'پیروزی': 'Piruzi', 'لشگر': 'Lashkar', 'خاقانی': 'Khaghani', 'مفتح': 'Mofatteh', 'گلشن': 'Golshan', 'فلسطین': 'Palestine', 'ابوریحان': 'Abu Reyhan', 'فارس': 'Fars',
+    'درب': 'Gate', 'صالحی': 'Salehi', 'شرکت': 'Company', 'خندان': 'Khandan', 'قصر': 'Ghasr', 'مخبر': 'Mokhber', 'دبیرستان': 'High School', 'میرداماد': 'Mirdamad', 'پست': 'Post', 'سرسبز': 'Sarsabz', 'مجیدیه': 'Majidieh',
+    'اشراق': 'Eshragh', 'المهدی': 'Al-Mahdi', 'حقانی': 'Haghani', 'معصوم': 'Masoum', 'سهیل': 'Soheil', 'قپان': 'Ghapan', 'سعدی': 'Saadi', 'وحدت': 'Vahdat', 'فرجام': 'Farjam', 'دیباجی': 'Dibaji', 'گذرنامه': 'Passport',
+    'کارخانه': 'Factory', 'چیتگر': 'Chitgar', 'معدن': 'Mine', 'رباط': 'Robat', 'کریم': 'Karim', 'جنگل': 'Forest', 'کانون': 'Center', 'فجر': 'Fajr', 'مصلی': 'Mosalla', 'خاور': 'Khavar', 'کارون': 'Karun', 'خوش': 'Khosh',
+    'دامپزشکی': 'Veterinary', 'کارگر': 'Kargar', 'ویلا': 'Villa', 'هوایی': 'Air', 'الشهدا': 'Al-Shohada', 'شیرازی': 'Shirazi', 'الزهرا': 'Al-Zahra', 'کیانشهر': 'Kianshahr', 'هلال': 'Crescent', 'احمر': 'Red', 'رضویه': 'Razavieh',
+    'گمنام': 'Unknown', 'گلچین': 'Golchin', 'اندیشه': 'Andisheh', 'سپه': 'Sepah', 'قزوین': 'Qazvin', 'وحیدیه': 'Vahidieh', 'شمس': 'Shams', 'کاشانی': 'Kashani', 'صبا': 'Saba', 'جهان': 'Jahan', 'مدنی': 'Madani', 'منیریه': 'Moniriyeh',
+    'صدرا': 'Sadra', 'مرزداران': 'Marzdaran', 'ملی': 'National', 'اشرفی': 'Ashrafi', 'اصفهانی': 'Esfahani', 'ناحیه': 'District', 'مالک': 'Malek', 'اشتر': 'Ashtar', 'پناه': 'Panah', 'بختیاری': 'Bakhtiari', 'سروستان': 'Sarvestan',
+    'المپیک': 'Olympic', 'نیروی': 'Force', 'امامت': 'Imamat', 'فدک': 'Fadak', 'امید': 'Omid', 'صالحین': 'Salehin', 'پرورشگاه': 'Orphanage', 'قیام': 'Qiyam', 'اتابک': 'Atabak', 'سلیمانی': 'Soleimani', 'نیلوفر': 'Niloofar',
+    'فیض': 'Feyz', 'اختیاریه': 'Ekhtiariyeh', 'باقرخان': 'Bagher Khan', 'قیطریه': 'Gheytarieh', 'کنگان': 'Kangan', 'مروارید': 'Morvarid', 'تحقیقات': 'Research', 'دژبان': 'Military Police', 'قصاب': 'Butcher',
+    'بهداری': 'Health Center', 'قالیشویی': 'Carpet Washery', 'عوارضی': 'Toll', 'مادر': 'Mother', 'کمیل': 'Komeil', 'پلیس': 'Police', 'رفاه': 'Refah', 'میلاد': 'Milad', 'سرو': 'Sarv', 'براری': 'Barari', 'سهروردی': 'Sohrevardi',
+    'تلفنخانه': 'Telephone Exchange', 'دماوند': 'Damavand', 'جی': 'Jey', 'جیحون': 'Jayhoun', 'قصرالدشت': 'Qasr-ol-Dasht', 'حافظ': 'Hafez', 'تالار': 'Hall', 'دستواره': 'Dastvareh', 'تجارت': 'Trade', 'افق': 'Ofogh',
+    'راهنمایی': 'Middle School', 'فنی': 'Technical', 'نبرد': 'Nabard', 'پاسدار': 'Pasdar', 'آهنگ': 'Ahang', 'گلزار': 'Golzar', 'انصاری': 'Ansari', 'علامه': 'Allameh', 'پاستور': 'Pasteur', 'نصرت': 'Nosrat', 'ملاصدرا': 'Mulla Sadra',
+    'مریم': 'Maryam', 'عظیم': 'Azim', 'کودک': 'Child', 'احمدی': 'Ahmadi', 'رودکی': 'Rudaki', 'فتح': 'Fath', 'باهنر': 'Bahonar', 'پاسارگاد': 'Pasargad', 'رحمانی': 'Rahmani', 'سراج': 'Seraj', 'قنات': 'Qanat', 'رشید': 'Rashid',
+    'سنگبری': 'Stone Cutting', 'منبع': 'Reservoir', 'آلاله': 'Alaleh', 'دهکده': 'Village', 'فیروزه': 'Firouzeh', 'رحیمی': 'Rahimi', 'بزرگراه': 'Expy.', 'دبستان': 'Elementary School', 'رهبر': 'Rahbar', 'خاورشهر': 'Khavarshahr',
+    'سیمان': 'Cement', 'زاگرس': 'Zagros', 'تپه': 'Hill', 'هروی': 'Heravi', 'طاهری': 'Taheri', 'شمالی': 'North', 'جنوبی': 'South', 'شرقی': 'East', 'غربی': 'West', 'جنوب': 'South', 'شمال': 'North',
+    'اول': '1st', 'دوم': '2nd', 'سوم': '3rd', 'چهارم': '4th', 'پنجم': '5th', 'ششم': '6th', 'هفتم': '7th', 'هشتم': '8th', 'نهم': '9th', 'دهم': '10th', 'یکم': '1st', 'یازدهم': '11th', 'دوازدهم': '12th', 'شانزدهم': '16th', 'هفدهم': '17th',
+    'یک': '1', 'دو': '2', 'سه': '3', 'چهار': '4', 'پنج': '5', 'شش': '6', 'هفت': '7', 'هشت': '8', 'نه': '9', 'ده': '10', 'یازده': '11', 'دوازده': '12', 'سیزده': '13', 'چهارده': '14', 'پانزده': '15', 'شانزده': '16', 'هفده': '17', 'هجده': '18', 'نوزده': '19',
+    'بیست': '20', 'سی': '30', 'چهل': '40', 'پنجاه': '50', 'شصت': '60', 'مترو': 'Metro', 'و': '&', 'عباس': 'Abbas', 'رضا': 'Reza', 'محمد': 'Mohammad', 'مهدی': 'Mahdi', 'ابراهیم': 'Ebrahim', 'خلیل': 'Khalil', 'یوسف': 'Yousef'
+  };
+  var WM = {};
+  Object.keys(W).forEach(function (k) { WM[norm(k)] = W[k]; });
+  /* آوانویسی قاعده‌مند (فقط برای نام‌هایی که در واژه‌نامه نیستند): مصوت کوتاه حدس زده می‌شود، پس تقریبی است. */
+  var TLC = { 'ب': 'b', 'پ': 'p', 'ت': 't', 'ث': 's', 'ج': 'j', 'چ': 'ch', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'z', 'ر': 'r', 'ز': 'z', 'ژ': 'zh', 'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'z', 'ط': 't', 'ظ': 'z', 'غ': 'gh', 'ف': 'f', 'ق': 'gh', 'ک': 'k', 'گ': 'g', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h' };
+  function translit(w) {
+    w = w.replace(/(.)\u0651/g, '$1$1').replace(/[\u064B-\u0652\u0640]/g, '');
+    var out = '', n = w.length, i, c, p, nx, isC = function (x) { return x != null && (TLC[x] !== undefined || x === 'ع' || x === 'ئ'); }, isV = function (x) { return x === 'ا' || x === 'آ' || x === 'و' || x === 'ی'; };
+    for (i = 0; i < n; i++) {
+      c = w.charAt(i); p = i ? w.charAt(i - 1) : ''; nx = i < n - 1 ? w.charAt(i + 1) : '';
+      if (c === 'ا' || c === 'آ' || c === 'أ' || c === 'إ') { out += 'a'; continue; }
+      if (c === 'ع') { if (i === 0) { if (nx !== 'ا') out += 'a'; } else out += "'"; continue; }
+      if (c === 'ئ' || c === 'ء') continue;
+      if (c === 'ؤ') { out += 'o'; continue; }
+      if (c === 'ة' || c === 'ۀ') { out += 'eh'; continue; }
+      if (c === 'و') { out += (i === 0 || isV(p) || nx === 'ا') ? 'v' : (i === n - 1 ? 'u' : 'o'); continue; }
+      if (c === 'ی') { out += (i === 0 || isV(p)) ? 'y' : 'i'; continue; }
+      if (c === 'ه' && i === n - 1) { out += isV(p) ? 'h' : 'eh'; continue; }
+      if (TLC[c] !== undefined) { out += TLC[c]; if (isC(nx) && i + 1 < n - 1) out += 'a'; continue; }
+      out += c;
+    }
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+  /* هر کلمه‌ی فارسیِ باقی‌مانده: واژه‌نامه، وگرنه آوانویسی؛ تا در حالت انگلیسی خط فارسی نماند */
+  var NOFB = false;   /* فقط برای تست: بدون آوانویسی، تا بشود متن‌های ترجمه‌نشده را پیدا کرد */
+  function nameFallback(s) { if (NOFB) return s; return s.replace(/[\u0600-\u06FF]+/g, function (w) { return WM[w] || translit(w); }); }
+
 
   /* الگوهای جمله‌ی کامل: [regex روی متن نرمال با رقم لاتین، تابع/رشته] */
   var plural = function (n, one, many) { return n + ' ' + (+n === 1 ? one : many); };
@@ -198,15 +322,45 @@
     [/^مناسب (.+)$/, null],
     [/^حدود ساعت (\S+) به ایستگاه میرسید$/, function (m) { return "you'll reach the station at about " + m[1]; }]
   ];
+  /* الگوهای افزوده: در {} هر متنی می‌نشیند؛ نیم‌فاصله و رقم فارسی خودکار نرمال می‌شوند */
+  function tpl(src, fn) {
+    var re = src.split('{}').map(function (p) { return esc(punct(latin(norm(p)))); }).join('(.+?)');
+    return [new RegExp('^' + re + '$'), fn];
+  }
+  var BY = { ' با ماشین': ' by car', ' با دوچرخه': ' by bike', ' پیاده': ' on foot' };
+  PAT.push(
+    tpl('نزدیک‌ترین ایستگاه به مبدأ: {} ({}) · به مقصد: {} ({}). اگر فاصله زیاد است یا دو ایستگاه به هم وصل نیستند، حالت «ترکیبی» یا «پیاده» را امتحان کنید.', function (m) { return 'Nearest station to the origin: ' + m[1] + ' (' + m[2] + ') · to the destination: ' + m[3] + ' (' + m[4] + '). If the distance is long or the two stations are not connected, try \u201cCombined\u201d or \u201cWalk\u201d mode.'; }),
+    tpl('با {} مسیری پیدا نشد', function (m) { return 'No route found with ' + m[1]; }),
+    tpl(': {} دقیقه ({}) · حدود ساعت {} به ایستگاه می‌رسید', function (m) { return ': ' + m[1] + ' min (' + m[2] + ') · you will reach the station at about ' + m[3]; }),
+    [/^(?:(.+?) · )?(.+?) باقیمانده · حدود (\d+) دقیقه( با ماشین| با دوچرخه| پیاده)$/, function (m) { return (m[1] ? m[1] + ' · ' : '') + m[2] + ' left · about ' + m[3] + ' min' + BY[m[4]]; }],
+    [/^(.+?) · (.+?) · حدود (\d+) دقیقه پیاده( · نقطهی بعد)?$/, function (m) { return m[1] + ' · ' + m[2] + ' · about ' + m[3] + ' min walk' + (m[4] ? ' · next point' : ''); }],
+    [/^(?:اکنون|در (.+?)) (کمی به چپ بپیچید|کمی به راست بپیچید|به چپ بپیچید|به راست بپیچید|تند به چپ بپیچید|تند به راست بپیچید|دور بزنید|مستقیم بروید|وارد میدان شوید)$/, function (m) { var v = PHM[m[2]] || m[2]; return m[1] ? 'In ' + m[1] + ', ' + v.charAt(0).toLowerCase() + v.slice(1) : 'Now ' + v.charAt(0).toLowerCase() + v.slice(1); }],
+    tpl('تعداد کاشی‌های ذخیره‌شده: {}. با ذخیره‌ی نقشه {} (تا بزرگنمایی {}) برنامه بدون اینترنت هم کار می‌کند.', function (m) { return 'Saved tiles: ' + m[1] + '. Saving the ' + m[2] + ' map (up to zoom ' + m[3] + ') lets the app work offline too.'; }),
+    tpl('در حال ذخیره: {} از {}', function (m) { return 'Saving: ' + m[1] + ' of ' + m[2]; }),
+    tpl('{} ذخیره شد و آفلاین در دسترس است.', function (m) { return m[1] + ' saved and available offline.'; }),
+    tpl('حجم تخمینی دانلود: حدود {} ({} کاشی؛ عدد برآوردی است). ذخیره‌شده‌ی فعلی: {} کاشی، {}. فضای آزاد دستگاه: {}.', function (m) { return 'Estimated download size: about ' + m[1] + ' (' + m[2] + ' tiles; the number is an estimate). Currently saved: ' + m[3] + ' tiles, ' + m[4] + '. Free space on device: ' + m[5] + '.'; }),
+    tpl('حجم تخمینی دانلود: حدود {} ({} کاشی؛ عدد برآوردی است). ذخیره‌شده‌ی فعلی: {} کاشی، {}.', function (m) { return 'Estimated download size: about ' + m[1] + ' (' + m[2] + ' tiles; the number is an estimate). Currently saved: ' + m[3] + ' tiles, ' + m[4] + '.'; }),
+    [/^BRT (\d+) · (.+?) تا (.+)$/, function (m) { return 'BRT ' + m[1] + ' · ' + m[2] + ' to ' + m[3]; }],
+    [/^(\d+) ساعت و (\d+) دقیقه$/, function (m) { return m[1] + ' h ' + m[2] + ' min'; }],
+    [/^(\d+) ساعت$/, function (m) { return m[1] + ' h'; }]
+  );
+  /* حالت فارسی: واژه‌های لاتینِ مانده در متن فارسی (برند AztA فقط وقتی داخل جمله است) */
+  function persianize(s) {
+    s = String(s);
+    if (!/[A-Za-z]/.test(s)) return s;
+    s = s.replace(/\bBRT\b/g, 'بی‌آرتی').replace(/\bGPS\b/g, 'جی‌پی‌اس').replace(/\bHTTPS\b/g, 'اچ‌تی‌تی‌پی‌اس').replace(/\bJSON\b/g, 'جیسون').replace(/CO₂/g, 'دی‌اکسید کربن').replace(/\bSafari\b/g, 'سافاری');
+    if (FA.test(s) && s.trim() !== 'AztA') s = s.replace(/\bAztA\b/g, 'ازتا');
+    return s;
+  }
 
   function load() {
     if (PHK) return;
-    PHK = Object.keys(PH).map(function (k) { return [latin(norm(k)), PH[k]]; }).sort(function (a, b) { return b[0].length - a[0].length; });
+    PHK = Object.keys(PH).map(function (k) { return [punct(latin(norm(k))), PH[k]]; }).sort(function (a, b) { return b[0].length - a[0].length; });
     PHK.forEach(function (x) { PHM[x[0]] = x[1]; });
     PAT = PAT.filter(function (p) { return typeof p[1] === 'function'; });
   }
   function setStations(list) {   /* list: [[faName, enName], …] */
-    ST = (list || []).filter(function (x) { return x && x[0] && x[1]; }).map(function (x) { return [latin(norm(x[0])), x[1]]; });
+    ST = (list || []).filter(function (x) { return x && x[0] && x[1]; }).map(function (x) { return [punct(latin(norm(x[0]))), x[1]]; });
     ST.sort(function (a, b) { return b[0].length - a[0].length; });
     STK = null;
   }
@@ -216,7 +370,9 @@
     return s.replace(new RegExp('(\\d+) ?دقیقه پیاده' + UN, 'g'), '$1 min walk').replace(new RegExp('(\\d+) ?کیلومتر بر ساعت' + UN, 'g'), '$1 km/h').replace(new RegExp('(\\d+) ?کیلومتر' + UN, 'g'), '$1 km')
       .replace(new RegExp('(\\d+) ?متر' + UN, 'g'), '$1 m').replace(new RegExp('(\\d+) ?دقیقه' + UN, 'g'), '$1 min').replace(new RegExp('(\\d+) ?ثانیه' + UN, 'g'), '$1 s')
       .replace(new RegExp('(\\d+) ?د' + UN, 'g'), '$1 min').replace(new RegExp('(\\d+) ?تعویض' + UN, 'g'), function (_, d) { return d + (d === '1' ? ' transfer' : ' transfers'); })
-      .replace(new RegExp('(\\d+) ?ایستگاه' + UN, 'g'), function (_, d) { return d + (d === '1' ? ' stop' : ' stops'); });
+      .replace(new RegExp('(\\d+) ?ایستگاه' + UN, 'g'), function (_, d) { return d + (d === '1' ? ' stop' : ' stops'); })
+      .replace(new RegExp('(\\d+) ?ساعت' + UN, 'g'), '$1 h').replace(new RegExp('(\\d+) ?مگابایت' + UN, 'g'), '$1 MB').replace(new RegExp('(\\d+) ?کاشی' + UN, 'g'), '$1 tiles')
+      .replace(new RegExp('(\\d+) ?م' + UN, 'g'), '$1 m').replace(/(\d+ (?:h|min)) و (\d+ (?:min|s))/g, '$1 $2');
   }
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   var cache = {};
@@ -236,18 +392,20 @@
     var s = String(input == null ? '' : input);
     if (!FA.test(s) && !/[۰-۹٠-٩]/.test(s)) return s;
     var lead = /^\s*/.exec(s)[0], trail = /\s*$/.exec(s)[0], core = s.trim();
-    var n = latin(norm(core)), out = null, i;
+    var n = punct(latin(norm(core))), out = null, i;
+    if (PHM[n] != null) return lead + fin(PHM[n]) + trail;   /* تطبیق کامل عبارت (پیش از الگوها) */
     for (i = 0; i < PAT.length && out == null; i++) { var m = PAT[i][0].exec(n); if (m) out = PAT[i][1](m, n); }
-    if (out == null && PHM[n] != null) return lead + fin(PHM[n]) + trail;   /* تطبیق کامل عبارت */
     if (out != null) {   /* بخش‌های داخل الگو (نام ایستگاه‌ها و…) هم ترجمه می‌شوند */
       if (FA.test(out)) out = replaceFrags(replaceFrags(units(out), ST), PHK);
+      if (FA.test(out)) out = nameFallback(out);
       return lead + fin(out) + trail;
     }
     n = replaceFrags(units(n), ST);
     if (FA.test(n)) n = replaceFrags(n, PHK);
+    if (FA.test(n)) n = nameFallback(n);
     return lead + fin(n) + trail;
   }
   function hasPersian(s) { return FA.test(s) || /[۰-۹]/.test(s); }
-  var api = { translate: translate, setStations: setStations, digits: digits, latin: latin, norm: norm, hasPersian: hasPersian, PH: PH };
+  var api = { strict: function (t) { NOFB = true; try { return translate(t); } finally { NOFB = false; } }, persianize: persianize, translit: translit, translate: translate, setStations: setStations, digits: digits, latin: latin, norm: norm, hasPersian: hasPersian, PH: PH };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.AztaI18n = api;
 })(typeof window !== 'undefined' ? window : this);

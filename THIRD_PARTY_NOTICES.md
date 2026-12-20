@@ -15,7 +15,7 @@
 - برای تولید انبوه یا تجاری باید جایگزین (سرور خودمیزبان یا قرارداد) شود؛ فقط بخش `services` در داده‌ی شهر تغییر می‌کند.
 
 ## نرم‌افزار و فونت
-- maplibre-gl (BSD-3-Clause)، افزونه‌ی RTL مپ‌باکس (ISC؛ متن: `src/vendor/mapbox-gl-«متن مجوز rtl-text» در انتهای همین فایل`)، فونت Vazirmatn (SIL OFL 1.1)، fastify و ajv (MIT).
+- maplibre-gl (BSD-3-Clause)، افزونه‌ی RTL مپ‌باکس (ISC؛ متن: `src/vendor/mapbox-gl-«متن مجوز rtl-text» در انتهای همین فایل`)، fastify و ajv (MIT).
 
 ---
 

@@ -30,10 +30,10 @@ function renderPlaces() {
   const list = loadPl();
   list.forEach((p, i) => {
     const r = el('div', { className: 'pzr' });
-    r.append(el('span', { className: 'pnn', textContent: p.name }),
+    r.append(el('span', { className: 'pnn', textContent: p.name, translate: 'no' }),
       el('button', { type: 'button', textContent: 'مبدأ', 'aria-label': `مبدأ: ${p.name}`, onclick: () => { A().goPt('o', p.la, p.lo); window.AztaSettings && AztaSettings.close(); } }),
       el('button', { type: 'button', textContent: 'مقصد', 'aria-label': `مقصد: ${p.name}`, onclick: () => { A().goPt('d', p.la, p.lo); window.AztaSettings && AztaSettings.close(); } }),
-      el('button', { type: 'button', textContent: 'نام', 'aria-label': `تغییر نام ${p.name}`, onclick: () => { const n = (prompt('نام جدید', p.name) || '').trim().slice(0, 40); if (n) { const a = loadPl(); a[i].name = n; savePl(a); renderPlaces(); } } }),
+      el('button', { type: 'button', textContent: 'تغییر نام', 'aria-label': `تغییر نام ${p.name}`, onclick: () => { const n = (prompt('نام جدید', p.name) || '').trim().slice(0, 40); if (n) { const a = loadPl(); a[i].name = n; savePl(a); renderPlaces(); } } }),
       el('button', { type: 'button', textContent: '×', 'aria-label': `حذف ${p.name}`, onclick: () => { const a = loadPl(); a.splice(i, 1); savePl(a); renderPlaces(); } }));
     box.append(r);
   });

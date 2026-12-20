@@ -343,9 +343,17 @@ t('i18n: navigation sentences', () => {
   assert.strictEqual(I.translate('پس از ۳۰۰ متر به راست بپیچید'), 'In 300 m, turn right');
   assert.strictEqual(I.translate('۱۱ ایستگاه · ۲۵ د'), '11 stops · 25 min');
 });
-t('i18n: text without Persian is untouched, unknown Persian is left as is', () => {
+t('i18n: text without Persian is untouched; unknown Persian never leaves Persian script in English mode', () => {
   assert.strictEqual(I.translate('Hello 12'), 'Hello 12');
-  assert(/[\u0600-\u06FF]/.test(I.translate('یک جمله‌ی ناشناخته')));
+  assert(!/[\u0600-\u06FF]/.test(I.translate('یک جمله‌ی ناشناخته')));
+  assert.strictEqual(I.translate('مسجد امام رضا ع'), 'Mosque Imam Reza (AS)');
+  assert.strictEqual(I.translate('BRT 101 · پایانه آزادی تهرانپارس تا چهارراه تهرانپارس'), 'BRT 101 · Terminal Azadi Tehranpars to Crossroad Tehranpars');
+  assert.strictEqual(I.translate('۲ ساعت و ۵ دقیقه'), '2 h 5 min');
+});
+t('i18n: Persian mode replaces leftover Latin terms (BRT, GPS, brand inside sentences)', () => {
+  assert.strictEqual(I.persianize('BRT 101'), 'بی‌آرتی 101');
+  assert.strictEqual(I.persianize('نصب AztA روی آیفون'), 'نصب ازتا روی آیفون');
+  assert.strictEqual(I.persianize('AztA'), 'AztA');
 });
 t('i18n: digits and separators', () => assert.strictEqual(I.translate('۲۳٫۴ کیلومتر'), '23.4 km'));
 t('places: schema, unique ids, valid coordinates inside city bounds', () => {

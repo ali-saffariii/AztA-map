@@ -1,6 +1,6 @@
 /* فونت اصلی برنامه: فقط یک وزن دارد، پس برای همه‌ی وزن‌ها همین استفاده می‌شود (بدون بولد ساختگی) */
 @font-face{font-family:"Gramophone";src:url("./fonts/GramophoneFaNum-Clean.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-:root{--font:"Gramophone",Vazirmatn,system-ui,sans-serif}
+:root{--font:"Gramophone",sans-serif}
 html,body,button,input,select,textarea,option{font-family:var(--font)}
 /* نوار اسکرول در همه‌جا پنهان است، اسکرول کار می‌کند */
 *{scrollbar-width:none;-ms-overflow-style:none}
