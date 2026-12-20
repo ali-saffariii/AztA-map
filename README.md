@@ -25,7 +25,7 @@ npm run preview    # پیش‌نمایش روی http://localhost:8765
 ```bash
 npm test                  # واحد + API + واردسازی داده
 npm run test:browser      # Playwright (نیاز: pip install playwright && playwright install chromium)
-python3 tests/a11y_audit.py   # ممیزی خودکار کنتراست و اندازه‌ی هدف لمسی (روی dist-test)
+python3 tests/browser_smoke.py a11y_audit  # ممیزی خودکار کنتراست و اندازه‌ی هدف لمسی (روی dist-test)
 npm run audit             # بررسی وابستگی‌ها
 ```
 تست‌های مرورگر طولانی‌اند (چند دقیقه)؛ فایل‌ها را می‌توان جدا اجرا کرد. جزئیات و نکته‌های اجرا: [`docs/GUIDE.md`](docs/GUIDE.md).

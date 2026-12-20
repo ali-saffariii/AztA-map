@@ -16,6 +16,10 @@
 
   /* عبارت‌ها (کلید فارسی ← انگلیسی). کلیدها هنگام بارگذاری نرمال می‌شوند (نیم‌فاصله حذف). */
   var PH = {
+    'املای دیگری را امتحان کنید یا نام ایستگاه یا میدان نزدیک را بنویسید.': 'Try another spelling, or type a nearby station or square.',
+    'موقعیت مکانی مجاز نیست؛ مبدأ را با جست‌وجوی ایستگاه انتخاب کنید': 'Location is not allowed; choose your origin by searching for a station.',
+    'اینترنت وصل شد': 'Back online',
+
     /* نام‌های خاص و واژه‌های شهری رایج (فقط واژه‌نامه؛ آوانویسی حدسی نیست) */
     'ورودی شمالی': 'North Entrance',
     'ورودی جنوبی': 'South Entrance',
@@ -181,6 +185,7 @@
     [/^اتوبوس (\d+)$/, function (m) { return 'Bus ' + m[1]; }],
     [/^اولین (\S+) · آخرین (\S+)$/, function (m) { return 'First ' + m[1] + ' · Last ' + m[2]; }],
     [/^(\d+) دقیقه و (\d+) ثانیه$/, function (m) { return m[1] + ' min ' + m[2] + ' s'; }],
+    [/^ایستگاهی با «(.+)» پیدا نشد$/, function (m) { return 'No station found for \u201c' + m[1] + '\u201d'; }],
     [/^(\d+) دقیقه$/, function (m) { return m[1] + ' min'; }],
     [/^(\d+) د$/, function (m) { return m[1] + ' min'; }],
     [/^(\d+) تعویض$/, function (m) { return plural(m[1], 'transfer', 'transfers'); }],

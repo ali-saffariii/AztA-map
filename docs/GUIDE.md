@@ -316,7 +316,7 @@ npm run build && npx cap add android && npx cap add ios && npx cap sync
 
 ### ورودی JSON واردشده (نام ایستگاه‌ها و مسیرها)
 - هر رشته‌ی داده‌ی شهر (نام ایستگاه، نام خط، نتیجه‌ی geocoder) موقع ساخت HTML با `esc()` escape می‌شود؛ `innerHTML` فقط برای قالب‌های ثابت و مقادیر escape‌شده استفاده شود.
-- در v0.7 چند مسیر نشت‌دار (جست‌وجو، پنل ایستگاه، لیست ایستگاه‌های مسیر، برچسب AR) اصلاح شد. `tests/xss_smoke.py` با داده‌ی مخرب این حالت‌ها را می‌سنجد؛ هر رابط جدیدی که نام داده را نشان می‌دهد باید در این تست اضافه شود.
+- در v0.7 چند مسیر نشت‌دار (جست‌وجو، پنل ایستگاه، لیست ایستگاه‌های مسیر، برچسب AR) اصلاح شد. بخش `xss_smoke` در `tests/browser_smoke.py` با داده‌ی مخرب این حالت‌ها را می‌سنجد؛ هر رابط جدیدی که نام داده را نشان می‌دهد باید در این تست اضافه شود.
 - CSP جلوی اجرای handler های inline را می‌گیرد، ولی عنصر تزریق‌شده را نمی‌گیرد؛ escape خط دفاع اصلی است.
 - فایل‌های `files.*` در داده‌ی شهر (مثل اتوبوس) در سرور فقط با نام فایل داخل پوشه‌ی داده خوانده می‌شوند (جلوگیری از پیمایش مسیر).
 
@@ -353,8 +353,8 @@ npm run build && npx cap add android && npx cap add ios && npx cap sync
 ## مشارکت
 
 1. `npm ci` و سپس `npm test` (واحد + API + واردسازی داده) و `npm run build` باید پاس شوند.
-2. تست مرورگر: `npm run build:test` و `python3 tests/run_browser_tests.py` (نیازمند `pip install playwright` و `playwright install chromium`). فایل‌ها را جدا هم می‌توان اجرا کرد (مثلاً `tests/xss_smoke.py`).
-3. هر رشته‌ی داده که وارد HTML می‌شود باید با `esc()` escape شود و در `tests/xss_smoke.py` پوشش داده شود.
+2. تست مرورگر: `npm run build:test` و `python3 tests/browser_smoke.py` (نیازمند `pip install playwright` و `playwright install chromium`). هر تست را جدا هم می‌توان اجرا کرد (مثلاً `python3 tests/browser_smoke.py xss_smoke`).
+3. هر رشته‌ی داده که وارد HTML می‌شود باید با `esc()` escape شود و در بخش `xss_smoke` در `tests/browser_smoke.py` پوشش داده شود.
 4. داده هرگز داخل کد نباشد؛ داده‌ی شهر فقط در `public/data/<شهر>.json` مطابق `city.schema.json`. مقدار تأییدنشده `verified=false`/`null` بماند و در رابط «تخمینی» برچسب بخورد.
 5. منبع و مجوز هر داده‌ی تازه را در `docs/HANDOFF-ASSETS.md` و `THIRD_PARTY_NOTICES.md` ثبت کنید.
 
@@ -496,3 +496,10 @@ Valhalla را با عصاره‌ی OSM ایران (iran-latest.osm.pbf) در Doc
 - **جاهای دیدنی**: `public/data/<شهر>-places.json` (`places`, `tours`, `categories`). مختصات را با منبع معتبر بررسی کنید؛ نزدیک‌ترین ایستگاه و فاصله در برنامه محاسبه می‌شود. ساعت کار و قیمت را بدون منبع ننویسید.
 - **شهر جدید**: `data/<id>.json`، اختیاری `data/<id>-places.json`، و ثبت در `data/cities.json`. سپس `?city=<id>`.
 - **صدای انگلیسی** به صدای `en` نصب‌شده روی دستگاه بستگی دارد.
+
+## چک‌لیست انتشار (SEO، دسترس‌پذیری، مرورگرها)
+- **آدرس سایت:** در GitHub Pages خودکار از `configure-pages` می‌آید. برای دامنه‌ی خودتان هنگام ساخت `SITE_URL=https://دامنه` بدهید. بدون آدرس، `canonical` و `sitemap.xml` ساخته نمی‌شوند و `og:image` نسبی می‌ماند (شبکه‌های اجتماعی آدرس مطلق می‌خواهند).
+- **404.html** فقط روی GitHub Pages یا میزبانی‌ای که صفحه‌ی ۴۰۴ سفارشی بپذیرد استفاده می‌شود.
+- **ایندکس:** نقشه با جاوااسکریپت رسم می‌شود؛ متن قابل‌خواندن برای خزنده‌ها یک عنوان و توضیح پنهان‌شده در ابتدای `index.html` و `noscript` است. صفحه‌ی `welcome.html` محتوای متنی کامل دارد. بعد از انتشار در Search Console «URL Inspection» بزنید.
+- **تست دستی لازم (در این محیط انجام نشده):** Safari iOS، Chrome Android، Samsung Internet و Firefox؛ رد کردن اجازه‌ی موقعیت؛ حالت هواپیما؛ VoiceOver/TalkBack؛ گوشی با ۲ گیگابایت رم.
+- گوشی ضعیف (`deviceMemory ≤ 2`، `hardwareConcurrency ≤ 4` یا «صرفه‌جویی در داده») به‌صورت پیش‌فرض کیفیت «کم» می‌گیرد؛ کاربر می‌تواند از تنظیمات عوضش کند.

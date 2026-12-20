@@ -36,7 +36,7 @@ const rw=(a,b,c,d)=>['match',['get','class'],['motorway','trunk'],a,['primary'],
 const o='o',sl=(id,type,l,paint,extra={})=>({id,type,source:o,'source-layer':l,paint,...extra});
 const CITY=['lc','pk','wt','ww','rd','bd'],OPK={lc:'fill-opacity',pk:'fill-opacity',wt:'fill-opacity',ww:'line-opacity',rd:'line-opacity',bd:'fill-extrusion-opacity'},OPV={lc:.9,pk:1,wt:1,ww:1,rd:1,bd:.94};
 try{maplibregl.setRTLTextPlugin(window.AZTA_RTL_PLUGIN,true)}catch{}
-const map=new maplibregl.Map({container:'map',center:CITYD.center,zoom:CITYD.zoom,maxZoom:21,minZoom:8,maxPitch:85,pixelRatio:Math.min(devicePixelRatio||1,2),fadeDuration:0,transformRequest:(u,t)=>{if(t==='Glyphs'){const m=/\/(\d+)-\d+\.pbf$/.exec(u);if(m&&![0,1536,8192,64256,65024].includes(+m[1]))return{url:u.replace(/\/\d+-\d+\.pbf$/,'/8192-8447.pbf')}}},attributionControl:{compact:true,customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> داده‌ی <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
+const LITE=!!((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.connection&&navigator.connection.saveData));window.AZTA_LITE=LITE; /* گوشی ضعیف یا «صرفه‌جویی در داده»: کیفیت پیش‌فرض پایین‌تر */ const map=new maplibregl.Map({container:'map',center:CITYD.center,zoom:CITYD.zoom,maxZoom:21,minZoom:8,maxPitch:85,pixelRatio:Math.min(devicePixelRatio||1,LITE?1.5:2),fadeDuration:0,transformRequest:(u,t)=>{if(t==='Glyphs'){const m=/\/(\d+)-\d+\.pbf$/.exec(u);if(m&&![0,1536,8192,64256,65024].includes(+m[1]))return{url:u.replace(/\/\d+-\d+\.pbf$/,'/8192-8447.pbf')}}},attributionControl:{compact:true,customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> داده‌ی <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
  style:{version:8,glyphs:new URL('./',location.href).href+'glyphs/{fontstack}/{range}.pbf',light:{anchor:'viewport',color:'#9FB3FF',intensity:.35,position:[1.4,210,45]},sources:{o:{type:'vector',tiles:['tc://{z}/{x}/{y}'],minzoom:0,maxzoom:14}},layers:[
  {id:'bg',type:'background',paint:{'background-color':'#0B1020'}},
  sl('lc','fill','landcover',{'fill-color':'#0F1D2B','fill-opacity':.9}),sl('pk','fill','park',{'fill-color':'#10263A'}),
@@ -93,7 +93,7 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on')
 $('#clr').innerHTML=Ic(IC.x,18);
 function setMode(m){mode=m;tapForce=m;pill.placeholder=m==='o'?'ایستگاه مبدأ را جستجو کنید':'کجا می‌روید؟';pill.value=m==='o'?'':(D!=null?lab(D,DP):'');pill.focus()}
 function sug(q){const el=$('#sug'),n=nz(q);let r=[...new Set(IDX.filter(x=>!n||x[0].includes(n)).map(x=>x[1]))];if(!n&&me)r.sort((a,b)=>dm(a)-dm(b));r=r.slice(0,8);
- if(!r.length){el.style.display='none';return}
+ if(!r.length){if(n){el.innerHTML=`<div class="sg-empty" role="status"><b>ایستگاهی با «${esc(q.trim())}» پیدا نشد</b><small>املای دیگری را امتحان کنید یا نام ایستگاه یا میدان نزدیک را بنویسید.</small></div>`;el.style.display='block'}else el.style.display='none';return}
  el.innerHTML=r.map(i=>`<button class="sg" data-i="${i}">${ST[i][3].map(lchip).join('')}<span>${esc(ST[i][0])}</span>${me?`<small>${dtxt(dm(i))}</small>`:''}</button>`).join('');el.style.display='block';
  el.querySelectorAll('.sg').forEach(b=>b.onclick=()=>pick(+b.dataset.i,mode))}
 pill.oninput=()=>sug(pill.value);pill.onfocus=()=>{pill.select();sug('')};
@@ -375,7 +375,7 @@ function onPos(p){const c=p.coords,t=p.timestamp,prev=me;if(prev&&c.accuracy>250
  if(ride&&J)jAdvance();
  if(fol)map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),15),duration:600,...(fol===2&&me.hdg!=null?{bearing:me.hdg}:{})});
  if(ride||(!mtS&&performance.now()-lastShow>5000))show();else{const t=$('#stt');if(t)t.innerHTML=statusIn()}}
-const gerr=e=>{const t=$('#stt');if(t)t.innerHTML='<span style="color:#E0A090">'+(e.code===1?'دسترسی به موقعیت رد شد. از تنظیمات مرورگر یا گوشی، «موقعیت مکانی» را برای این صفحه مجاز کنید.':e.code===2?'موقعیت در دسترس نیست. GPS را روشن کنید.':'در انتظار سیگنال GPS…')+'</span>'};
+let gdn=false;const gerr=e=>{if(e.code===1&&!gdn){gdn=true;try{toast('موقعیت مکانی مجاز نیست؛ مبدأ را با جست‌وجوی ایستگاه انتخاب کنید')}catch{}}const t=$('#stt');if(t)t.innerHTML='<span style="color:#E0A090">'+(e.code===1?'دسترسی به موقعیت رد شد. مبدأ را با جست‌وجوی ایستگاه انتخاب کنید یا از تنظیمات مرورگر، «موقعیت مکانی» را مجاز کنید.':e.code===2?'موقعیت در دسترس نیست. GPS را روشن کنید.':'در انتظار سیگنال GPS…')+'</span>'};
 function startLoc(g){if(!navigator.geolocation)return;if(g)startCompass();if(wid!==null)return;try{navigator.geolocation.getCurrentPosition(onPos,()=>{},{enableHighAccuracy:false,timeout:8000,maximumAge:60000})}catch{}wid=navigator.geolocation.watchPosition(onPos,gerr,{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
 const D2R=Math.PI/180,DECL=CITYD.declination;/* انحراف مغناطیسی (شرقی) — از داده‌ی شهر */
 const mul=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
@@ -543,7 +543,7 @@ function skyFx(k){if(k==='iso'&&window.AztaIso){AztaIso.setSky(map,isoLast||'day
 /* حالت «زمین سه‌بعدی»: هیچ لایه‌ی مسیریابی نمایش داده نمی‌شود؛ فقط شهر و زمین */
 const EH=['rl','rt','rdot','rwl','pnl','ppl','ppp','mtc','mtl','mtp','mm','mc','sc','hit','brc','brl','brs','bus','exl','exs','ac'];let ehS=null;
 function earthHide(on){if(on){if(!ehS){ehS={};EH.forEach(i=>{if(map.getLayer(i))ehS[i]=map.getLayoutProperty(i,'visibility')||'visible'})}EH.forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility','none'))}else if(ehS){Object.keys(ehS).forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',ehS[i]));ehS=null}}
-let Q3='mid';try{Q3=localStorage.getItem('q3')||'mid'}catch{}if(!['low','mid','high'].includes(Q3))Q3='mid';
+let Q3=LITE?'low':'mid';try{Q3=localStorage.getItem('q3')||Q3}catch{}if(!['low','mid','high'].includes(Q3))Q3='mid';
 const PR0=Math.min(devicePixelRatio||1,2);
 /* کیفیت زمین سه‌بعدی: کم = روان‌ترین، زیاد = همراه با ناهمواری زمین و حجم پارک‌ها */
 function applyQ(E){try{map.setPixelRatio(E?(Q3==='low'?1:Q3==='mid'?Math.min(PR0,1.5):PR0):PR0)}catch{}

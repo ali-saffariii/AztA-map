@@ -9,7 +9,7 @@
     "test": "node tests/unit.test.js && node tests/iso.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py",
     "audit": "npm audit --omit=dev",
     "build:test": "vite build --mode test --outDir dist-test",
-    "test:browser": "vite build --mode test --outDir dist-test && python3 tests/run_browser_tests.py",
+    "test:browser": "vite build --mode test --outDir dist-test && python3 tests/browser_smoke.py",
     "start:server": "node server/app.cjs",
     "test:unit": "node tests/unit.test.js && node tests/iso.test.js && node --test tests/api.test.cjs && python3 tests/gtfs_test.py && python3 tests/facilities_import_test.py",
     "build:standalone": "node tools/build-standalone.mjs"

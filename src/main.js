@@ -26,6 +26,7 @@ AztaCity.load(AztaCity.cityUrl())
   .then(() => import('./companion.js'))
   .then(() => import('./home-ui.js'))
   .then(() => import('./tourist-ui.js'))
+  .then(() => import('./resilience-ui.js'))
   .then(() => initAnalytics())
   .catch((e) => {
     console.error(e);
