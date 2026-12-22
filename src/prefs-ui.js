@@ -34,7 +34,7 @@ function renderPlaces() {
       el('button', { type: 'button', textContent: 'مبدأ', 'aria-label': `مبدأ: ${p.name}`, onclick: () => { A().goPt('o', p.la, p.lo); window.AztaSettings && AztaSettings.close(); } }),
       el('button', { type: 'button', textContent: 'مقصد', 'aria-label': `مقصد: ${p.name}`, onclick: () => { A().goPt('d', p.la, p.lo); window.AztaSettings && AztaSettings.close(); } }),
       el('button', { type: 'button', textContent: 'تغییر نام', 'aria-label': `تغییر نام ${p.name}`, onclick: () => { const n = (prompt('نام جدید', p.name) || '').trim().slice(0, 40); if (n) { const a = loadPl(); a[i].name = n; savePl(a); renderPlaces(); } } }),
-      el('button', { type: 'button', textContent: '×', 'aria-label': `حذف ${p.name}`, onclick: () => { const a = loadPl(); a.splice(i, 1); savePl(a); renderPlaces(); } }));
+      el('button', { type: 'button', innerHTML: `<svg viewBox="0 0 24 24" width="16" height="16">${window.AztaIcons.close}</svg>`, 'aria-label': `حذف ${p.name}`, onclick: () => { const a = loadPl(); a.splice(i, 1); savePl(a); renderPlaces(); } }));
     box.append(r);
   });
   if (!list.length) box.append(el('p', { className: 'hint', textContent: 'هنوز مکانی ذخیره نشده. مقصدی را روی نقشه انتخاب کنید (۱ ثانیه نگه‌دارید) و اینجا با یک نام ذخیره کنید.' }));
@@ -63,7 +63,7 @@ function renderLists() {
   box.append(favBtn, saveBtn);
   chips('علاقه‌مندی‌ها', st.fav, (p) => [el('button', { type: 'button', textContent: p.n, onclick: () => go(p, 'b') })]);
   chips('مسیرهای ذخیره‌شده', st.saved, (r, i) => [el('button', { type: 'button', textContent: `${r.a.n} ← ${r.b.n}`, onclick: () => { const a = idx(r.a), b = idx(r.b); a < 0 || b < 0 ? A().toast('مسیر در داده‌ی فعلی نیست') : A().go(a, b); } }),
-    el('button', { type: 'button', textContent: '×', 'aria-label': 'حذف مسیر ذخیره‌شده', onclick: () => { store.removeSaved(i); renderLists(); } })]);
+    el('button', { type: 'button', innerHTML: `<svg viewBox="0 0 24 24" width="16" height="16">${window.AztaIcons.close}</svg>`, 'aria-label': 'حذف مسیر ذخیره‌شده', onclick: () => { store.removeSaved(i); renderLists(); } })]);
   chips('تاریخچه', st.hist.slice(0, 8), (h) => [el('button', { type: 'button', textContent: `${h.a.n} ← ${h.b.n}`, onclick: () => { const a = idx(h.a), b = idx(h.b); a < 0 || b < 0 ? A().toast('مسیر در داده‌ی فعلی نیست') : A().go(a, b); } })]);
 }
 

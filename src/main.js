@@ -1,5 +1,6 @@
 /* AztA — نقطه‌ی ورود. وابستگی‌ها از npm می‌آیند (دیگر داخل index.html نیستند). */
 import './safe-storage.js';
+import './icons.js';
 import { initStations } from './i18n-ui.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
@@ -10,6 +11,7 @@ import '../engine/router.js';
 import '../engine/city.js';
 import '../engine/street.js';
 import '../engine/geocode.js';
+import '../engine/fa-text.js';
 import '../engine/prefs.js';
 import '../engine/share.js';
 import './vintage.js';

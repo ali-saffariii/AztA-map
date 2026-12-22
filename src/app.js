@@ -2,10 +2,11 @@ const ST=CITYD.ST,ED=CITYD.ED;
 'use strict';
 const $=s=>document.querySelector(s),nf=n=>Math.round(n).toLocaleString('fa-IR'),pd=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const C=CITYD.C;
+Object.assign(IC,((a)=>({x:a.close,ar:a.ar,cmp:a.compass,lay:a.layers,loc:a.front,flag:a.origin}))(window.AztaIcons));
 const Ic=(p,w=22)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IC={walk:'<circle cx="13" cy="4.5" r="2"/><path d="M9 21l2-6 3 1 1 5M11 15l-1-4 3-2 3 3 3 1M10 11l-3 3"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l2 8M13 5h3"/>',car:'<path d="M4 17v-4l2-5.2A2 2 0 018 6.5h8a2 2 0 011.9 1.3L20 13v4M3 13h18"/><path d="M4 17h2v2H4zM18 17h2v2h-2z"/><circle cx="7.5" cy="15" r=".5"/><circle cx="16.5" cy="15" r=".5"/>',metro:'<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 12h14M9 21l2-3M15 21l-2-3"/><circle cx="9" cy="15" r=".7"/><circle cx="15" cy="15" r=".7"/>',bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 21v-3M17 21v-3"/><circle cx="8" cy="14.5" r=".7"/><circle cx="16" cy="14.5" r=".7"/>',brt:'<rect x="3" y="5" width="18" height="11" rx="3"/><path d="M3 11h18M7 19h.01M17 19h.01M8 5V3M16 5V3"/>',multi:'<path d="M4 7h9M4 17h9M13 7l7 5-7 5"/>',play:'<path d="M7 4.5v15l12-7.5-12-7.5z"/>',home:'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',up:'<path d="M5 15l7-7 7 7"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',ar:'<path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',turn:'<path d="M12 20V8M6 14l6-6 6 6"/>',stop:'<path d="M6 6l12 12M18 6L6 18"/>',loc:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',swp:'<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',lay:'<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',nav:'<path d="M12 2l7 19-7-4-7 4 7-19z"/>',cmp:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
-$('#gps').innerHTML=Ic(IC.loc,20);const tb=(id,ic,l)=>{$(id).innerHTML=Ic(ic,20)+'<span>'+l+'</span>'};tb('#fol',IC.nav,'دنبال کردن');tb('#ofl',IC.dl,'نقشه آفلاین');tb('#cmp',IC.cmp,'جهت شمال');tb('#arb','<path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/>','واقعیت افزوده');tb('#aut','<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>','تمام‌صفحه خودکار: روشن');
+$('#gps').innerHTML=Ic(IC.loc,20);const tb=(id,ic,l)=>{$(id).innerHTML=Ic(ic,20)+'<span>'+l+'</span>'};tb('#fol',IC.nav,'دنبال کردن');tb('#ofl',IC.dl,'نقشه آفلاین');tb('#cmp',IC.cmp,'جهت شمال');tb('#arb',IC.ar,'واقعیت افزوده');tb('#aut','<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>','تمام‌صفحه خودکار: روشن');
 /* ---------- گراف ---------- */
 const nm=i=>ST[i][0],lab=(i,p)=>p?'نقطه‌ی انتخابی · نزدیک '+ST[i][0]:ST[i][0],adj=ST.map(()=>[]);ED.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
 const hav=(a,b,c,d)=>Math.hypot((a-c)*111320,(b-d)*Math.cos(a*Math.PI/180)*111320);
@@ -125,7 +126,9 @@ function plan(){ride=false;J=null;window.Companion&&Companion.hidePopup();rp=0;i
  ;
  const g=[];
  mmCompute(g);map.setPaintProperty('mm','line-opacity',mmAlt.length?.3:1);paintPins();navBar();show();snap('peek');}
-function paintPins(){const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
+const azPins=[];
+function paintPins(){azPins.splice(0).forEach(m=>m.remove());
+  [[O,OP,'pinO'],[D,DP,'pinD']].forEach(([i,p,k])=>{if(i==null)return;const e=document.createElement('div');e.innerHTML=window.AztaIcons[k];azPins.push(new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(p?[p.lo,p.la]:[ST[i][2],ST[i][1]]).addTo(map))});const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
   [[O,'#D9A441',OP],[D,'#A7402B',DP],[sel,'#ffffff',null]].forEach(([i,c,p])=>{if(i==null)return;f.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[ST[i][2],ST[i][1]]}});
    if(p){pp.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[p.lo,p.la]}},{type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:[[p.lo,p.la],[ST[i][2],ST[i][1]]]}})}});
   map.getSource('pn')&&map.getSource('pn').setData(FC(f));map.getSource('pp')&&map.getSource('pp').setData(FC(pp))}
@@ -361,7 +364,7 @@ const maybeGuide=()=>{};
 /* ---------- موقعیت، جهت، حرکت ---------- */
 let wid=null,fol=0,mk=null,lp=null,kf=null;
 const fb=()=>{$('#fol').classList.toggle('on',fol>0);$('#fol span').textContent=['دنبال کردن','دنبال: شمال بالا','دنبال: جهت من'][fol]};
-function meEl(){const e=document.createElement('div');e.className='me';e.innerHTML=`<svg viewBox="-32 -32 64 64" width="64" height="64"><defs><radialGradient id="cg" cx="0" cy="0" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D9A441" stop-opacity=".95"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient></defs><path class="cone" d="M0 0L-17-29A34 34 0 0 1 17-29Z"/><circle class="dt" r="8"/></svg>`;return e}
+function meEl(){const e=document.createElement('div');e.className='me';e.innerHTML=window.AztaIcons.me;return e}
 function circ(lo,la,r){const c=[];for(let i=0;i<=48;i++){const t=i/48*2*Math.PI;c.push([lo+r*Math.sin(t)/(111320*Math.cos(la*Math.PI/180)),la+r*Math.cos(t)/111320])}return{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[c]}}}
 function setHd(v){me.hdg=me.hdg==null?v:(me.hdg+((v-me.hdg+540)%360-180)*.3+360)%360;if(mk)mk.setRotation(me.hdg);if(mk)mk.getElement().querySelector('.cone').style.display=''}
 function fuse(c,t){const ac=Math.max(c.accuracy,3);if(!kf){kf={la:c.latitude,lo:c.longitude,v:ac*ac,t};return}const dt=Math.max(0,(t-kf.t)/1e3);kf.v+=dt*9;const K=kf.v/(kf.v+ac*ac);kf.la+=K*(c.latitude-kf.la);kf.lo+=K*(c.longitude-kf.lo);kf.v*=1-K;kf.t=t}

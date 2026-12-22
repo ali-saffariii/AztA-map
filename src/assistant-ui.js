@@ -3,6 +3,7 @@
  * فقط از پل AztaApp استفاده می‌کند (هیچ حالت داخلی اپ را دستکاری نمی‌کند) و تا کاربر آیکون را نزند هیچ کاری نمی‌کند.
  * منطق در engine/assistant.js است (تست‌شده). متن‌های پاسخ دوزبانه‌اند و به زبانِ پرسش کاربر نوشته می‌شوند. */
 import '../engine/intercity.js';
+import '../engine/fa-text.js';
 import '../engine/assistant.js';
 
 const $ = (s) => document.querySelector(s);
@@ -43,6 +44,7 @@ function ensure() {
     try { const u = window.AztaCity.cityUrl().replace(/\.json$/, '-places.json'), r = await fetch(u); const j = await r.json(); places = (j.places || []).map((p) => ({ id: p.id, fa: p.fa, en: p.en, lat: p.lat, lon: p.lon, cat: p.cat })); } catch (e) { /* بدون مکان‌های دیدنی هم کار می‌کند */ }
     const sv = (C && C.services) || {}, geocode = window.AztaGeocode ? window.AztaGeocode.create(sv.geocoder) : null;
     asst = AS.createAssistant({ stations, places, cities: IC.CITIES, intercity: IC, geocode, weather: AS.createWeather(sv.weather || {}), bbox: C.offline && C.offline.bbox });
+    try { const r = await fetch(window.AztaCity.cityUrl().replace(/\.json$/, '-names.json')); if (r.ok) asst.setNames(await r.json()); } catch (e) { /* فهرست نام‌ها ساخته نشده */ }
     return asst;
   })();
   return loading;
@@ -56,6 +58,7 @@ function ctx() {
 }
 
 /* ---------- DOM ---------- */
+I.ai = window.AztaIcons.ai; I.x = window.AztaIcons.close;
 const btn = document.createElement('button');
 btn.id = 'asb'; btn.type = 'button'; btn.className = 'ib'; btn.setAttribute('aria-label', L('دستیار سفر', 'Trip assistant')); btn.setAttribute('aria-haspopup', 'dialog'); btn.innerHTML = ico(I.ai, 20);
 const gps = $('#gps'); if (gps) gps.before(btn); else document.body.append(btn);
@@ -252,8 +255,12 @@ function listen() {
   if (rec) { stopListen(); return; }
   try { speechSynthesis.cancel(); } catch (e) { /* ignore */ }
   ensure(); const r = new SR(); rec = r; let alts = [], gotErr = false;
-  r.lang = vlang === 'en' ? 'en-US' : 'fa-IR'; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false;
-  r.onresult = (e) => { const res = e.results[e.results.length - 1]; input.value = res[0].transcript; if (res.isFinal) alts = Array.from(res).map((a) => a.transcript); };
+  r.lang = vlang === 'en' ? 'en-US' : 'fa-IR'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = true; let quiet = 0;
+  r.onresult = (e) => {
+    const all = Array.from(e.results), join = (k) => all.map((x) => (x[k] || x[0]).transcript.trim()).join(' ');
+    input.value = join(0); alts = [0, 1, 2, 3, 4].map(join).filter((t, i, a) => a.indexOf(t) === i);
+    clearTimeout(quiet); quiet = setTimeout(() => { try { r.stop(); } catch (x) { /* ignore */ } }, 2500);
+  };
   r.onerror = (e) => {
     gotErr = true; const m = { 'not-allowed': ['اجازه‌ی میکروفون داده نشده است.', 'Microphone permission was not granted.'], 'service-not-allowed': ['اجازه‌ی میکروفون داده نشده است.', 'Microphone permission was not granted.'], 'no-speech': ['صدایی نشنیدم؛ دوباره امتحان کنید.', 'I did not hear anything; try again.'], network: ['تشخیص گفتار به اینترنت نیاز دارد.', 'Speech recognition needs an internet connection.'], 'audio-capture': ['میکروفونی پیدا نشد.', 'No microphone found.'], 'language-not-supported': ['این زبان برای تشخیص گفتار در دستگاه شما پشتیبانی نمی‌شود.', 'This language is not supported for speech recognition on your device.'] }[e.error];
     if (m) addCard(`<div class="as-n">${esc(L(m[0], m[1]))}</div>`);

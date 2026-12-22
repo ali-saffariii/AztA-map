@@ -13,6 +13,7 @@
 
   /* ======================= نرمال‌سازی و تطبیق فازی ======================= */
   var D2R = Math.PI / 180;
+  var FA = root.AztaFa || require('./fa-text.js');
   var T = function (fa, en) { return { fa: fa, en: en }; };
   var isFa = function (s) { return /[\u0600-\u06FF]/.test(s); };
   function digits(s) {
@@ -23,7 +24,7 @@
     s = String(s == null ? '' : s);
     try { s = s.normalize('NFKC'); } catch (e) { /* ignore */ }
     s = digits(s).replace(/[يى]/g, 'ی').replace(/[كڪ]/g, 'ک').replace(/[ۀة]/g, 'ه').replace(/[أإٱ]/g, 'ا')
-      .replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[\u200c\u200d\u200e\u200f]/g, ' ');
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[\u200c\u200d\u200e\u200f\u060C\u061B\u061F\u066A-\u066D\u06D4]/g, ' ');
     return s.toLowerCase().replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   }
   var FOLD_FA = { 'آ': 'ا', 'ث': 'س', 'ص': 'س', 'ذ': 'ز', 'ض': 'ز', 'ظ': 'ز', 'ط': 'ت', 'ح': 'ه', 'غ': 'ق', 'ع': 'ا', 'ئ': 'ی', 'ؤ': 'و' };
@@ -45,7 +46,7 @@
   var ratio = function (a, b) { var L = Math.max(a.length, b.length); return L ? 1 - lev(a, b) / L : 0; };
 
   /* واژه‌های عمومی که نام را مشخص نمی‌کنند (میدان، ایستگاه، street…) */
-  var STOP = {};
+  var STOP = { 'چهارراه': 1, 'سهراه': 1 };
   ('میدان ایستگاه مترو خیابان بلوار کوچه بزرگراه اتوبان پارک برج مسجد بیمارستان دانشگاه فرودگاه بازار کاخ موزه مجموعه شهر سه راه چهار راه پل خ بل نبش روبروی روبرو جنب کنار منطقه محله پلاک طبقه واحد ' +
     'station metro square sq street st avenue ave road rd boulevard blvd highway hwy park tower mosque hospital university airport bazaar palace museum complex city junction bridge near next opposite no number plaque district area the of e va meydan maidan khiaban khiyaban khyaban bolvar bolvard istgah ' +
     'tehran').split(' ').forEach(function (w) { if (w) STOP[w] = 1; });
@@ -95,6 +96,7 @@
     (cfg.stations || []).forEach(function (s) { E.push(entry('station', 's' + s.i, s.fa, s.en, s.lat, s.lon, { i: s.i, sub: T('ایستگاه مترو', 'Metro station') })); });
     (cfg.places || []).forEach(function (p) { E.push(entry('place', p.id, p.fa, p.en, p.lat, p.lon, { cat: p.cat, aliases: p.aliases, sub: T('مکان', 'Place') })); });
     (cfg.cities || []).forEach(function (c) { E.push(entry('city', c.id, c.fa, c.en, c.lat, c.lng != null ? c.lng : c.lon, { aliases: CITY_ALIAS[c.id], cityId: c.id, hasLocalMap: c.hasLocalMap, sub: T('شهر', 'City'), local: true })); });
+    var idx = null;
     function search(text, opt) {
       opt = opt || {}; var q = prep(text), hint = /(^| )(ایستگاه|station|metro|مترو)( |$)/.test(norm(text)), out = [];
       if (!q.j) return out;
@@ -104,9 +106,10 @@
         if (hint) s += e.kind === 'station' ? 0.03 : -0.02;
         if (s >= (opt.min || 0.5)) out.push({ kind: e.kind, id: e.id, name: T(e.fa, e.en), lat: e.lat, lon: e.lon, score: Math.min(1, s), src: 'local', sub: e.sub, i: e.i, cat: e.cat, cityId: e.cityId, hasLocalMap: e.hasLocalMap });
       });
+      if (idx && !opt.kinds && !out.some(function (c) { return c.score >= 0.97; })) idx(FA.modern(FA.colloquial(norm(text))), 6).forEach(function (h) { out.push({ kind: 'address', id: 'n' + h.row[1] + h.row[2], name: T(h.row[0], h.row[0]), lat: h.row[1], lon: h.row[2], score: h.score, src: 'local', sub: T('روی نقشه', 'On the map') }); });
       out.sort(function (a, b) { return b.score - a.score; }); return out.slice(0, opt.limit || 6);
     }
-    return { search: search, add: function (kind, list) { (list || []).forEach(function (p) { E.push(entry(kind, p.id, p.fa, p.en, p.lat, p.lon, { cat: p.cat, aliases: p.aliases, sub: T('مکان', 'Place') })); }); }, size: function () { return E.length; } };
+    return { search: search, setIndex: function (rows) { idx = FA.createIndex(rows, prep, scoreName); }, add: function (kind, list) { (list || []).forEach(function (p) { E.push(entry(kind, p.id, p.fa, p.en, p.lat, p.lon, { cat: p.cat, aliases: p.aliases, sub: T('مکان', 'Place') })); }); }, size: function () { return E.length; } };
   }
 
   /* ======================= فهم جمله ======================= */
@@ -139,7 +142,7 @@
   /* parse: فقط از روی متن؛ هیچ داده‌ای را نمی‌پرسد. */
   function parse(text, now) {
     now = now || new Date();
-    var raw = String(text == null ? '' : text).trim(), n = protectNouns(norm(raw));
+    var raw = String(text == null ? '' : text).trim(), n = protectNouns(FA.colloquial(norm(raw.replace(/[،,؛;\n]+/g, ' xxsep '))));
     var out = { raw: raw, lang: isFa(raw) ? 'fa' : 'en', mode: null, offsetDays: null, whenLabel: null, flags: { weather: false, checklist: false, trip: false, nearest: false, help: false, route: false }, from: null, to: null, toIsMe: false, fromIsMe: false, toIsThere: false };
     var s = ' ' + n + ' ';
     s = s.replace(/\s+/g, ' ').trim();
@@ -177,7 +180,8 @@
     if (org === 'xxthere') org = null;
     var onlyGeneric = function (x) { var t = x ? x.split(' ') : []; return t.length > 0 && t.every(function (w) { return STOP[w] && w !== 'تهران' && w !== 'tehran'; }); };
     if (onlyGeneric(dest)) dest = null;
-    out.from = org || null; out.to = dest || null;
+    var tidy = function (x) { return x ? x.replace(/^(xxsep ?)+|( ?xxsep)+$/g, '').trim() || null : null; };
+    out.from = tidy(org); out.to = tidy(dest);
     var other = out.flags.weather || out.flags.checklist || out.flags.nearest || out.flags.help;
     if (out.to && !other) out.flags.route = true;
     if (out.to && out.flags.trip && !out.flags.weather && !out.flags.checklist) out.flags.route = out.flags.route || false;
@@ -310,32 +314,30 @@
     var ADDR = /(^| )(خیابان|خیابون|خ|بلوار|کوچه|بن بست|بزرگراه|اتوبان|پلاک|کوی|فلکه|street|st|avenue|ave|road|rd|boulevard|blvd|highway|alley|lane)( |$)|\d/;
     var nowFn = cfg.now || function () { return new Date(); };
 
-    function geoQueries(text) {
-      var q = norm(text).replace(/(^| )(خ|خیابون)( |$)/g, '$1خیابان$3').replace(/(^| )بل( |$)/g, '$1بلوار$2').replace(/(^| )پلاک( |$)/g, ' ').replace(/(^| )(no|number)( |$)/g, ' ').replace(/\s+/g, ' ').trim();
-      var out = [q]; if (isFa(q) && q.indexOf('تهران') < 0) out.push(q + ' تهران'); return out;
-    }
     function dedupe(list) {
       var out = []; list.forEach(function (c) { if (!out.some(function (o) { return hav(o, c) < 80 && (o.kind === c.kind || o.src !== c.src) || (o.name.fa === c.name.fa && o.name.en === c.name.en); })) out.push(c); }); return out;
     }
     function resolveGeo(text, center) {
       if (!geocode) return Promise.resolve([]);
-      var qs = geoQueries(text), q = prep(text);
+      var qs = FA.addressQueries(text), used = 0, q;
       function run(i) {
         if (i >= qs.length) return Promise.resolve([]);
-        return Promise.resolve(geocode(qs[i], center ? { lat: center.lat, lon: center.lon } : null, bbox)).then(function (r) { return r && r.length ? r : run(i + 1); }, function () { return run(i + 1); });
+        return Promise.resolve(geocode(qs[i], center ? { lat: center.lat, lon: center.lon } : null, bbox, { fallback: true })).then(function (r) { if (r && r.length) { used = i; return r; } return run(i + 1); }, function () { return run(i + 1); });
       }
       return run(0).then(function (res) {
+        q = prep(qs[used] || text);
         return res.map(function (p, rank) {
           var nm = p.name || '', sim = scoreName(q, prep(nm)), s = Math.max(sim, 0.62 - 0.05 * rank);
           if (bbox) s += inBox(p, bbox) ? 0.04 : -0.2;
+          if (used) s = Math.min(s, 0.85); /* فقط بخشی از آدرس پیدا شده: تأیید بگیر */
           return { kind: 'address', id: 'g' + rank, name: T(nm, nm), lat: p.lat, lon: p.lon, score: Math.max(0, Math.min(0.97, s)), src: 'geo', sub: T('آدرس', 'Address'), text: sim };
         });
       });
     }
     /* پیدا کردن مکان از روی متن: محلی، و در صورت نیاز آدرس */
     function resolve(text, ctx) {
-      ctx = ctx || {}; var local = gz.search(text, { limit: 6 }), top = local[0], needGeo = !top || top.score < 0.82 || (ADDR.test(norm(text)) && (!top || top.score < 0.97));
-      var p = needGeo ? resolveGeo(text, ctx.center || ctx.here) : Promise.resolve([]);
+      ctx = ctx || {}; var full = text; text = FA.modern(text.replace(/ ?xxsep ?/g, ' ').trim()); var local = gz.search(text, { limit: 6 }), top = local[0], needGeo = !top || top.score < 0.82 || (ADDR.test(norm(text)) && (!top || top.score < 0.97));
+      var p = needGeo ? resolveGeo(full, ctx.center || ctx.here) : Promise.resolve([]);
       return p.then(function (g) {
         /* برای آدرس، وقتی سرویس آدرس جواب داده، تطبیق‌های محلی ضعیف (که احتمالاً نام دیگری‌اند) گیج‌کننده‌اند و کنار گذاشته می‌شوند */
         var keepLocal = local.filter(function (c) { return !(g.length && c.score < 0.75); });
@@ -396,7 +398,7 @@
         /* مبدأ */
         res.origin = null;
         if (P.from) {
-          var lo = gz.search(P.from, { limit: 3 }); res.origin = lo[0] && lo[0].score >= 0.75 ? lo[0] : null;
+          var lo = gz.search(P.from.replace(/xxsep/g, ' '), { limit: 3 }); res.origin = lo[0] && lo[0].score >= 0.75 ? lo[0] : null;
           res.originText = P.from;
           return finish(res);
         }
@@ -434,7 +436,7 @@
       });
       return best == null ? '' : best;
     }
-    return { understand: understand, pick: pick, resolve: resolve, search: gz.search, brief: brief, parse: function (t) { return parse(t, nowFn()); }, addPlaces: function (list) { gz.add('place', list); }, size: gz.size };
+    return { setNames: gz.setIndex, understand: understand, pick: pick, resolve: resolve, search: gz.search, brief: brief, parse: function (t) { return parse(t, nowFn()); }, addPlaces: function (list) { gz.add('place', list); }, size: gz.size };
   }
 
   var api = { norm: norm, fold: fold, ratio: ratio, scoreName: scoreName, prep: prep, parse: parse, createGazetteer: createGazetteer, createWeather: createWeather, createAssistant: createAssistant, advise: advise, wmo: wmo, worst: worst, hav: hav, GRP: GRP };
