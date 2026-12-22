@@ -5,7 +5,7 @@
 هر بخش در فضای نام جداگانه اجرا می‌شود (همان رفتار فایل‌های جدا). تست تازه: بخشی با نشانگر خودش اضافه کنید و نامش را به DEFAULT بدهید."""
 import os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT = ['ui_smoke', 'journey_smoke', 'prefs_ui_smoke', 'street_ui_smoke', 'offline_ui_smoke', 'extras_ui_smoke', 'viz_ui_smoke', 'xss_smoke', 'bus_ui_smoke', 'companion_ui_smoke', 'home_ui_smoke', 'robustness_smoke']
+DEFAULT = ['ui_smoke', 'journey_smoke', 'prefs_ui_smoke', 'street_ui_smoke', 'offline_ui_smoke', 'extras_ui_smoke', 'viz_ui_smoke', 'xss_smoke', 'bus_ui_smoke', 'companion_ui_smoke', 'home_ui_smoke', 'robustness_smoke', 'assistant_ui_smoke']
 def sections():
     parts = re.split(r'^#=== (\w+) ===\n', open(os.path.abspath(__file__), encoding='utf-8').read(), flags=re.M)
     return dict(zip(parts[1::2], parts[2::2]))
@@ -586,3 +586,56 @@ with sync_playwright() as p:
         pg.evaluate("c=>{document.documentElement.className=c}", cls); pg.wait_for_timeout(300); r = pg.evaluate(JS)
         print(name, 'contrast failures:', len(r['bad']), 'small targets:', len(r['small'])); print(' ', r['bad'][:12]); print(' ', r['small'][:12])
     b.close()
+
+#=== assistant_ui_smoke ===
+import json
+from playwright.sync_api import sync_playwright
+def ev(pg,c): return pg.evaluate("c=>window.__aztaEval(c)",c)
+fails=0
+def chk(n,c,i=''):
+    global fails; print(('PASS ' if c else 'FAIL ')+n,i); fails+=(not c)
+SNOW={'elevation':1900,'current':{'temperature_2m':-2,'weather_code':73},'daily':{'time':['2026-12-22','2026-12-23','2026-12-24'],'weather_code':[73,73,3],'temperature_2m_max':[1,0,5],'temperature_2m_min':[-6,-7,-2],'precipitation_sum':[4,6,0],'snowfall_sum':[5,6,0],'precipitation_probability_max':[80,90,10],'wind_gusts_10m_max':[40,45,20]}}
+PHOTON={'features':[{'geometry':{'coordinates':[51.41,35.72]},'properties':{'name':'ولیعصر','street':'خیابان ولیعصر','housenumber':'120','city':'تهران'}},{'geometry':{'coordinates':[51.42,35.73]},'properties':{'name':'ولیعصر','city':'تهران'}}]}
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']); ctx=b.new_context(locale='fa-IR', service_workers='block', viewport={'width':400,'height':800}); pg=ctx.new_page(); errs=[]
+    pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
+    pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
+    pg.route('https://api.open-meteo.com/**',lambda r:r.fulfill(json=SNOW))
+    pg.route('https://photon.komoot.io/**',lambda r:r.fulfill(json=PHOTON))
+    pg.add_init_script("""window.SpeechRecognition=window.webkitSpeechRecognition=class{constructor(){this.lang='';}start(){setTimeout(()=>{const mk=t=>({transcript:t});const a=[mk('برو به میدان فرادی'),mk('برو به میدان آزادی')];const r=a;r.isFinal=true;this.onresult&&this.onresult({results:[r]});this.onend&&this.onend();},50)}abort(){}};""")
+    for attempt in range(3):
+        try:
+            pg.goto('http://localhost:8765/index.html'); pg.wait_for_function("window.__aztaEval&&window.__aztaEval(\"!!(map.getSource('rtw')&&map.getSource('rt'))\")",timeout=45000); pg.wait_for_timeout(600); break
+        except Exception:
+            if attempt == 2: raise
+    ev(pg,"document.querySelector('#perm')&&document.querySelector('#perm').remove()")
+    pg.wait_for_function("!!document.querySelector('#asb')",timeout=15000)
+    chk('assistant icon is a small button next to search',pg.evaluate("(()=>{const b=document.querySelector('#asb');return !!b&&b.closest('#top')&&b.getAttribute('aria-label')&&b.querySelector('svg')&&!/[\\u{1F300}-\\u{1FAFF}]/u.test(b.textContent)})()"))
+    chk('panel is closed and does nothing until tapped',pg.evaluate("!document.querySelector('#asx').classList.contains('on')"))
+    pg.click('#asb'); pg.wait_for_timeout(400)
+    chk('panel opens as a labelled dialog',pg.evaluate("(()=>{const d=document.querySelector('#asx');return d.classList.contains('on')&&d.getAttribute('role')==='dialog'&&!!document.querySelector('.as-q').getAttribute('aria-label')})()"))
+    pg.fill('.as-q','برو میدان ازادی'); pg.keyboard.press('Enter'); pg.wait_for_timeout(1800)
+    chk('typed Persian destination (misspelled) sets the route destination',ev(pg,"D!=null&&ST[D][0].includes('آزادی')"),ev(pg,"D!=null?ST[D][0]:null"))
+    chk('panel steps aside after applying the route',pg.evaluate("!document.querySelector('#asx').classList.contains('on')"))
+    pg.click('#asb'); pg.wait_for_timeout(300)
+    pg.fill('.as-q','فردا با ماشین میخوام برم مشهد'); pg.keyboard.press('Enter'); pg.wait_for_timeout(2500)
+    t=pg.evaluate("document.querySelector('.as-log').innerText")
+    chk('intercity car trip: weather, snow alert and chains + inspection checklist',('برف' in t) and ('زنجیر' in t) and ('معاینه' in t) and ('Open-Meteo' in t),t[-300:])
+    chk('intercity trip does not move the city route',ev(pg,"ST[D][0].includes('آزادی')"))
+    pg.evaluate("document.querySelector('.as-it').click()"); pg.wait_for_timeout(100)
+    chk('checklist item can be ticked',pg.evaluate("document.querySelector('.as-it').getAttribute('aria-checked')==='true'"))
+    pg.fill('.as-q','آزادی'); pg.keyboard.press('Enter'); pg.wait_for_timeout(1500)
+    chk('ambiguous name asks instead of guessing',pg.evaluate("document.querySelectorAll('.as-cd').length>=2"))
+    pg.fill('.as-q','خیابان ولیعصر پلاک ۱۲۰'); pg.keyboard.press('Enter'); pg.wait_for_timeout(2000)
+    chk('address is found through the geocoder and needs confirmation',pg.evaluate("document.querySelectorAll('.as-cd').length>=1"))
+    pg.evaluate("[...document.querySelectorAll('.as-cd')].pop().click()"); pg.wait_for_timeout(1500)
+    chk('confirmed address becomes an exact destination point',ev(pg,"DP!=null"),ev(pg,"JSON.stringify(DP)"))
+    pg.click('#asb'); pg.wait_for_timeout(300)
+    pg.click('.as-mic'); pg.wait_for_timeout(2500)
+    chk('voice: best recognition alternative is used',ev(pg,"D!=null&&ST[D][0].includes('آزادی')&&DP==null"),ev(pg,"D!=null?ST[D][0]:null"))
+    pg.click('#asb'); pg.wait_for_timeout(300)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    chk('Escape closes the panel',pg.evaluate("!document.querySelector('#asx').classList.contains('on')"))
+    b.close()
+print('PAGE ERRORS:',errs or 'none'); raise SystemExit(1 if fails or errs else 0)
+
