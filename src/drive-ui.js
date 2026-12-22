@@ -35,7 +35,7 @@ function carStyle(on) {
 }
 function arrow(pos, hdg) {
   const m = A().map; if (!m || !pos) return;
-  if (!marker) { const e = document.createElement('div'); e.className = 'dv-arrow'; e.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2l8 19-8-4-8 4z" fill="#fff" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/></svg>'; marker = new window.maplibregl.Marker({ element: e, rotationAlignment: 'map', pitchAlignment: 'map' }); }
+  if (!marker) { const e = document.createElement('div'); e.className = 'dv-arrow'; e.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l8 19-8-4-8 4z" fill="#fff" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/></svg>'; marker = new window.maplibregl.Marker({ element: e, rotationAlignment: 'map', pitchAlignment: 'map' }); }
   marker.setLngLat(pos).setRotation(hdg || 0); if (!marker._map) marker.addTo(m);
 }
 function hide() { card.hidden = true; if (marker && marker._map) marker.remove(); carStyle(false); }

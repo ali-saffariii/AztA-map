@@ -151,3 +151,14 @@ button:active{transform:scale(.97)}
 
 /* برچسب ایستگاه‌ها و عددهای روی نقشه: maplibre-gl.css روی .maplibregl-map فونت Helvetica می‌گذارد و فونت اپ به آن‌ها نمی‌رسید */
 .maplibregl-map,.maplibregl-marker,.maplibregl-popup,.maplibregl-ctrl,.lbl,.num{font-family:var(--font)}
+
+/* رنگ‌های طراح: شب، روز، کوه */
+:root{--pinO:#F5EFE1;--pinD:#CBAE82;--meC:#CBAE82}
+html.th-night:not(.hc){--bg:#454A66;--p:#3B4059;--s1:#3B4059;--s2:#535977;--s3:#535977;--tx:#F5EFE1;--mu:#C3C4D2;--ac:#CBAE82;--ac2:#454A66;--pinO:#F5EFE1;--pinD:#CBAE82;--meC:#CBAE82}
+html.th-light:not(.hc){--bg:#F5EFE1;--p:#FFFBF1;--s1:#FFFBF1;--s2:#ECE4D1;--s3:#ECE4D1;--tx:#3A3B40;--mu:#6B6560;--ac:#936B5D;--ac2:#F5EFE1;--pinO:#3A3B40;--pinD:#936B5D;--meC:#5A5F84}
+html.th-nature:not(.hc){--bg:#936B5D;--p:#7C594D;--s1:#7C594D;--s2:#8A6557;--s3:#8A6557;--tx:#F5EFE1;--mu:#E5D6C8;--ac:#F5EFE1;--ac2:#3A3B40;--pinO:#F5EFE1;--pinD:#3A3B40;--meC:#F5EFE1}
+.me{width:28px;height:28px}
+.spin,.as-sh[aria-busy] .as-log::after{width:22px;height:22px}
+.dot{border-color:var(--pinO)!important}.dot.b{border-color:var(--pinD)!important}
+#isoL,#isoT,#q3,div:has(+#q3),#es,div:has(+#es){display:none!important}
+#esT,div:has(+#esT),#esT+p{display:none!important}

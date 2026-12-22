@@ -129,7 +129,7 @@ function plan(){ride=false;J=null;window.Companion&&Companion.hidePopup();rp=0;i
 var azPins=[];
 function paintPins(){(azPins||(azPins=[])).splice(0).forEach(m=>m.remove());
   [[O,OP,'pinO'],[D,DP,'pinD']].forEach(([i,p,k])=>{if(i==null)return;const e=document.createElement('div');e.innerHTML=window.AztaIcons[k];azPins.push(new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(p?[p.lo,p.la]:[ST[i][2],ST[i][1]]).addTo(map))});const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
-  [[O,'#D9A441',OP],[D,'#A7402B',DP],[sel,'#ffffff',null]].forEach(([i,c,p])=>{if(i==null)return;f.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[ST[i][2],ST[i][1]]}});
+  [[O,'#D9A441',OP],[D,'#A7402B',DP],[sel,'#ffffff',null]].forEach(([i,c,p])=>{if(i==null)return;if(c==='#ffffff')f.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[ST[i][2],ST[i][1]]}});
    if(p){pp.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[p.lo,p.la]}},{type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:[[p.lo,p.la],[ST[i][2],ST[i][1]]]}})}});
   map.getSource('pn')&&map.getSource('pn').setData(FC(f));map.getSource('pp')&&map.getSource('pp').setData(FC(pp))}
 /* ---------- پنل ---------- */
@@ -520,7 +520,7 @@ setInterval(tickSched,1000);
 const BRT=CITYD.BRT;
 const LAY={metro:['mc','mm','sc','hit'],brt:['brc','brl','brs'],bus:['bus','exl','exs'],mt:['trlc','trl','pk2']};
 let LS={metro:true,brt:false,bus:false,mt:false},th='night',extLb=[];
-try{Object.assign(LS,JSON.parse(localStorage.getItem('ly')||'{}'));th=localStorage.getItem('th')||'night';if(th==='neon')th='vintage';if(th==='light')th='earth'}catch{}
+try{Object.assign(LS,JSON.parse(localStorage.getItem('ly')||'{}'));th=localStorage.getItem('th')||'night';if(th==='neon')th='vintage';}catch{}if(!['night','light','nature'].includes(th))th='night';
 const rdx=r=>['match',['get','class'],['motorway','trunk'],r[0],['primary'],r[1],['secondary','tertiary'],r[2],r[3]];
 const TH={
  night:{bg:'#17120E',lc:'#1D1711',pk:'#222616',wt:'#1D2A2C',rd:['#7A6849','#65563D','#52452F','#3E3427'],bd:['#241D16','#32281D','#4B3C2A'],op:.94,ui:'d',rc:'#D9A441'},
@@ -537,10 +537,14 @@ let ES='illus';try{ES=localStorage.getItem('es')||'illus'}catch{}if(ES!=='real')
 Object.assign(TH.earth,ES==='real'?REAL:ILL);
 TH.neon=TH.vintage;
 /* «شهر ایزومتریک»: روز = ماکت سفید گِلی، شب = شهر آبی با پنجره‌های روشن؛ پالتش در applyTheme از روی ساعت واقعی شهر گرفته می‌شود */
+Object.assign(TH.night,{bg:'#454A66',lc:'#424761',pk:'#465263',wt:'#343950',rd:['#6C7294','#636989','#595F7F','#515775'],bd:['#4F5472','#575D7C','#636989'],op:.94,ui:'d',rc:'#CBAE82',tx:'#F5EFE1'});
+Object.assign(TH.light,{bg:'#F5EFE1',lc:'#EFE8D7',pk:'#E2DFC5',wt:'#C3C6D4',rd:['#FFFFFF','#FFFFFF','#FBF8EF','#F1EAD9'],bd:['#EBE3CF','#E2D8C0','#D5C9AE'],op:1,ui:'l',rc:'#936B5D',tx:'#3A3B40'});
+Object.assign(TH.nature,{bg:'#936B5D',lc:'#8D6659',pk:'#8E705C',wt:'#5A5F84',rd:['#B59487','#AD8B7E','#A58275','#9F7C6F'],bd:['#86604F','#7E5A4C','#755345'],op:1,ui:'d',rc:'#F5EFE1',cr:1,cc:'#F5EFE1',tx:'#F5EFE1'});
+const KEEP=['night','light','nature'];
 let IM='auto';try{IM=localStorage.getItem('im')||'auto'}catch{}if(!['auto','day','night'].includes(IM))IM='auto';
 const isoNow=()=>window.AztaIso?AztaIso.state(IM,CITYD.center[1],CITYD.center[0]):'day';let isoLast=null;
 TH.iso=Object.assign({},window.AztaIso?AztaIso.palette('day'):{bg:'#E8E8E5',lc:'#ECECE9',pk:'#E1E4DE',wt:'#6A9FCD',rd:['#CBCBC7','#D0D0CC','#D5D5D1','#DADAD6'],bd:['#EEEEEB','#F5F5F2','#FFFFFF'],op:1,ui:'l',rc:'#D9482B'});
-const SKY={night:['#0B1020','#1A1511'],vintage:['#D8C59A','#E5D3A4'],nature:['#E3B9A2','#F1D6C6'],earth:['#7DB6EC','#F2F6FA']};
+const SKY={light:['#F5EFE1','#F5EFE1'],night:['#454A66','#565C7C'],vintage:['#D8C59A','#E5D3A4'],nature:['#936B5D','#A98375'],earth:['#7DB6EC','#F2F6FA']};
 function skyFx(k){if(k==='iso'&&window.AztaIso){AztaIso.setSky(map,isoLast||'day',CITYD.center[1],CITYD.center[0]);return}const c=(k==='earth'&&TH.earth.il)?['#EFDDB0','#F8F1DC']:(SKY[k]||SKY.night);try{map.setSky({'sky-color':c[0],'horizon-color':c[1],'fog-color':c[1],'sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':k==='earth'?.18:.3})}catch{}
  try{map.setLight(k==='earth'?{anchor:'viewport',color:'#fff',intensity:.42,position:[1.3,210,45]}:{anchor:'viewport',color:'#fff',intensity:.5,position:[1.15,210,30]})}catch{}}
 /* حالت «زمین سه‌بعدی»: هیچ لایه‌ی مسیریابی نمایش داده نمی‌شود؛ فقط شهر و زمین */
@@ -584,13 +588,13 @@ function vintageFx(on,t){/* سبک نقشه‌ی قدیمی: مسیر نقطه�
 function isoFx(on){if(!window.AztaIso||!map.getLayer('ix-roof'))return;AztaIso.apply(map,on,isoLast||'day',{vis,PP},CITYD.center[1],CITYD.center[0]);
  document.body.classList.toggle('isoOn',on);document.body.classList.toggle('isoN',on&&isoLast==='night');
  document.querySelectorAll('#isoT button').forEach(b=>b.classList.toggle('on',b.dataset.m===IM))}
-function applyTheme(k,auto){th=k;if(k==='iso'&&window.AztaIso){isoLast=isoNow();Object.assign(TH.iso,AztaIso.palette(isoLast))}const t=TH[k];if(!map.getSource('dem'))return;
- PP('bg','background-color',t.bg);{const lt=t.ui==='l';PP('rn','text-color',lt?'#3A4256':'#B8C2E6');PP('rn','text-halo-color',lt?'#FFFFFF':t.bg);PP('hn','text-color',lt?'#667090':'#8E99B8');PP('hn','text-halo-color',lt?'#FFFFFF':t.bg)}PP('lc','fill-color',t.lc);PP('pk','fill-color',t.pk);PP('wt','fill-color',t.wt);PP('ww','line-color',t.wt);PP('rd','line-color',rdx(t.rd));
+function applyTheme(k,auto){if(!KEEP.includes(k))k='night';th=k;KEEP.forEach(x=>document.documentElement.classList.toggle('th-'+x,x===k));if(k==='iso'&&window.AztaIso){isoLast=isoNow();Object.assign(TH.iso,AztaIso.palette(isoLast))}const t=TH[k];if(!map.getSource('dem'))return;
+ PP('bg','background-color',t.bg);{const lt=t.ui==='l';PP('rn','text-color',t.tx);PP('rn','text-halo-color',t.bg);PP('hn','text-color',t.tx);PP('hn','text-halo-color',t.bg)}PP('lc','fill-color',t.lc);PP('pk','fill-color',t.pk);PP('wt','fill-color',t.wt);PP('ww','line-color',t.wt);PP('rd','line-color',rdx(t.rd));
  PP('bd','fill-extrusion-color',['interpolate',['linear'],['coalesce',['get','render_height'],6],0,t.bd[0],40,t.bd[1],120,t.bd[2]]);PP('bd','fill-extrusion-opacity',t.op);PP('bd2','fill-color',t.bd[1]);PP('bd2','fill-opacity',t.op);
  if(t.boc)PP('bo','line-color',t.boc);PP('mc','line-color',t.vt?'#F1E3BC':t.ui==='l'?'#FBF6E6':'#17120E');vintageFx(!!t.vt,t);
  document.documentElement.classList.toggle('lt',t.ui==='l');document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
  try{localStorage.setItem('th',k)}catch{}skyFx(k);illFx(!!t.il);isoFx(k==='iso');{const N=!!t.cr;document.body.classList.toggle('nat',N);vis(['cr'],N);PP('lc','fill-opacity',N?0:OPV.lc);PP('pk','fill-opacity',N?.3:OPV.pk);
-  PP('hs','hillshade-exaggeration',N?.9:.4);PP('hs','hillshade-shadow-color',N?'#7A3F2E':'#6b5d45');PP('hs','hillshade-highlight-color',N?'#FFFFFF':'#ffffff');PP('hs','hillshade-accent-color',N?'#B5654A':'#8c7b5a');
+  PP('hs','hillshade-exaggeration',N?.9:.4);PP('hs','hillshade-shadow-color',N?'#5E433A':'#6b5d45');PP('hs','hillshade-highlight-color',N?'#FFFFFF':'#ffffff');PP('hs','hillshade-accent-color',N?'#7D5A4E':'#8c7b5a');
   if(map.getLayer('hs'))map.setLayerZoomRange('hs',0,N?24:13.5);
   PP('ctr','line-color',t.cc||'#8A6B43');PP('ctr','line-opacity',t.cc?.85:.6);PP('ctl','text-color',t.cc||'#6B4F2C');PP('ctl','text-halo-color',t.cc?'#7A3F2E':'#ffffff');
   PP('pk2','circle-color',N?'#FFFFFF':'#FC4C02');PP('pk2','circle-stroke-color',N?'#7A3F2E':'#ffffff');PP('pk2','circle-radius',N?3.5:5)}
