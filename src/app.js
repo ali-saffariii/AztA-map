@@ -371,7 +371,7 @@ function setHd(v){me.hdg=me.hdg==null?v:(me.hdg+((v-me.hdg+540)%360-180)*.3+360)
 function fuse(c,t){const ac=Math.max(c.accuracy,3);if(!kf){kf={la:c.latitude,lo:c.longitude,v:ac*ac,t};return}const dt=Math.max(0,(t-kf.t)/1e3);kf.v+=dt*9;const K=kf.v/(kf.v+ac*ac);kf.la+=K*(c.latitude-kf.la);kf.lo+=K*(c.longitude-kf.lo);kf.v*=1-K;kf.t=t}
 function onPos(p){const c=p.coords,t=p.timestamp,prev=me;if(prev&&c.accuracy>250)return;me=prev||{hdg:null,spd:0};fuse(c,t);me.la=kf.la;me.lo=kf.lo;me.acc=Math.max(c.accuracy*.6,Math.sqrt(kf.v));
  let s=c.speed;if((s==null||isNaN(s))&&lp){const dt=(t-lp.t)/1e3;s=dt>0?hav(me.la,me.lo,lp.la,lp.lo)/dt:0}me.spd=s>0?s:0;lp={la:me.la,lo:me.lo,t};
- if(me.spd>1.5&&c.heading!=null&&!isNaN(c.heading)){setHd(c.heading);if(dev.src==='rel'&&dev.R){const hr=headOf(dev.R,sa()),tg=(c.heading-hr+360)%360;dev.decl=(dev.decl+((tg-dev.decl+540)%360-180)*.3+360)%360}}
+ if(me.spd>.7&&c.heading!=null&&!isNaN(c.heading)){setHd(c.heading);if(dev.src==='rel'&&dev.R){const hr=headOf(dev.R,sa()),tg=(c.heading-hr+360)%360;dev.decl=(dev.decl+((tg-dev.decl+540)%360-180)*.3+360)%360}}
  if(!mk){mk=new maplibregl.Marker({element:meEl(),rotationAlignment:'map',pitchAlignment:'map'});if(me.hdg==null)mk.getElement().querySelector('.cone').style.display='none'}
  mk.setLngLat([me.lo,me.la]).addTo(map);map.getSource('acc')&&map.getSource('acc').setData(FC([circ(me.lo,me.la,Math.max(me.acc,4))]));
  if(!prev){if(!sel)map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),13.5),duration:900})}
@@ -393,16 +393,19 @@ function headOf(R,ang){const b=[-R[0][2],-R[1][2]],a=ang*D2R,u=[R[0][0]*Math.sin
 const dev={R:null,h:null,t:0,src:'',decl:DECL,lock:false};let sensOn=false,fusionOk=false,lastHd=0;
 function feed(R){dev.R=dev.R?ortho(dev.R.map((r,i)=>r.map((v,j)=>v*.65+R[i][j]*.35))):R;dev.t=performance.now();dev.h=(headOf(dev.R,sa())+dev.decl+360)%360;
  if(me&&me.spd<=1.5){const n=performance.now();if(n-lastHd>150){lastHd=n;setHd(dev.h);if(fol===2)map.setBearing(me.hdg);const t=$('#stt');if(t)t.innerHTML=statusIn()}}}
+let iosOff=null,iosBad=0,iosN=0;
 async function startCompass(){if(sensOn)return;sensOn=true;
- try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted'){sensOn=false;return}}catch{sensOn=false;return}
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted'){sensOn=false;if(arOn)toast('اجازه‌ی حرکت و جهت داده نشده؛ برنامه را کامل ببندید و دوباره باز کنید');return}}catch{sensOn=false;return}
  if('AbsoluteOrientationSensor'in window){try{const ps=await Promise.all(['accelerometer','magnetometer','gyroscope'].map(n=>navigator.permissions.query({name:n}).then(p=>p.state,()=>'granted')));
   if(ps.every(s=>s!=='denied')){const s=new AbsoluteOrientationSensor({frequency:30});s.onreading=()=>{if(!s.quaternion)return;fusionOk=true;dev.src='fusion';dev.lock=true;feed(quatR(s.quaternion))};s.onerror=()=>{fusionOk=false};s.start()}}catch{}}
  const ev=e=>{if(fusionOk||e.beta==null)return;let R;
-  if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading)){dev.src='ios';dev.lock=true;const g=e.gamma||0,a0=headOf(eulR(0,e.beta,g),sa());R=eulR(a0-e.webkitCompassHeading,e.beta,g)}
+  if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading)&&!(e.webkitCompassAccuracy<0)){dev.src='ios';dev.lock=true;const g=e.gamma||0,al=e.alpha||0,d=(e.webkitCompassHeading-headOf(eulR(al,e.beta,g),sa())+360)%360;
+   if(iosOff==null)iosOff=d;else{const x=(d-iosOff+540)%360-180;if(Math.abs(x)<60){iosOff=(iosOff+x*(iosN++<60?.15:.03)+360)%360;iosBad=0}else if(++iosBad>45){iosOff=d;iosBad=0}}
+   R=eulR(al-iosOff,e.beta,g)}
   else if(e.alpha!=null&&(e.absolute||e.type==='deviceorientationabsolute')){dev.src='abs';dev.lock=true;R=eulR(e.alpha,e.beta,e.gamma||0)}
   else if(e.alpha!=null){if(dev.lock||window.ondeviceorientationabsolute!==undefined)return;dev.src='rel';R=eulR(e.alpha,e.beta,e.gamma||0)}
   else return;feed(R)};
- addEventListener('deviceorientationabsolute',ev,true);addEventListener('deviceorientation',ev,true)}
+ ['deviceorientationabsolute','deviceorientation'].forEach(n=>{removeEventListener(n,window._aztaEv,true);addEventListener(n,ev,true)});window._aztaEv=ev}
 
 $('#fol').onclick=()=>{startLoc(true);fol=(fol+1)%3;fb();if(fol&&me)map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),15),bearing:fol===2&&me.hdg!=null?me.hdg:map.getBearing(),duration:700})};
 $('#pok').onclick=()=>{$('#perm').style.display='none';startLoc(true);maybeGuide()};$('#pno').onclick=()=>{$('#perm').style.display='none';maybeGuide()};
@@ -410,6 +413,15 @@ $('#pok').onclick=()=>{$('#perm').style.display='none';startLoc(true);maybeGuide
  if(st==='granted'){startLoc(false);['click','touchend'].forEach(t=>addEventListener(t,()=>startCompass(),{once:true,passive:true}));maybeGuide()}else if(st==='prompt')$('#perm').style.display='flex';else maybeGuide()})();
 /* ---------- AR ---------- */
 const arE=$('#ar'),arV=$('#arv'),arL=$('#arl'),arI=$('#arinfo'),arC=$('#arch'),arR=$('#rad');let arOn=false,arS=null,arF=0,arT=null,arLt=0,arK='';
+const arCp=document.createElement('button');arCp.textContent='فعال‌سازی قطب‌نما';arCp.style.cssText='position:absolute;z-index:3;left:50%;top:56%;transform:translateX(-50%);display:none;padding:14px 22px;border:0;border-radius:999px;background:#F2C46B;color:#2A1E08;font:inherit;font-weight:700';
+arCp.onclick=()=>{sensOn=false;startCompass()};arE.appendChild(arCp);
+if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)Object.assign(arE.style,{position:'fixed',bottom:'auto',height:'100vh'});
+/* مسیر پیاده‌ی خیابانی تا مقصد AR وقتی مسیر آماده‌ای نیست */
+let arRt=null,arRtK='',arAsk='',arAskT=0;
+function arRoute(){const fn=window.AztaStreetFn,t=arTarget();if(!fn||!me||t==null)return null;
+ const la=typeof t==='object'?t.la:ST[t][1],lo=typeof t==='object'?t.lo:ST[t][2],k=la+','+lo,now=performance.now(),same=arRtK===k&&arRt;
+ if(k!==arAsk||((!same||arRt.stale)&&now-arAskT>8000)){arAsk=k;arAskT=now;fn({lat:me.la,lon:me.lo},{lat:la,lon:lo},'walk').then(r=>{if(r&&arAsk===k){arRtK=k;arRt={type:'walk',coords:r.coords,m:r.m,min:r.min}}})}
+ return same?arRt:null}
 /* به‌روزرسانی هوشمند DOM: عناصر قبلی دوباره استفاده می‌شوند و فقط موقعیتشان عوض می‌شود (حرکت نرم، بدون پرش) */
 function morphInto(el,html){const t=document.createElement('template');t.innerHTML=html;const nu=[...t.content.children],old=new Map(),keep=new Set();
  [...el.children].forEach((c,i)=>old.set(c.dataset.k||('i'+i),c));
@@ -432,19 +444,19 @@ function arLoop(t){if(!arOn)return;arF=requestAnimationFrame(arLoop);if(t-arLt<5
 function arPathLeg(){let L=null;
   if(ride&&J){const k=jLegIdx(),l=k>=0?J.legs[k]:null;if(l&&!jTr(l))L=l}
   else if(mmOn()&&mmAlt[mmI]){const l=mmAlt[mmI].legs[0];if(l&&(l.type==='walk'||l.type==='bike'||l.type==='car'))L=l}
-  return L&&L.coords&&L.coords.length>1?L:null}
+  return L&&L.coords&&L.coords.length>1?L:ride?null:arRoute()}
 function arPath(){const L=arPathLeg();if(!L||!me)return null;
   const k=Math.cos(me.la*D2R),pts=L.coords.map(c=>[(c[0]-me.lo)*111320*k,(c[1]-me.la)*110540]);
   let bi=1,bt=0,bd=1e12;
   for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy;let t=l2?(-a[0]*dx-a[1]*dy)/l2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(a[0]+t*dx,a[1]+t*dy);if(d<bd){bd=d;bi=i;bt=t}}
-  if(bd>40)return{far:true,off:bd,L};
+  if(bd>40){L.stale=true;return{far:true,off:bd,L}}
   const a=pts[bi-1],b=pts[bi],sx=a[0]+bt*(b[0]-a[0]),sy=a[1]+bt*(b[1]-a[1]),out=[[0,0]];
   /* مسیر طوری جابه‌جا می‌شود که نقطه‌ی روی مسیر زیر پای کاربر باشد؛ خطای جانبی GPS نوار را کج نمی‌کند */
   for(let i=bi;i<pts.length;i++){const q=[pts[i][0]-sx,pts[i][1]-sy];const l=out[out.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.5)out.push(q)}
   return out.length<2?null:{pts:out,L,off:bd}}
 function arDraw(){const W=arL.clientWidth||360,Hh=arL.clientHeight||640,dg=Math.hypot(W,Hh),td=Math.tan(34*D2R),th=td*W/dg,tv=td*Hh/dg,ang=sa()*D2R,ca=Math.cos(ang),sn=Math.sin(ang);
  if(!me){arI.innerHTML='<div><b>در انتظار موقعیت GPS…</b><span>بیرون از ساختمان و با مجوز موقعیت امتحان کنید</span></div>';arL.innerHTML='';return}
- let R=dev.R&&performance.now()-dev.t<3000?dev.R:null,decl=dev.decl;const live=!!R;let fb=false;
+ let R=dev.R&&performance.now()-dev.t<3000?dev.R:null,decl=dev.decl;const live=!!R;let fb=false;arCp.style.display=live?'none':'block';
  if(!R&&me.hdg!=null){const q=me.hdg*D2R;R=[[Math.cos(q),0,-Math.sin(q)],[-Math.sin(q),0,-Math.cos(q)],[0,1,0]];decl=0;fb=true}
  if(!R){arL.innerHTML='';arI.innerHTML='<div><b>جهت‌یاب در دسترس نیست</b><span>چند قدم راه بروید تا جهت از حرکت شما تشخیص داده شود</span></div>';return}
  const P=(E,N,U)=>{const d0=R[0][0]*E+R[1][0]*N+R[2][0]*U,d1=R[0][1]*E+R[1][1]*N+R[2][1]*U,dp=-(R[0][2]*E+R[1][2]*N+R[2][2]*U);if(dp<.4)return null;const xs=d0*ca-d1*sn,ys=d0*sn+d1*ca;return[.5+(xs/dp)/th*.5,.5-(ys/dp)/tv*.5]};
@@ -484,7 +496,7 @@ function arDraw(){const W=arL.clientWidth||360,Hh=arL.clientHeight||640,dg=Math.
   arI.innerHTML=`<svg class="arr" viewBox="0 0 24 24" style="transform:rotate(${rd}deg)"><path d="M12 2l7 19-7-4-7 4z" fill="#F2C46B"/></svg><div><b>${msg}</b><span>${esc(TP.n)} · ${dtxt(d)} · حدود ${nf(walk)} دقیقه پیاده${ride?' · نقطه‌ی بعد':''}</span></div>`}
  if(TP){const rd2=(bt(TP.la,TP.lo)-hT+540)%360-180;if(Math.abs(rd2)>32){const dd2=hav(me.la,me.lo,TP.la,TP.lo);h+=`<div class="arside ${rd2>0?'r':'l'}" data-k="side"><svg viewBox="0 0 24 24" width="26" height="26"><path d="${rd2>0?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${esc(TP.n)}</b><span>${dtxt(dd2)}</span></div>`}}
  arL.innerHTML=h;
- const w=apW?[apW]:[],elv=Math.asin(Math.max(-1,Math.min(1,-R[2][2])));if(fb)w.push('جهت از حرکت شما تخمین زده می‌شود');else if(!live)w.push('جهت‌یاب در دسترس نیست');if(me.acc>60)w.push('دقت GPS پایین است؛ فاصله و جهت تقریبی‌اند');if(elv<-.6)w.push('گوشی را کمی بالا بیاورید');
+ const w=apW?[apW]:[],elv=Math.asin(Math.max(-1,Math.min(1,-R[2][2])));if(!AP&&TP&&!ride)w.push('مسیر خیابانی هنوز دریافت نشده؛ فلش فقط جهت مستقیم است');if(fb)w.push('جهت از حرکت شما تخمین زده می‌شود');else if(!live)w.push('جهت‌یاب در دسترس نیست');if(me.acc>60)w.push('دقت GPS پایین است؛ فاصله و جهت تقریبی‌اند');if(elv<-.6)w.push('گوشی را کمی بالا بیاورید');
  $('#arw').textContent=w.join(' · ');
  let rd='<circle cx="48" cy="48" r="46" fill="#0B1020cc" stroke="#ffffff30"/><circle cx="48" cy="48" r="23" fill="none" stroke="#ffffff20"/><path d="M48 48L27 5A50 50 0 0 1 69 5Z" fill="#ffffff18"/>';
  ST.forEach((s,i)=>{const d=dm(i);if(d>1500)return;const a=(bt(s[1],s[2])-hT)*D2R;rd+=`<circle cx="${48+Math.sin(a)*d/1500*44}" cy="${48-Math.cos(a)*d/1500*44}" r="${i===t?4.5:2.6}" fill="${i===t?'#F2C46B':C[s[3][0]]}"/>`});
