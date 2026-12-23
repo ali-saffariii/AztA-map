@@ -17,7 +17,15 @@ jobs:
       - run: npm ci
       - run: node tools/build-names-index.mjs
         continue-on-error: true
+      # بسته‌ی مکان‌ها از OSM؛ اگر سرور جواب نداد، انتشار ادامه می‌یابد و اپ آنلاین جست‌وجو می‌کند
+      # بسته‌ی مکان‌ها بین buildها نگه داشته می‌شود؛ فقط هفتگی، دستی یا بار اول دوباره دانلود می‌شود
+      - uses: actions/cache@v4
+        with:
+          path: public/data/tehran-pois.json
+          key: pois-${{ github.run_id }}
+          restore-keys: pois-
       - run: node tools/fetch-pois.mjs
+        if: github.event_name != 'push' || !hashFiles('public/data/tehran-pois.json')
         continue-on-error: true
         timeout-minutes: 15
       - run: npm run build
