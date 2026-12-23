@@ -154,11 +154,21 @@ button:active{transform:scale(.97)}
 
 /* رنگ‌های طراح: شب، روز، کوه */
 :root{--pinO:#F5EFE1;--pinD:#CBAE82;--meC:#CBAE82}
-html.th-night:not(.hc){--bg:#454A66;--p:#3B4059;--s1:#3B4059;--s2:#535977;--s3:#535977;--tx:#F5EFE1;--mu:#C3C4D2;--ac:#CBAE82;--ac2:#454A66;--pinO:#F5EFE1;--pinD:#CBAE82;--meC:#CBAE82}
-html.th-light:not(.hc){--bg:#F5EFE1;--p:#FFFBF1;--s1:#FFFBF1;--s2:#ECE4D1;--s3:#ECE4D1;--tx:#3A3B40;--mu:#6B6560;--ac:#936B5D;--ac2:#F5EFE1;--pinO:#3A3B40;--pinD:#936B5D;--meC:#5A5F84}
-html.th-nature:not(.hc){--bg:#936B5D;--p:#7C594D;--s1:#7C594D;--s2:#8A6557;--s3:#8A6557;--tx:#F5EFE1;--mu:#E5D6C8;--ac:#F5EFE1;--ac2:#3A3B40;--pinO:#F5EFE1;--pinD:#3A3B40;--meC:#F5EFE1}
+html.th-night:not(.hc){--bg:#23273D;--p:#161929;--s1:#161929;--s2:#2C3150;--s3:#2C3150;--tx:#FFFAF0;--mu:#D3D5E3;--ac:#E6C48C;--ac2:#161929;--pinO:#FFFAF0;--pinD:#E6C48C;--meC:#E6C48C;--bd:#ffffff38;--bd2:#ffffff38;--f1:#2C3150;--f2:#2C3150}
+html.th-light:not(.hc){--bg:#F5EFE1;--p:#FFFFFF;--s1:#FFFFFF;--s2:#EFE7D4;--s3:#EFE7D4;--tx:#1F2024;--mu:#47433D;--ac:#7A4C3D;--ac2:#FFFFFF;--pinO:#1F2024;--pinD:#8A4F3D;--meC:#3F4670;--bd:#1f202440;--bd2:#1f202440;--f1:#EFE7D4;--f2:#EFE7D4}
+html.th-nature:not(.hc){--bg:#6E4A3F;--p:#38251F;--s1:#38251F;--s2:#54392F;--s3:#54392F;--tx:#FFF8EC;--mu:#EDDFCF;--ac:#F0CF98;--ac2:#2A1A15;--pinO:#FFF8EC;--pinD:#F0CF98;--meC:#FFF8EC;--bd:#ffffff40;--bd2:#ffffff40;--f1:#54392F;--f2:#54392F}
 .me{width:28px;height:28px}
 .spin,.as-sh[aria-busy] .as-log::after{width:22px;height:22px}
 .dot{border-color:var(--pinO)!important}.dot.b{border-color:var(--pinD)!important}
 #isoL,#isoT,#q3,div:has(+#q3),#es,div:has(+#es){display:none!important}
 #esT,div:has(+#esT),#esT+p{display:none!important}
+html.th-night:not(.hc) .lbl{color:#FFFAF0!important;text-shadow:0 0 2px #12141F,0 0 3px #12141F,0 0 4px #12141F!important}
+html.th-light:not(.hc) .lbl{color:#1F2024!important;text-shadow:0 0 2px #FFFFFF,0 0 3px #FFFFFF,0 0 4px #FFFFFF!important}
+html.th-nature:not(.hc) .lbl{color:#FFF8EC!important;text-shadow:0 0 2px #2A1A15,0 0 3px #2A1A15,0 0 4px #2A1A15!important}
+
+/* بدون استروک (حالت پرکنتراست دست‌نخورده است) */
+html:not(.hc) *,html:not(.hc) *::before,html:not(.hc) *::after{border-color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+html:not(.hc) .lbl{text-shadow:none!important}
+html:not(.hc) .maplibregl-marker svg *{stroke:none!important}
+html:not(.hc) .ib,html:not(.hc) .chips button,html:not(.hc) .maplibregl-marker *{box-shadow:none!important}
+html:not(.hc) .dot{background:var(--pinO)!important}html:not(.hc) .dot.b{background:var(--pinD)!important}

@@ -29,6 +29,7 @@ const I = {
   storm: '<path d="M7 14a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 5.5a4.2 4.2 0 0 1 0 8.5"/><path d="M12.5 12l-2.5 4h3l-2 4"/>',
   copy: '<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', pin: '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'
 };
+for (const k of 'mic go ok clear cloud rain snow fog storm copy pin'.split(' ')) if (I[k] !== undefined) I[k] = window.AztaSolid[k];
 const WIC = { clear: I.clear, cloud: I.cloud, drizzle: I.rain, rain: I.rain, frz: I.rain, snow: I.snow, fog: I.fog, storm: I.storm };
 const MODE_N = { car: ['ماشین', 'car'], metro: ['مترو', 'metro'], bus: ['اتوبوس', 'bus'], brt: ['BRT', 'BRT'], bike: ['دوچرخه', 'bike'], walk: ['پیاده', 'on foot'], combined: ['ترکیبی', 'combined'] };
 

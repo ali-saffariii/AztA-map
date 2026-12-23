@@ -54,6 +54,7 @@
     back15: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.6h4.6"/><text x="12" y="15.4" font-size="7.6" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">۱۵</text>',
     fwd15: '<path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1M20.5 4v4.6h-4.6"/><text x="12" y="15.4" font-size="7.6" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">۱۵</text>'
   };
+Object.keys(window.AztaSolid).forEach(function (k) { if (ICON[k] !== undefined) ICON[k] = window.AztaSolid[k]; });
   var faD = function (t) { return String(t).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
   var fmt = function (sec) {
     sec = isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;

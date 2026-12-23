@@ -16,6 +16,7 @@ const I = {
   pin: '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
   nav: '<path d="M3 11l18-8-8 18-2-8z"/>'
 };
+for (const k of 'explore back pin globe nav'.split(' ')) if (I[k] !== undefined) I[k] = window.AztaSolid[k];
 const S = { data: null, cities: null, tab: 'places', cat: 'all', fac: 'toilet', open: false, ov: null };
 const CAT_ICON = { history: '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>', culture: '<path d="M4 5h16v11H4zM8 20h8M12 16v4"/>', view: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', park: '<path d="M12 3c-4 3-6 6-6 9a6 6 0 0 0 12 0c0-3-2-6-6-9zM12 18v3"/>', market: '<path d="M4 8h16l-1 12H5zM8 8V6a4 4 0 0 1 8 0v2"/>', gateway: '<path d="M3 17l18-6-18-6v5l11 1-11 1z"/>' };
 

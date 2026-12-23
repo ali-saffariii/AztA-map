@@ -74,7 +74,7 @@ function refresh() {
 }
 
 /* ---------- اشتراک مسیر ---------- */
-const SVG_SHARE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg>';
+const SVG_SHARE = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${window.AztaSolid.share}</svg>`;
 function routePts() {
   const a = A(), [O, D] = a.od(), S = a.st(); if (O == null || D == null) return null;
   const op = a.op(), dp = a.dp();
@@ -88,7 +88,7 @@ async function shareRoute() {
   try { if (navigator.share) { await navigator.share({ title: window.AztaLang.tr(window.AztaLang.isEn() ? 'مسیر در AztA' : 'مسیر در ازتا'), text: window.AztaLang.tr(window.AztaLang.isEn() ? 'این مسیر را در AztA ببین' : 'این مسیر را در ازتا ببین'), url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); toast('لینک مسیر کپی شد'); } catch { modal('لینک مسیر', [url], [['بستن']]); }
 }
-const SVG_CMP = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
+const SVG_CMP = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${window.AztaSolid.compare}</svg>`;
 function injectShare() {
   const acts = document.querySelector('#hd .acts'); if (!acts) return;
   if (!$('#cmpb') && window.Companion) { const c = el('button', { type: 'button', id: 'cmpb', className: 'ib sq2', 'aria-label': 'همراه سفر؛ کتاب و پادکست هم‌اندازه‌ی مسیر' }); c.innerHTML = SVG_CMP; c.onclick = () => { try { window.Companion.open(); } catch (e) { console.warn(e); } }; acts.append(c); }
