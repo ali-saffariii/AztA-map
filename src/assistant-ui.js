@@ -145,12 +145,12 @@ function briefHtml(res) {
   if (adv.alerts.length) h += `<div class="as-al">${adv.alerts.map((a) => `<div class="${a.lvl}">${esc(tx(a, rl))}</div>`).join('')}</div>`;
   if (b.car) h += `<div class="as-vd ${adv.verdict}">${esc(adv.verdict === 'good' ? lbl('رانندگی: شرایط عادی پیش‌بینی می‌شود', 'Driving: conditions look ordinary') : adv.verdict === 'caution' ? lbl('رانندگی: با احتیاط', 'Driving: take extra care') : lbl('رانندگی: توصیه نمی‌شود؛ اگر ضرورتی ندارد به روز دیگری موکول کنید', 'Driving: not advisable; postpone if you can'))}</div>`;
   const done = store.get('as.ck', {}), k = key(res); let cur = '';
-  adv.checklist.forEach((it) => {
+  (res.intercity ? adv.checklist : []).forEach((it) => {
     if (it.grp !== cur) { cur = it.grp; h += `<div class="as-gh">${esc(tx(adv.groups[it.grp], rl))}</div>`; }
     const on = !!(done[k] && done[k][it.id]);
     h += `<button type="button" class="as-it" role="checkbox" aria-checked="${on}" data-ck="${esc(it.id)}"><i>${ico(I.ok, 14)}</i><span>${esc(tx(it, rl))}${it.pri === 'must' ? `<em>${lbl('ضروری', 'important')}</em>` : ''}</span></button>`;
   });
-  h += `<button type="button" class="as-bt" data-act="copy">${ico(I.copy, 16)}<span>${lbl('کپی چک‌لیست', 'Copy checklist')}</span></button>`;
+  if (res.intercity) h += `<button type="button" class="as-bt" data-act="copy">${ico(I.copy, 16)}<span>${lbl('کپی چک‌لیست', 'Copy checklist')}</span></button>`;
   h += `<div class="as-sm">${esc(lbl('این یک پیش‌بینی مدل هواشناسی است، نه وضعیت لحظه‌ای جاده؛ بسته‌بودن گردنه‌ها و ترافیک را از راهداری و منابع رسمی بپرسید. داده‌ی هوا: Open-Meteo.com', 'This is a weather-model forecast, not live road conditions. Check official sources for pass closures and traffic. Weather data: Open-Meteo.com'))}</div>`;
   return h;
 }
@@ -181,7 +181,7 @@ function finishRoute(res) {
   const card = addCard(`<h4>${esc(lbl('مقصد تنظیم شد: ', 'Destination set: ') + nameOf(res.top) + modeTxt)}</h4>${note}${res.brief && res.brief.ok ? briefHtml(res) : ''}`);
   const adv = res.brief && res.brief.ok && res.brief.advice, notable = adv && adv.alerts.some((x) => x.lvl !== 'info');
   speakAfter(lbl('مسیر تا ' + nameOf(res.top) + ' تنظیم شد.', 'Route to ' + nameOf(res.top) + ' is set.') + (notable ? ' ' + tx(adv.alerts.filter((x) => x.lvl !== 'info')[0], rl) : ''));
-  if (adv && (notable || res.mode === 'car')) { btn.classList.add('dot'); if (notable) setTimeout(() => A().toast(lbl('هشدار هوای مقصد: دستیار را باز کنید', 'Weather alert at destination: open the assistant')), 1800); }
+  if (adv && (notable || res.mode === 'car')) { if (notable) setTimeout(() => A().toast(lbl('هشدار هوای مقصد: دستیار را باز کنید', 'Weather alert at destination: open the assistant')), 1800); }
   setTimeout(() => close(true), 650);
   return card;
 }
@@ -191,7 +191,7 @@ function render(res) {
   rl = (res.parsed && res.parsed.lang) || (EN ? 'en' : 'fa'); pending = null;
   const k = res.kind;
   if (k === 'empty' || k === 'need-dest' || k === 'need-location') { addCard(`<div class="as-n">${esc(tx(res.msg, rl))}</div>`); speakAfter(tx(res.msg, rl)); return; }
-  if (k === 'help') { addCard(`<h4>${lbl('چه کمکی می‌توانم بکنم؟', 'What can I do?')}</h4><div class="as-n">${lbl('مقصد یا آدرس را بنویسید یا بگویید و من مسیر را روی نقشه می‌گذارم. مثال: «از تجریش تا میدان آزادی با مترو»، «خیابان ولیعصر پلاک ۱۲۰»، «فردا با ماشین به مشهد»، «هوای شیراز فردا»، «برای سفر به اصفهان چی ببرم؟». برای سفر ماشین، هوا و چک‌لیست (معاینه فنی، زنجیر چرخ، لباس…) می‌سازم.', 'Type or say a destination or address and I will set the route. Examples: "from Tajrish to Azadi Square by metro", "Valiasr Street 120", "drive to Mashhad tomorrow", "weather in Shiraz tomorrow", "what should I bring to Isfahan?". For car trips I add weather and a checklist (inspection, snow chains, clothing…).')}</div>`); return; }
+  if (k === 'help') { addCard(`<h4>${lbl('چه کمکی می‌توانم بکنم؟', 'What can I do?')}</h4><div class="as-n">${lbl('مثلاً: «از تجریش تا میدان آزادی»', 'Try: "from Tajrish to Azadi Square"')}</div>`); return; }
   if (k === 'nearest') {
     const c = addCard(`<h4>${esc(lbl('نزدیک‌ترین ایستگاه: ', 'Nearest station: ') + nameOf(res.station))}</h4><div class="as-n">${esc(dg(res.distanceM, rl) + lbl(' متر از شما', ' m from you'))}</div><button type="button" class="as-bt p" data-act="go-st">${lbl('مسیر تا آنجا', 'Route there')}</button><button type="button" class="as-bt" data-act="show-st">${lbl('نمایش روی نقشه', 'Show on map')}</button>`);
     pending = res; speakAfter(lbl('نزدیک‌ترین ایستگاه ' + nameOf(res.station) + '، ' + res.distanceM + ' متر', 'Nearest station is ' + nameOf(res.station) + ', ' + res.distanceM + ' metres')); return;
@@ -205,7 +205,7 @@ function render(res) {
     const to = res.toCity ? tx(res.toCity.name, rl) : nameOf(top);
     addCard(`<h4>${esc(lbl('سفر به ', 'Trip to ') + to)}</h4><div class="as-n">${lbl('نقشه‌ی مسیریابی این نسخه فقط درون‌شهری (تهران) است؛ برای سفر بین‌شهری این‌ها را می‌توانم بگویم:', 'Turn-by-turn routing in this build is city-only (Tehran). For an intercity trip I can tell you this:')}</div>${estimatesHtml(res)}${briefHtml(res)}<button type="button" class="as-bt" data-act="trip">${lbl('باز کردن سفر بین‌شهری', 'Open intercity trip')}</button>`);
     const adv = res.brief && res.brief.ok && res.brief.advice, al = adv && adv.alerts.filter((x) => x.lvl !== 'info')[0];
-    speakAfter(lbl('برای سفر به ' + to + ' هوا و چک‌لیست آماده شد.', 'Weather and checklist for ' + to + ' are ready.') + (al ? ' ' + tx(al, rl) : '')); return;
+    speakAfter(lbl('برای سفر به ' + to + (res.intercity ? ' هوا و چک‌لیست آماده شد.' : ' مسیر آماده شد.'), 'Weather and checklist for ' + to + ' are ready.') + (al ? ' ' + tx(al, rl) : '')); return;
   }
   if (res.kind === 'brief') {
     last = res; addCard(`<h4>${esc(nameOf(top))}</h4>${briefHtml(res)}`);
@@ -273,7 +273,7 @@ function listen() {
 /* ---------- باز و بسته ---------- */
 function open() {
   ov.classList.add('on'); btn.classList.remove('dot'); btn.setAttribute('aria-expanded', 'true'); ensure();
-  if (!last && !log.children.length) { const d = document.createElement('div'); d.className = 'as-a'; d.dir = EN ? 'ltr' : 'rtl'; d.innerHTML = `<div class="as-n">${esc(L('کجا می‌روید؟ مقصد یا آدرس را بنویسید یا با میکروفون بگویید. برای سفر با ماشین، هوا و چک‌لیست هم می‌سازم.', 'Where to? Type or say a destination or address. For car trips I also check the weather and build a checklist.'))}</div>`; log.append(d); }
+  if (!last && !log.children.length) { const d = document.createElement('div'); d.className = 'as-a'; d.dir = EN ? 'ltr' : 'rtl'; d.innerHTML = `<div class="as-n">${esc(L('کجا می‌روید؟', 'Where to?'))}</div>`; log.append(d); }
   if (last && !log.children.length) { rl = (last.parsed && last.parsed.lang) || rl; addCard(`<h4>${esc(nameOf(last.top))}</h4>${briefHtml(last)}`); }
   setTimeout(() => input.focus(), 60); scroll();
 }

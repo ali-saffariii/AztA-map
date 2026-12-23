@@ -174,7 +174,7 @@ fetch(placesUrl(), { credentials: 'same-origin' }).then((r) => { if (!r.ok) thro
   if (!d || !Array.isArray(d.places)) throw new Error('places format');
   S.data = d;
   fetch('data/cities.json').then((r) => (r.ok ? r.json() : null)).then((c) => { S.cities = c && c.cities; if (S.ov) cities(); }).catch(() => {});
-  new MutationObserver(() => { try { drawerBtns(); homeBtns(); } catch (e) { /* ignore */ } }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(() => { try { drawerBtns(); } catch (e) { /* ignore */ } }).observe(document.body, { childList: true, subtree: true });
   drawerBtns(); homeBtns();
 }).catch((e) => { try { console.warn('[گردشگری]', e); } catch (_) { /* ignore */ } });
 
