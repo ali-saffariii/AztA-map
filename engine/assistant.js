@@ -374,6 +374,17 @@
       ctx = ctx || {}; var now = nowFn(), P = parse(text, now), here = ctx.here || null;
       if (!P.raw) return Promise.resolve(noResult('empty', T('بنویسید یا بگویید کجا می‌روید.', 'Type or say where you want to go.')));
       if (P.flags.help && !P.to) return Promise.resolve({ kind: 'help', parsed: P });
+      /* دسته‌ی مکان («نزدیک‌ترین سوپرمارکت») */
+      var cat = cfg.poi ? cfg.poi.detect(P.raw) : null;
+      if (cat && (cat !== 'بازار' || P.flags.nearest)) {
+        var at = here || ctx.center;
+        if (!at) return Promise.resolve({ kind: 'need-location', parsed: P, msg: T('برای پیدا کردن نزدیک‌ترین‌ها موقعیت شما لازم است.', 'I need your location to find places nearby.') });
+        return cfg.poi.find(cat, at).then(function (r) {
+          return { kind: 'poi', parsed: P, cat: cat, list: r.list, saved: r.saved, walked: r.walked, pack: r.pack, fromCenter: !here };
+        }, function () {
+          return { kind: 'poi-error', parsed: P, cat: cat, msg: T('الان به سرور نقشه دسترسی ندارم. اینترنت را بررسی کنید و دوباره بپرسید.', 'I cannot reach the map server right now. Check your connection and ask again.') };
+        });
+      }
       if (P.flags.nearest && !P.to) {
         if (!here) return Promise.resolve({ kind: 'need-location', parsed: P, msg: T('برای پیدا کردن نزدیک‌ترین ایستگاه، موقعیت شما لازم است. دکمه‌ی موقعیت را بزنید و دوباره امتحان کنید.', 'I need your location to find the nearest station. Tap the location button and try again.') });
         var st = (cfg.stations || []).map(function (s) { return { s: s, d: hav({ lat: here.lat, lon: here.lon }, s) }; }).sort(function (a, b) { return a.d - b.d; })[0];
@@ -431,7 +442,8 @@
       var best = null, bs = -1;
       (texts || []).forEach(function (t, k) {
         var P = parse(t, nowFn()), s = 0;
-        if (P.to) { var r = gz.search(P.to, { limit: 1 })[0]; s = r ? r.score : 0.3; } else s = (P.flags.weather || P.flags.checklist || P.flags.nearest || P.flags.help) ? 0.8 : 0;
+        if (cfg.poi && cfg.poi.detect(t)) s = 1;
+        else if (P.to) { var r = gz.search(P.to, { limit: 1 })[0]; s = r ? r.score : 0.3; } else s = (P.flags.weather || P.flags.checklist || P.flags.nearest || P.flags.help) ? 0.8 : 0;
         s -= k * 0.03; if (s > bs) { bs = s; best = t; }
       });
       return best == null ? '' : best;

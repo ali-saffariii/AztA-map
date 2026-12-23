@@ -270,7 +270,7 @@ AztaIntercity.registerProvider({
 ### افزوده‌ی v0.9 — امکانات و ورودی‌های ایستگاه (۲۰۲۶-۱۲-۰۳)
 | داده | فایل | منبع | مجوز | وضعیت |
 |---|---|---|---|---|
-| امکانات ۱۵۰ ایستگاه (آسانسور، سرویس بهداشتی، پارکینگ دوچرخه) | `public/data/tehran.json` (`facilities`، `facilitiesMeta`)، نسخه‌ی خام: `data-src/metro-facilities.review-2026-12-03.json` | mostafa-kheibary/tehran-metro-data، commit `28090ddc1f93e1ff381187d53fa837fe49996d34` (متن مجوز: `docs/sources/metro-license.md`) | ODbL 1.0 | تأییدنشده (`verified=false`). آسانسور ۳۲، سرویس بهداشتی ۳۵ (سه نامعلوم)، پارکینگ دوچرخه ۵۱ مثبت. پله‌برقی، ویلچر، پارکینگ خودرو: نامعلوم (null) |
+| امکانات ۱۵۰ ایستگاه (آسانسور، سرویس بهداشتی، پارکینگ دوچرخه) | `public/data/tehran.json` (`facilities`، `facilitiesMeta`)، نسخه‌ی خام: `data-src/metro-facilities.review-2026-12-03.json` | mostafa-kheibary/tehran-metro-data، commit `28090ddc1f93e1ff381187d53fa837fe49996d34` (متن مجوز: `THIRD_PARTY_NOTICES.md`) | ODbL 1.0 | تأییدنشده (`verified=false`). آسانسور ۳۲، سرویس بهداشتی ۳۵ (سه نامعلوم)، پارکینگ دوچرخه ۵۱ مثبت. پله‌برقی، ویلچر، پارکینگ خودرو: نامعلوم (null) |
 | ورودی/خروجی ۲۴۵ مورد روی ۱۳۸ ایستگاه | `public/data/tehran.json` (`entrances`)، خام: `data-src/subway_entrances_osm.2026-12-02.geojson`، گزارش: `data-src/entrances-import-report.json` | OpenStreetMap (`railway=subway_entrance`) | ODbL 1.0، «© OpenStreetMap contributors» | انتساب به ایستگاه فقط نزدیکی (`assignment_verified=false`)؛ ۱۶ مورد دورتر از ۱۵۰ متر و ۳ مورد مبهم وارد نشدند؛ جهت ورود/خروج و پوشش کامل شبکه تأیید نشده |
 
 ابزارها: `tools/import_facilities.py`، `tools/import_entrances.py` (ترتیب اجرا: import_facilities، import_entrances). هر دو گزارش اتصال‌نشده می‌دهند و چیزی را حذف یا حدس نمی‌زنند.

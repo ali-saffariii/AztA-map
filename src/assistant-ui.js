@@ -5,6 +5,7 @@
 import '../engine/intercity.js';
 import '../engine/fa-text.js';
 import '../engine/assistant.js';
+import '../engine/poi.js';
 
 const $ = (s) => document.querySelector(s);
 const AS = window.AztaAssistant, IC = window.AztaIntercity, A = () => window.AztaApp;
@@ -44,7 +45,11 @@ function ensure() {
     let places = [];
     try { const u = window.AztaCity.cityUrl().replace(/\.json$/, '-places.json'), r = await fetch(u); const j = await r.json(); places = (j.places || []).map((p) => ({ id: p.id, fa: p.fa, en: p.en, lat: p.lat, lon: p.lon, cat: p.cat })); } catch (e) { /* بدون مکان‌های دیدنی هم کار می‌کند */ }
     const sv = (C && C.services) || {}, geocode = window.AztaGeocode ? window.AztaGeocode.create(sv.geocoder) : null;
-    asst = AS.createAssistant({ stations, places, cities: IC.CITIES, intercity: IC, geocode, weather: AS.createWeather(sv.weather || {}), bbox: C.offline && C.offline.bbox });
+    const P = window.AztaPOI;
+    await P.load(window.AztaCity.cityUrl().replace(/\.json$/, '-pois.json'));
+    const foot = sv.street && sv.street.urls && sv.street.urls.walk;
+    const poi = { detect: P.detect, find: (name, at) => P.find(name, at).then((r) => P.walk(r, at, foot)) };
+    asst = AS.createAssistant({ poi, stations, places, cities: IC.CITIES, intercity: IC, geocode, weather: AS.createWeather(sv.weather || {}), bbox: C.offline && C.offline.bbox });
     try { const r = await fetch(window.AztaCity.cityUrl().replace(/\.json$/, '-names.json')); if (r.ok) asst.setNames(await r.json()); } catch (e) { /* فهرست نام‌ها ساخته نشده */ }
     return asst;
   })();
@@ -65,7 +70,7 @@ btn.id = 'asb'; btn.type = 'button'; btn.className = 'ib'; btn.setAttribute('ari
 const gps = $('#gps'); if (gps) gps.before(btn); else document.body.append(btn);
 const ov = document.createElement('div');
 ov.id = 'asx'; ov.setAttribute('translate', 'no'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', L('دستیار سفر', 'Trip assistant'));
-const EXS = EN ? ['Route to Azadi Square', 'Weather in Shiraz tomorrow', 'Drive to Isfahan tomorrow', 'Nearest station'] : ['مسیر تا میدان آزادی', 'هوای شیراز فردا', 'فردا با ماشین به اصفهان', 'نزدیک‌ترین ایستگاه'];
+const EXS = EN ? ['Route to Azadi Square', 'Weather in Shiraz tomorrow', 'Drive to Isfahan tomorrow', 'Nearest supermarket', 'Nearest station'] : ['مسیر تا میدان آزادی', 'هوای شیراز فردا', 'فردا با ماشین به اصفهان', 'نزدیک‌ترین سوپرمارکت', 'نزدیک‌ترین ایستگاه'];
 ov.innerHTML = `<div class="as-bd"></div><div class="as-sh g"><div class="as-hd"><b>${L('دستیار سفر', 'Trip assistant')}</b><span class="as-sp"></span>
 <div class="as-lg" role="group" aria-label="${L('زبان گفتار', 'Speech language')}"><button type="button" data-l="fa">فا</button><button type="button" data-l="en">EN</button></div>
 <button class="ib as-x" type="button" aria-label="${L('بستن', 'Close')}">${ico(I.x, 20)}</button></div>
@@ -192,6 +197,21 @@ function render(res) {
   const k = res.kind;
   if (k === 'empty' || k === 'need-dest' || k === 'need-location') { addCard(`<div class="as-n">${esc(tx(res.msg, rl))}</div>`); speakAfter(tx(res.msg, rl)); return; }
   if (k === 'help') { addCard(`<h4>${lbl('چه کمکی می‌توانم بکنم؟', 'What can I do?')}</h4><div class="as-n">${lbl('مثلاً: «از تجریش تا میدان آزادی»', 'Try: "from Tajrish to Azadi Square"')}</div>`); return; }
+  if (k === 'poi') {
+    pending = res;
+    const title = rl === 'en' ? 'Nearby places' : res.cat + ' در نزدیکی';
+    if (!res.list.length) { addCard(`<div class="as-n">${esc(lbl('تا شعاع ۱۵ کیلومتر «' + res.cat + '» ثبت نشده است.', 'Nothing of this kind is mapped within 15 km.'))}</div>`); return; }
+    const far = (m) => (m < 1000 ? dg(m, rl) + lbl(' متر', ' m') : dg((m / 1000).toFixed(1), rl) + lbl(' کیلومتر', ' km'));
+    const notes = [res.walked ? lbl('فاصله‌ی پیاده.', 'Walking distances.') : lbl('فاصله‌ها خط مستقیم است.', 'Straight-line distances.'), lbl('داده: © مشارکت‌کنندگان OpenStreetMap (ممکن است ناقص باشد).', 'Data: © OpenStreetMap contributors (may be incomplete).')];
+    if (res.pack) notes.push(lbl('به‌روزرسانی داده: ', 'Data updated: ') + new Date(res.pack).toLocaleDateString(rl === 'en' ? 'en-GB' : 'fa-IR'));
+    if (res.fromCenter) notes.unshift(lbl('موقعیت شما معلوم نیست؛ فاصله از وسط نقشه است.', 'Your location is unknown; measured from the map centre.'));
+    if (res.saved) notes.unshift(lbl('اتصال برقرار نشد؛ این نتیجه‌ی ذخیره‌شده‌ی قبلی است.', 'No connection; these are saved results.'));
+    addCard(`<h4>${esc(title)}</h4><div class="as-cl">${res.list.slice(0, 5).map((p, i) => `<button type="button" class="as-cd" data-poi="${i}"><span class="i">${ico(I.pin, 18)}</span><span><b>${esc(p.n)}</b><small>${esc(far(p.walk ?? p.d) + lbl(' · برای مسیر بزنید', ' · tap for route'))}</small></span></button>`).join('')}</div><button type="button" class="as-bt" data-act="poi-map">${lbl('نمایش همه روی نقشه', 'Show all on map')}</button><div class="as-n">${esc(notes.join(" "))}</div>`);
+    log.lastElementChild.poi = res;
+    const p = res.list[0];
+    speakAfter(lbl('نزدیک‌ترین ' + res.cat + '، ' + p.n + '، ' + far(p.walk ?? p.d), 'The nearest is ' + p.n + ', ' + far(p.walk ?? p.d))); return;
+  }
+  if (k === 'poi-error') { addCard(`<div class="as-n">${esc(tx(res.msg, rl))}</div>`); speakAfter(tx(res.msg, rl)); return; }
   if (k === 'nearest') {
     const c = addCard(`<h4>${esc(lbl('نزدیک‌ترین ایستگاه: ', 'Nearest station: ') + nameOf(res.station))}</h4><div class="as-n">${esc(dg(res.distanceM, rl) + lbl(' متر از شما', ' m from you'))}</div><button type="button" class="as-bt p" data-act="go-st">${lbl('مسیر تا آنجا', 'Route there')}</button><button type="button" class="as-bt" data-act="show-st">${lbl('نمایش روی نقشه', 'Show on map')}</button>`);
     pending = res; speakAfter(lbl('نزدیک‌ترین ایستگاه ' + nameOf(res.station) + '، ' + res.distanceM + ' متر', 'Nearest station is ' + nameOf(res.station) + ', ' + res.distanceM + ' metres')); return;
@@ -227,12 +247,20 @@ async function choose(i) {
 }
 
 /* ---------- ورودی ---------- */
+const locate = () => new Promise((done) => {
+  if (!navigator.geolocation) return done(null);
+  navigator.geolocation.getCurrentPosition((p) => done({ lat: p.coords.latitude, lon: p.coords.longitude }), () => done(null), { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+});
 let busy = false;
 async function submit(text, voice, quiet) {
   text = String(text || '').trim(); if (!text || busy) return;
   const my = ++seq; fromVoice = !!voice; if (!quiet) addUser(text); input.value = ''; busy = true; sh.setAttribute('aria-busy', 'true');
   ov.querySelector('.as-ex').classList.add('off');
-  try { await ensure(); const res = await asst.understand(text, ctx()); if (my === seq) render(res); }
+  try {
+    await ensure();
+    const c = ctx();
+    if (!c.here && window.AztaPOI.detect(text)) c.here = await locate();
+    const res = await asst.understand(text, c); if (my === seq) render(res); }
   catch (e) { console.error(e); addCard(`<div class="as-n">${lbl('مشکلی پیش آمد؛ دوباره امتحان کنید.', 'Something went wrong; please try again.')}</div>`); }
   finally { busy = false; sh.removeAttribute('aria-busy'); }
 }
@@ -288,10 +316,17 @@ lgBtns.forEach((b) => b.addEventListener('click', () => { vlang = b.dataset.l; s
 ov.querySelector('.as-ex').addEventListener('click', (e) => { const c = e.target.closest('.as-c'); if (c) submit(c.textContent); });
 log.addEventListener('click', (e) => {
   const ci = e.target.closest('[data-ci]'); if (ci) { choose(+ci.dataset.ci); return; }
+  const pi = e.target.closest('[data-poi]');
+  if (pi) {
+    /* هر دکمه به فهرست کارت خودش وصل است، نه آخرین جست‌وجو */
+    const res = pi.closest('.as-a').poi, p = res.list[+pi.dataset.poi], me = A().me && A().me();
+    if (me) A().goPt('o', me.la, me.lo); A().goPt('d', p.la, p.lo); A().map.easeTo({ center: [p.lo, p.la], duration: 600 }); close(); return;
+  }
   const ck = e.target.closest('[data-ck]');
   if (ck && last) { const done = store.get('as.ck', {}), k = key(last); done[k] = done[k] || {}; const on = ck.getAttribute('aria-checked') !== 'true'; done[k][ck.dataset.ck] = on; if (!on) delete done[k][ck.dataset.ck]; store.set('as.ck', done); ck.setAttribute('aria-checked', String(on)); return; }
   const act = e.target.closest('[data-act]'); if (!act) return; const a = act.dataset.act;
-  if (a === 'go-st' && pending && pending.station) { const s = pending.station; A().goPt('d', s.lat, s.lon); close(); }
+  if (a === 'poi-map') { const r = act.closest('.as-a').poi; window.AztaPlaces.display(r.cat, r.list); close(); }
+  else if (a === 'go-st' && pending && pending.station) { const s = pending.station; A().goPt('d', s.lat, s.lon); close(); }
   else if (a === 'show-st' && pending && pending.station) { A().selectSt(pending.station.i); close(); }
   else if (a === 'trip') { close(); const g = $('#gear'); if (g) { g.click(); const t = document.querySelector('#stabs [data-p="trip"]'); if (t) t.click(); } }
   else if (a === 'copy' && last && last.brief && last.brief.ok) {

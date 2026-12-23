@@ -1,6 +1,6 @@
 /* AztA — نقطه‌ی ورود. وابستگی‌ها از npm می‌آیند (دیگر داخل index.html نیستند). */
-import './safe-storage.js';
-import './icons.js';
+import './base-ui.js';
+import './places-bar.js';
 import { initStations } from './i18n-ui.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
@@ -14,8 +14,7 @@ import '../engine/geocode.js';
 import '../engine/fa-text.js';
 import '../engine/prefs.js';
 import '../engine/share.js';
-import './vintage.js';
-import './illus.js';
+import './map-art.js';
 import './iso.js';
 import { initAnalytics } from './analytics.js';
 
@@ -25,9 +24,7 @@ window.AZTA_RTL_PLUGIN = rtlPlugin;
 AztaCity.load(AztaCity.cityUrl())
   .then((c) => { window.CITYD = c; initStations(); return import('./app.js'); })
   .then(() => import('./companion.js'))
-  .then(() => import('./home-ui.js'))
-  .then(() => import('./tourist-ui.js'))
-  .then(() => import('./resilience-ui.js'))
+  .then(() => import('./home-all-ui.js'))
   .then(() => initAnalytics())
   .catch((e) => {
     console.error(e);
