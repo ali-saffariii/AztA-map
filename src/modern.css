@@ -192,3 +192,16 @@ html.th-nature:not(.hc) .dot.b{background:#D6AE79!important}
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
 }
+
+/* کادر «کجا می‌روید؟»: شفاف‌تر، با بازتاب نور تا شیشه‌ای دیده شود */
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  html:not(.hc) #top{
+    background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 55%),color-mix(in srgb,var(--p) 34%,transparent)!important;
+    -webkit-backdrop-filter:blur(7px) saturate(1.8)!important;backdrop-filter:blur(7px) saturate(1.8)!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.28)!important;
+  }
+  html.az-moving:not(.hc) #top{
+    background:color-mix(in srgb,var(--p) 68%,transparent)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}
