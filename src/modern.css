@@ -177,3 +177,18 @@ html:not(.hc) .dot{background:var(--pinO)!important}html:not(.hc) .dot.b{backgro
 #setm p,.hint,.tc-hint,.tc-note,.as-sm,#exh{display:none!important}
 html.th-nature:not(.hc) .dot.b{background:#D6AE79!important}
 
+
+/* ---- شیشه‌ای: پنل پایین، کشو و کادر «کجا می‌روید؟» ---- */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red 50%,transparent)){
+  html:not(.hc) #sheet,html:not(.hc) #drawer,html:not(.hc) #top,html:not(.hc) #sug{
+    background:color-mix(in srgb,var(--p) 62%,transparent)!important;
+    -webkit-backdrop-filter:blur(12px) saturate(1.4)!important;backdrop-filter:blur(12px) saturate(1.4)!important;
+  }
+  /* فهرست پیشنهادها داخل کادر جست‌وجوست؛ برای خوانایی کمی پُرتر */
+  html:not(.hc) #sug{background:color-mix(in srgb,var(--p) 92%,transparent)!important}
+  /* هنگام جابه‌جا کردن نقشه محو‌کردن خاموش می‌شود تا لگ ندهد */
+  html.az-moving:not(.hc) #sheet,html.az-moving:not(.hc) #drawer,html.az-moving:not(.hc) #top,html.az-moving:not(.hc) #sug{
+    background:color-mix(in srgb,var(--p) 84%,transparent)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}

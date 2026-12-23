@@ -734,3 +734,5 @@ window.AztaApp={resnap:()=>setY(snaps()[ss],true),iso:()=>({mode:IM,state:isoLas
 import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');import('./assistant-ui.js');import('./features-ui.js');
 
 {const hide=()=>{const e=document.getElementById('splash');if(e){e.style.opacity=0;setTimeout(()=>e.remove(),220)}};map.once('load',()=>setTimeout(hide,Math.max(0,650-performance.now())));setTimeout(hide,3000)}
+map.on('movestart',e=>{if(e.originalEvent)document.documentElement.classList.add('az-moving')});
+map.on('moveend',()=>document.documentElement.classList.remove('az-moving'));
