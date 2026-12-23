@@ -28,6 +28,7 @@ AztaCity.load(AztaCity.cityUrl())
   .then(() => initAnalytics())
   .catch((e) => {
     console.error(e);
+    document.getElementById('splash')?.remove();
     const d = document.createElement('div');
     d.setAttribute('role', 'alert');
     d.className = 'boot-err';

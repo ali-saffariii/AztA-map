@@ -177,5 +177,3 @@ html:not(.hc) .dot{background:var(--pinO)!important}html:not(.hc) .dot.b{backgro
 #setm p,.hint,.tc-hint,.tc-note,.as-sm,#exh{display:none!important}
 html.th-nature:not(.hc) .dot.b{background:#D6AE79!important}
 
-/* آیفونِ نصب‌شده: height:100% به اندازه‌ی نوار وضعیت کوتاه می‌ماند */
-@media (display-mode:standalone){:root,:root body{height:100vh;bottom:auto}}
