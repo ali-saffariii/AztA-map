@@ -20,7 +20,12 @@
 @keyframes azIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#splash svg{animation:none}}
 /* iOS installed app: 100% is shorter than the screen, 100vh covers it */
-@media (display-mode:standalone){html,body,#splash{height:100vh!important}}
+@media (display-mode:standalone){
+html,body{position:relative!important;height:100vh!important}
+#splash{height:100vh!important}
+/* هر نواری که iOS بیرون صفحه رنگ کند هم‌رنگ پنل پایین می‌شود */
+html:root{background:var(--p,#383A40)!important}
+}
 </style></head><body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 153.8 92.3"><path fill="#F8F0DF" d="M153.73,46.11a15.36,15.36,0,0,0-8.17-13.58L100.35,6.41l-.89-.51-.06,0h0A45.8,45.8,0,0,0,83.87.53h0c-1-.16-2.08-.28-3.14-.37l-.46,0-.75,0c-.23,0-.45,0-.68,0L78.2,0,77,0H76.7L75.53,0l-.63,0c-.23,0-.45,0-.68,0l-.75.05L73,.16c-1.05.09-2.1.21-3.14.37h0A45.8,45.8,0,0,0,54.33,5.87h0l-.06,0-.89.51L8.17,32.53a15.37,15.37,0,0,0-.06,27.13h0l46.22,26.7h0a45.57,45.57,0,0,0,15.53,5.33h0c1,.15,2.08.27,3.13.36l.46,0,.75,0,.68,0,.63,0c.39,0,.78,0,1.17,0H77c.39,0,.78,0,1.17,0l.63,0,.68,0,.75,0,.46,0c1.06-.09,2.1-.21,3.14-.36h0a45.7,45.7,0,0,0,15.54-5.33h0l46.22-26.7h0A15.36,15.36,0,0,0,153.73,46.11Zm-92.21,0A15.35,15.35,0,1,1,76.87,61.48,15.37,15.37,0,0,1,61.52,46.11Z"/></svg></div>
 <header class="vh"><h1>AztA — مسیریاب مترو، BRT و اتوبوس تهران</h1><p>مسیریابی ترکیبی مترو، BRT، اتوبوس، پیاده و دوچرخه با نقشه ایزومتریک، راهنمای صوتی فارسی، واقعیت افزوده و نقشه آفلاین.</p><a href="welcome.html">معرفی و نصب برنامه</a></header>
