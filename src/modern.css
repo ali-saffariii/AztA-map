@@ -224,3 +224,20 @@ html:not(.hc) #top,html.az-moving:not(.hc) #top{background:none!important;box-sh
   html:not(.hc) #pbar button:not(.on),html:not(.hc) #qk button,html:not(.hc) #pmore{background:color-mix(in srgb,var(--p) 80%,transparent)!important}
   html.az-moving:not(.hc) .fld{background:color-mix(in srgb,var(--p) 80%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
+
+/* ---- ترتیب زیر کادر جست‌وجو: اول دسته‌ها، بعد «آخرین مسیر»؛ همه با فاصله‌ی ۸ پیکسل ---- */
+#top{display:flex;flex-direction:column}
+#top>.fld{order:0}#top>#pbar{order:1}#top>#pmore{order:2}#top>#pmsg{order:3}#top>#qk{order:4}
+#top>#pbar{margin:8px 0 0!important;padding:0 2px!important}
+#top>#qk{margin:8px 0 0!important;padding:0 2px!important}
+#top>#qk[hidden]{display:none!important}
+#pbar button,#qk button{box-shadow:none!important;margin-block:0!important}
+
+/* ---- کادرهای بازشو (اجازه‌ی موقعیت و …) هم شیشه‌ای ---- */
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  html:not(.hc) .md>.g{
+    background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%),color-mix(in srgb,var(--p) 55%,transparent)!important;
+    -webkit-backdrop-filter:blur(10px) saturate(1.6)!important;backdrop-filter:blur(10px) saturate(1.6)!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 10px 30px rgba(0,0,0,.3)!important;
+  }
+}
