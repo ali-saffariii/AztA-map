@@ -68,6 +68,7 @@ try {
    روی خیابان واقعی اصلاح می‌شوند. بدون سرور یا با خطا، همان برآورد (برچسب «تخمینی») می‌ماند. */
 const cfg = window.CITYD && window.CITYD.services && window.CITYD.services.street;
 const street = window.AztaStreet.create(cfg);
+window.AztaStreetFn = street;
 let token = 0;
 window.AztaStreetRefine = !street ? null : function () {
   const my = ++token, [alts, i] = window.AztaApp.alt(), r = alts[i];
