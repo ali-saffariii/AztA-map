@@ -53,10 +53,8 @@ const canOfferInstall = () => !standalone() && lsGet(IH) !== '1' && (!!deferred 
 let row = null, lastKey = '';
 function items() {
   const p = prefs(), out = [];
-  out.push({ t: 'نزدیک‌ترین ایستگاه', f: nearestStation, k: 'near' });
   if (p.home) out.push({ t: 'خانه: ' + p.home.n, f: () => A().goPt('d', p.home.la, p.home.lo), k: 'home' + p.home.n });
   if (p.work) out.push({ t: 'محل کار: ' + p.work.n, f: () => A().goPt('d', p.work.la, p.work.lo), k: 'work' + p.work.n });
-  if (!p.home && !p.work) out.push({ t: '+ تعیین خانه و کار', f: () => window.AztaSettings && window.AztaSettings.open('places'), k: 'setup' });
   const h = p.hist[0];
   if (h) out.push({ t: 'آخرین مسیر: ' + h.b.n, f: () => { A().goPt('o', h.a.la, h.a.lo); A().goPt('d', h.b.la, h.b.lo); }, k: 'last' + h.a.n + h.b.n });
   named().forEach((x) => out.push({ t: x.name, f: () => A().goPt('d', x.la, x.lo), k: 'n' + x.name }));

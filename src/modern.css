@@ -205,3 +205,22 @@ html.th-nature:not(.hc) .dot.b{background:#D6AE79!important}
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
 }
+
+/* ---- کادر جست‌وجو تنها؛ دسته‌ها (پمپ بنزین، سرویس بهداشتی…) جدا و شناور زیر آن ---- */
+html:not(.hc) #top,html.az-moving:not(.hc) #top{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;padding:0!important}
+.fld{background:var(--p);border-radius:20px;padding-inline:14px 8px;height:54px}
+#pbar{margin-top:8px}
+#pbar button,#qk button{background:var(--p)!important;box-shadow:0 4px 12px rgba(0,0,0,.25)!important}
+#pbar button.on{background:var(--ac)!important}
+#pmore{margin-top:8px;background:var(--p);border-radius:18px;padding:8px 10px}
+#pmore[hidden]{display:none}
+#pmsg:not(:empty){width:fit-content;margin-top:6px;background:var(--p);border-radius:99px;padding:4px 12px}
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  html:not(.hc) .fld,html:not(.hc) #setg{
+    background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%),color-mix(in srgb,var(--p) 50%,transparent)!important;
+    -webkit-backdrop-filter:blur(10px) saturate(1.6)!important;backdrop-filter:blur(10px) saturate(1.6)!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 8px 24px rgba(0,0,0,.28)!important;
+  }
+  html:not(.hc) #pbar button:not(.on),html:not(.hc) #qk button,html:not(.hc) #pmore{background:color-mix(in srgb,var(--p) 80%,transparent)!important}
+  html.az-moving:not(.hc) .fld{background:color-mix(in srgb,var(--p) 80%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}

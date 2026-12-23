@@ -49,7 +49,7 @@ const LITE=!!((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.ha
 const lineFeats=[];ED.forEach(([a,b])=>{const cm=ST[a][3].filter(l=>has(b,l));cm.forEach((l,k)=>lineFeats.push({type:'Feature',properties:{c:C[l],l,o:k-(cm.length-1)/2},geometry:{type:'LineString',coordinates:AztaCity.edgeGeometry(CITYD.tracks,a,b,[[ST[a][2],ST[a][1]],[ST[b][2],ST[b][1]]])}}))});
 const stFeats=ST.map((s,i)=>({type:'Feature',id:i,properties:{i,ic:s[3].length>1?1:0},geometry:{type:'Point',coordinates:[s[2],s[1]]}}));
 const FC=f=>({type:'FeatureCollection',features:f});
-let tapForce=null,OP=null,DP=null;const TAPMAX=5000;
+let tapForce=null,OP=null,DP=null,oMan=false;const TAPMAX=5000;
 let O=null,D=null,J=null,ride=false,rp=0,sel=null,viewK='top',focusM=false,me=null;
 map.on('load',()=>{ if(map.getSource('ml'))return;
  map.addSource('ml',{type:'geojson',data:FC(lineFeats)});map.addSource('sts',{type:'geojson',data:FC(stFeats)});map.addSource('rt',{type:'geojson',data:FC([])});map.addSource('pn',{type:'geojson',data:FC([])});map.addSource('acc',{type:'geojson',data:FC([])});map.addSource('pp',{type:'geojson',data:FC([])});
@@ -100,8 +100,8 @@ function sug(q){const el=$('#sug'),n=nz(q);let r=[...new Set(IDX.filter(x=>!n||x
  el.querySelectorAll('.sg').forEach(b=>b.onclick=()=>pick(+b.dataset.i,mode))}
 pill.oninput=()=>sug(pill.value);pill.onfocus=()=>{pill.select();sug('')};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#top')){$('#sug').style.display='none';if(mode==='o'&&document.activeElement!==pill){mode='d';pill.placeholder='کجا می‌روید؟'}}});
-function pick(i,t,pt){mtS=null;tapForce=null;hap(18);if(t==='o'){O=i;OP=pt||null;toast('مبدأ: '+nm(i))}else{D=i;DP=pt||null}mode='d';pill.placeholder='کجا می‌روید؟';pill.value=D!=null?lab(D,DP):'';pill.blur();$('#sug').style.display='none';$('#clr').hidden=D==null;sel=null;plan()}
-$('#clr').onclick=()=>{D=null;O=null;OP=DP=null;tapForce=null;pill.value='';$('#clr').hidden=true;sel=null;plan()};
+function pick(i,t,pt){mtS=null;if(t==='o'&&tapForce==='o')oMan=true;tapForce=null;hap(18);if(t==='o'){O=i;OP=pt||null;toast('مبدأ: '+nm(i))}else{D=i;DP=pt||null}mode='d';pill.placeholder='کجا می‌روید؟';pill.value=D!=null?lab(D,DP):'';pill.blur();$('#sug').style.display='none';$('#clr').hidden=D==null;sel=null;plan()}
+$('#clr').onclick=()=>{oMan=false;D=null;O=null;OP=DP=null;tapForce=null;pill.value='';$('#clr').hidden=true;sel=null;plan()};
 $('#gps').onclick=()=>{startLoc(true);if(me){hap(10);map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),14.5),duration:700,padding:{bottom:pb()}})}else toast('در حال دریافت موقعیت…')};
 function selectSt(i){mtS=null;if(mode==='o'){pick(i,'o');return}sel=i;paintPins();show();snap('peek');map.easeTo({center:[ST[i][2],ST[i][1]],padding:{bottom:pb()},duration:500})}
 /* ---------- لمس نقشه: اول مبدأ، بعد مقصد (هرجای نقشه؛ نزدیک‌ترین ایستگاه انتخاب می‌شود) ---------- */
@@ -192,12 +192,13 @@ const lpStart=e=>{lpClear();if(e.originalEvent&&e.originalEvent.touches&&e.origi
   let i=null,b=1e9;const f=map.getLayer('hit')?map.queryRenderedFeatures(pt,{layers:['hit']}):[];
   if(f.length){i=f[0].properties.i;b=hav(ll.lat,ll.lng,ST[i][1],ST[i][2])}else{ST.forEach((s,k)=>{const d=hav(ll.lat,ll.lng,s[1],s[2]);if(d<b){b=d;i=k}})}
   fire();
-  let role=tapForce||(O==null?'o':D==null?'d':'new');
-  if(role==='new'){O=null;D=null;OP=DP=null;role='o'}/* پین سوم: پین‌های قبلی پاک و از نو شروع می‌شود */
+  const role=tapForce||'d';/* پین = مقصد؛ مبدأ به‌طور پیش‌فرض موقعیت فعلی است */
+  if(role==='d'&&!oMan){O=null;OP=null}
   const p=b>=12?{lo:ll.lng,la:ll.lat}:null;
   if(tooClose(role,i,p||{lo:ST[i][2],la:ST[i][1]})){toast('مبدأ و مقصد خیلی به هم نزدیک‌اند');return}
   pick(i,role,p);
-  toast((role==='o'?'مبدأ: ':'مقصد: ')+lab(i,p)+(p?' · '+dtxt(b)+' تا ایستگاه':''))},LP_MS)};
+  toast((role==='o'?'مبدأ: ':'مقصد: ')+lab(i,p)+(p?' · '+dtxt(b)+' تا ایستگاه':''));
+  if(role==='d'&&O==null&&!me){startLoc();toast('برای مبدأ، اجازه‌ی موقعیت را بدهید');let n=0;const w=setInterval(()=>{if(O!=null||D==null||++n>40)clearInterval(w);else if(me){clearInterval(w);plan()}},500)}},LP_MS)};
 map.on('mousedown',lpStart);map.on('touchstart',lpStart);['mouseup','touchend','touchcancel','move','dragstart','zoomstart','rotatestart','pitchstart'].forEach(v=>map.on(v,lpClear));
 /* ---------- مسیریابی چندوجهی (AztaRouter) ---------- */
 const MMN={combined:'ترکیبی',metro:'مترو',bus:'اتوبوس',brt:'BRT',car:'ماشین',bike:'دوچرخه',walk:'پیاده'},MMI={combined:'multi',metro:'metro',bus:'bus',brt:'brt',car:'car',bike:'bike',walk:'walk'},MCN={fastest:'سریع‌ترین',fewest_transfers:'کم‌تعویض',least_walk:'کم‌پیاده‌روی'};
