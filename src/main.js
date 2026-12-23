@@ -35,22 +35,3 @@ AztaCity.load(AztaCity.cityUrl())
     d.textContent = 'داده‌ی شهر بارگذاری نشد. اتصال یا فایل data را بررسی کنید.';
     document.body.appendChild(d);
   });
-
-/* iOS نصب‌شده: گاهی ارتفاع صفحه کوتاه‌تر از نمایشگر گزارش می‌شود و نوار خالی پایین می‌ماند.
-   وقتی نوار وضعیت شفاف است (safe-area بالا > 0)، ارتفاع را از خود نمایشگر می‌گیریم. */
-function fitScreen() {
-  if (!navigator.standalone) return;
-  const p = document.createElement('div');
-  p.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)';
-  document.body.appendChild(p);
-  const top = parseFloat(getComputedStyle(p).paddingTop) || 0;
-  p.remove();
-  const portrait = matchMedia('(orientation: portrait)').matches;
-  for (const el of [document.documentElement, document.body, document.getElementById('splash')]) {
-    if (!el) continue;
-    if (top > 0 && portrait) el.style.setProperty('height', screen.height + 'px', 'important');
-    else el.style.removeProperty('height');
-  }
-}
-fitScreen();
-addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
