@@ -538,14 +538,14 @@ let ES='illus';try{ES=localStorage.getItem('es')||'illus'}catch{}if(ES!=='real')
 Object.assign(TH.earth,ES==='real'?REAL:ILL);
 TH.neon=TH.vintage;
 /* «شهر ایزومتریک»: روز = ماکت سفید گِلی، شب = شهر آبی با پنجره‌های روشن؛ پالتش در applyTheme از روی ساعت واقعی شهر گرفته می‌شود */
-Object.assign(TH.night,{bg:'#414B69',lc:'#414B69',pk:'#414B69',wt:'#383A40',rd:['#93959E','#838693','#717688','#62697E'],bd:['#4E5771','#575F77','#62697E'],op:1,ui:'d',rc:'#D6AE79',tx:'#F8F0DF',cs:'#383A40'});
+Object.assign(TH.night,{bg:'#414B69',lc:'#414B69',pk:'#414B69',wt:'#2C3656',rd:['#7688BC','#6275AE','#56689F','#4E5E8D'],bd:['#46537A','#4A5880','#52608A'],op:1,ui:'d',rc:'#D6AE79',tx:'#F8F0DF',cs:'#383A40'});
 Object.assign(TH.light,{bg:'#F8F0DF',lc:'#F8F0DF',pk:'#F8F0DF',wt:'#AFAEB0',rd:['#A7A49C','#B7B2A9','#CAC4B9','#D7D1C4'],bd:['#EBE3D4','#E1DACC','#D5CFC2'],op:1,ui:'l',rc:'#A06A5B',tx:'#383A40',cs:'#383A40'});
 Object.assign(TH.nature,{bg:'#A06A5B',lc:'#A06A5B',pk:'#A06A5B',wt:'#414B69',rd:['#DEC8B7','#D0B4A4','#C3A090','#BA9283'],bd:['#A67364','#AB7A6B','#B08273'],op:1,ui:'d',rc:'#D6AE79',tx:'#F8F0DF',cs:'#F8F0DF',cr:1,cc:'#F8F0DF'});
 const KEEP=['night','light','nature'];
 let IM='auto';try{IM=localStorage.getItem('im')||'auto'}catch{}if(!['auto','day','night'].includes(IM))IM='auto';
 const isoNow=()=>window.AztaIso?AztaIso.state(IM,CITYD.center[1],CITYD.center[0]):'day';let isoLast=null;
 TH.iso=Object.assign({},window.AztaIso?AztaIso.palette('day'):{bg:'#E8E8E5',lc:'#ECECE9',pk:'#E1E4DE',wt:'#6A9FCD',rd:['#CBCBC7','#D0D0CC','#D5D5D1','#DADAD6'],bd:['#EEEEEB','#F5F5F2','#FFFFFF'],op:1,ui:'l',rc:'#D9482B'});
-const SKY={light:['#F8F0DF','#F8F0DF'],night:['#383A40','#414B69'],vintage:['#D8C59A','#E5D3A4'],nature:['#A06A5B','#A06A5B'],earth:['#7DB6EC','#F2F6FA']};
+const SKY={light:['#F8F0DF','#F8F0DF'],night:['#2C3656','#414B69'],vintage:['#D8C59A','#E5D3A4'],nature:['#A06A5B','#A06A5B'],earth:['#7DB6EC','#F2F6FA']};
 function skyFx(k){if(k==='iso'&&window.AztaIso){AztaIso.setSky(map,isoLast||'day',CITYD.center[1],CITYD.center[0]);return}const c=(k==='earth'&&TH.earth.il)?['#EFDDB0','#F8F1DC']:(SKY[k]||SKY.night);try{map.setSky({'sky-color':c[0],'horizon-color':c[1],'fog-color':c[1],'sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':k==='earth'?.18:.3})}catch{}
  try{map.setLight(k==='earth'?{anchor:'viewport',color:'#fff',intensity:.42,position:[1.3,210,45]}:{anchor:'viewport',color:'#fff',intensity:.5,position:[1.15,210,30]})}catch{}}
 /* حالت «زمین سه‌بعدی»: هیچ لایه‌ی مسیریابی نمایش داده نمی‌شود؛ فقط شهر و زمین */
