@@ -129,7 +129,7 @@ function plan(){ride=false;J=null;window.Companion&&Companion.hidePopup();rp=0;i
  mmCompute(g);['mm','mc'].forEach(x=>map.setPaintProperty(x,'line-opacity',mmAlt.length?.8:1));paintPins();navBar();show();snap('peek');}
 var azPins=[];
 function paintPins(){(azPins||(azPins=[])).splice(0).forEach(m=>m.remove());
-  [[O,OP,'pinO'],[D,DP,'pinD']].forEach(([i,p,k])=>{if(i==null)return;const e=document.createElement('div');e.innerHTML=window.AztaIcons[k];azPins.push(new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(p?[p.lo,p.la]:[ST[i][2],ST[i][1]]).addTo(map))});const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
+  [[O,OP,'pinO'],[D,DP,'pinD']].forEach(([i,p,k])=>{if(i==null)return;const e=document.createElement('div');e.innerHTML=window.AztaIcons[k];azPins.push(new maplibregl.Marker({element:e,anchor:k==='pinO'?'center':'bottom'}).setLngLat(p?[p.lo,p.la]:[ST[i][2],ST[i][1]]).addTo(map))});const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
   [[O,'#D9A441',OP],[D,'#A7402B',DP],[sel,'#ffffff',null]].forEach(([i,c,p])=>{if(i==null)return;if(c==='#ffffff')f.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[ST[i][2],ST[i][1]]}});
    if(p){pp.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[p.lo,p.la]}},{type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:[[p.lo,p.la],[ST[i][2],ST[i][1]]]}})}});
   map.getSource('pn')&&map.getSource('pn').setData(FC(f));map.getSource('pp')&&map.getSource('pp').setData(FC(pp))}
@@ -645,6 +645,7 @@ map.on('load',()=>{ if(map.getSource('dem'))return;
  A({id:'brl',type:'line',source:'br',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],9,1.8,16,5.5]}},'mc');
  A({id:'brs',type:'circle',source:'brp',paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,1.8,16,5],'circle-color':'#fff','circle-stroke-color':['get','c'],'circle-stroke-width':2}},'mc');
  map.addLayer({id:'rwl',type:'line',source:'rtw',layout:{'line-cap':'round'},paint:{'line-color':'#B09A6E','line-width':4.5,'line-dasharray':[1.1,1.7]}},'ac');
+ azWalk();
  map.addLayer({id:'rdot',type:'line',source:'rt',layout:{'line-cap':'round'},paint:{'line-color':'#fff','line-width':2.6,'line-dasharray':[.01,2.2]}},'ac');
  map.addLayer({id:'mtc',type:'line',source:'mtr',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],10,6,16,13]}},'ac');
  map.addLayer({id:'mtl',type:'line',source:'mtr',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FC4C02','line-width':['interpolate',['linear'],['zoom'],10,3.4,16,7.5]}},'ac');
@@ -737,3 +738,12 @@ import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');impo
 {const hide=()=>{const e=document.getElementById('splash');if(e){e.style.opacity=0;setTimeout(()=>e.remove(),220)}};map.once('load',()=>setTimeout(hide,Math.max(0,650-performance.now())));setTimeout(hide,3000)}
 map.on('movestart',e=>{if(e.originalEvent)document.documentElement.classList.add('az-moving')});
 map.on('moveend',()=>document.documentElement.classList.remove('az-moving'));
+
+/* مسیر پیاده: نقطه‌چین کرم با دور تیره و پیچ‌های نرم؛ خط مستقیم اضافه پنهان می‌شود */
+function azSmooth(c){for(let k=0;k<3&&c.length>2;k++){const o=[c[0]];for(let i=0;i<c.length-1;i++){const a=c[i],b=c[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(c[c.length-1]);c=o}return c}
+function azWalk(){const src=map.getSource('rtw'),set=src.setData.bind(src);
+ src.setData=fc=>{const f=(fc&&fc.features)||[];map.getLayer('ppl')&&map.setLayoutProperty('ppl','visibility',f.length?'none':'visible');
+  return set(fc&&{...fc,features:f.map(x=>x.geometry.type==='LineString'?{...x,geometry:{type:'LineString',coordinates:azSmooth(x.geometry.coordinates)}}:x)})};
+ map.setPaintProperty('rwl','line-color','#FFF4DC');map.setPaintProperty('rwl','line-width',6);map.setPaintProperty('rwl','line-dasharray',[.01,2]);
+ map.setLayoutProperty('rwl','line-join','round');
+ map.addLayer({id:'rwc',type:'line',source:'rtw',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#14161C','line-width':10,'line-dasharray':[.01,1.2]}},'rwl')}

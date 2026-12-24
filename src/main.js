@@ -35,3 +35,12 @@ AztaCity.load(AztaCity.cityUrl())
     d.textContent = 'داده‌ی شهر بارگذاری نشد. اتصال یا فایل data را بررسی کنید.';
     document.body.appendChild(d);
   });
+
+/* iOS: جلوگیری از زوم کل اپ و برگرداندن صفحه بعد از بسته شدن کیبورد */
+for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, (e) => e.preventDefault(), { passive: false });
+const azReset = () => setTimeout(() => {
+  if (/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+  window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+}, 120);
+document.addEventListener('focusout', azReset);
+window.visualViewport?.addEventListener('resize', azReset);

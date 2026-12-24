@@ -301,7 +301,7 @@ function listen() {
 /* ---------- باز و بسته ---------- */
 function open() {
   ov.classList.add('on'); btn.classList.remove('dot'); btn.setAttribute('aria-expanded', 'true'); ensure();
-  if (!last && !log.children.length) { const d = document.createElement('div'); d.className = 'as-a'; d.dir = EN ? 'ltr' : 'rtl'; d.innerHTML = `<div class="as-n">${esc(L('کجا می‌روید؟', 'Where to?'))}</div>`; log.append(d); }
+  
   if (last && !log.children.length) { rl = (last.parsed && last.parsed.lang) || rl; addCard(`<h4>${esc(nameOf(last.top))}</h4>${briefHtml(last)}`); }
   setTimeout(() => input.focus(), 60); scroll();
 }
