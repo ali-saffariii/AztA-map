@@ -41,14 +41,18 @@ export function tidy(elements) {
 }
 
 async function main() {
-  const cats = {};
-  let todo = Object.keys(P.ALL);
+  /* فایل قبلی پایه است: دسته‌های جامانده اول گرفته می‌شوند و هر اجرا بسته را کامل‌تر می‌کند */
+  let old = null; try { old = JSON.parse(readFileSync(OUT, 'utf8')); } catch (e) { /* اولین بار */ }
+  const cats = { ...(old ? old.cats : {}) };
+  const first = ['پمپ بنزین', 'سرویس بهداشتی', 'پارکینگ', 'بیمارستان', 'بانک', 'خودپرداز'];
+  const rank = (n) => (cats[n] ? 100 : first.includes(n) ? first.indexOf(n) : 50);
+  let todo = Object.keys(P.ALL).sort((x, y) => rank(x) - rank(y));
   /* دور دوم فقط برای دسته‌هایی که در دور اول نیامدند */
   for (let round = 0; round < 2 && todo.length; round++) {
     const failed = [];
     for (const name of todo) {
       const found = Date.now() < END ? await get(name, 3) : null;
-      if (found) { cats[name] = tidy(found); console.log(name, cats[name].length); } else failed.push(name);
+      if (found) { const list = tidy(found); if (list.length || !cats[name]) cats[name] = list; console.log(name, cats[name].length); } else failed.push(name);
       if (Date.now() < END) await sleep(5000);
     }
     todo = failed;
@@ -56,7 +60,7 @@ async function main() {
   /* دسته‌ی جامانده در بسته نیست و اپ آن را آنلاین جست‌وجو می‌کند */
   if (todo.length) console.log('دریافت نشد (آنلاین می‌ماند):', todo.join('، '));
   const count = (c) => Object.values(c).reduce((s, l) => s + l.length, 0);
-  let old = null; try { old = JSON.parse(readFileSync(OUT, 'utf8')); } catch (e) { /* اولین بار */ }
+  console.log('دسته‌های موجود:', Object.keys(cats).length, 'از', Object.keys(P.ALL).length);
   if (!count(cats) || (old && !todo.length && count(cats) < count(old.cats) * 0.7)) throw new Error('داده مشکوک است (خیلی کمتر از قبل)؛ ذخیره نشد.');
   const tmp = new URL(OUT.href + '.tmp');
   writeFileSync(tmp, JSON.stringify({ schema: 1, generated: new Date().toISOString().slice(0, 10), license: 'ODbL 1.0, © OpenStreetMap contributors', bbox, cats }));
