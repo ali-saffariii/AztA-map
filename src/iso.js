@@ -118,7 +118,7 @@
   /* ---------- لایه‌ها ---------- */
   var HT = ['coalesce', ['get', 'render_height'], 6];
   var ROADS = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service'];
-  var roadFilter = ['all', ['==', ['geometry-type'], 'LineString'], ['in', ['get', 'class'], ['literal', ROADS]], ['!=', ['get', 'brunnel'], 'tunnel']];
+  var roadFilter = ['all', ['==', ['geometry-type'], 'LineString'], ['in', ['get', 'class'], ['literal', ROADS]]];
   var rwm = function (a, b, c, d) { return ['match', ['get', 'class'], ['motorway', 'trunk'], a, ['primary'], b, ['secondary', 'tertiary'], c, d]; };
   var LAYERS = ['ix-rc', 'ix-rdash', 'ix-tp', 'ix-tf', 'ix-sh1', 'ix-sh2', 'ix-sh3', 'ix-roof', 'ix-la', 'ix-lb'];
 

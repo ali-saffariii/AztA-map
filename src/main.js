@@ -44,3 +44,16 @@ const azReset = () => setTimeout(() => {
 }, 120);
 document.addEventListener('focusout', azReset);
 window.visualViewport?.addEventListener('resize', azReset);
+
+/* اگر iOS اپ را بزرگ یا جابه‌جا کرد، همان لحظه برگردان */
+const azUnzoom = () => {
+  const v = window.visualViewport, m = document.querySelector('meta[name=viewport]');
+  if (v && m && v.scale > 1.01) { const c = m.content; m.content = c.replace('maximum-scale=1', 'maximum-scale=1.0001'); requestAnimationFrame(() => { m.content = c; }); }
+  if (!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) {
+    for (const el of [document.documentElement, document.body]) { el.scrollTop = 0; el.scrollLeft = 0; }
+    window.scrollTo(0, 0);
+  }
+};
+window.visualViewport?.addEventListener('resize', azUnzoom);
+document.addEventListener('scroll', (e) => { if (e.target === document || e.target === document.body) azUnzoom(); }, true);
+document.addEventListener('click', () => setTimeout(azUnzoom, 350), true);

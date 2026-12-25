@@ -43,7 +43,7 @@ const LITE=!!((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.ha
  {id:'bg',type:'background',paint:{'background-color':'#0B1020'}},
  sl('lc','fill','landcover',{'fill-color':'#0F1D2B','fill-opacity':.9}),sl('pk','fill','park',{'fill-color':'#10263A'}),
  sl('wt','fill','water',{'fill-color':'#0A2C4A'}),sl('ww','line','waterway',{'line-color':'#0A2C4A','line-width':1}),
- sl('rd','line','transportation',{'line-color':['match',['get','class'],['motorway','trunk'],'#42548F',['primary'],'#364780',['secondary','tertiary'],'#2D3B6C','#222E55'],'line-width':['interpolate',['exponential',1.5],['zoom'],8,rw(1,.6,.3,.1),12,rw(3,2.2,1.6,.8),15,rw(8,6.5,5,3),18,rw(30,24,18,10)]},{filter:['all',['==',['geometry-type'],'LineString'],['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary','minor','service']]],['!=',['get','brunnel'],'tunnel']],layout:{'line-cap':'round','line-join':'round'}}),
+ sl('rd','line','transportation',{'line-color':['match',['get','class'],['motorway','trunk'],'#42548F',['primary'],'#364780',['secondary','tertiary'],'#2D3B6C','#222E55'],'line-width':['interpolate',['exponential',1.5],['zoom'],8,rw(1,.6,.3,.1),12,rw(3,2.2,1.6,.8),15,rw(8,6.5,5,3),18,rw(30,24,18,10)]},{filter:['all',['==',['geometry-type'],'LineString'],['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary','minor','service']]]],layout:{'line-cap':'round','line-join':'round'}}),
  sl('bd','fill-extrusion','building',{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],6],0,'#1B2442',40,'#2B3A6C',120,'#4A5FA6'],'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.94},{minzoom:14})]}});
 /* ---------- لایه‌های مترو ---------- */
 const lineFeats=[];ED.forEach(([a,b])=>{const cm=ST[a][3].filter(l=>has(b,l));cm.forEach((l,k)=>lineFeats.push({type:'Feature',properties:{c:C[l],l,o:k-(cm.length-1)/2},geometry:{type:'LineString',coordinates:AztaCity.edgeGeometry(CITYD.tracks,a,b,[[ST[a][2],ST[a][1]],[ST[b][2],ST[b][1]]])}}))});
@@ -129,9 +129,9 @@ function plan(){ride=false;J=null;window.Companion&&Companion.hidePopup();rp=0;i
  mmCompute(g);['mm','mc'].forEach(x=>map.setPaintProperty(x,'line-opacity',mmAlt.length?.8:1));paintPins();navBar();show();snap('peek');}
 var azPins=[];
 function paintPins(){(azPins||(azPins=[])).splice(0).forEach(m=>m.remove());
-  [[O,OP,'pinO'],[D,DP,'pinD']].forEach(([i,p,k])=>{if(i==null)return;const e=document.createElement('div');e.innerHTML=window.AztaIcons[k];azPins.push(new maplibregl.Marker({element:e,anchor:k==='pinO'?'center':'bottom'}).setLngLat(p?[p.lo,p.la]:[ST[i][2],ST[i][1]]).addTo(map))});const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
+  [[D,DP,'pinD']].forEach(([i,p,k])=>{if(i==null)return;const e=document.createElement('div');e.innerHTML=window.AztaIcons[k];azPins.push(new maplibregl.Marker({element:e,anchor:'center'}).setLngLat(p?[p.lo,p.la]:[ST[i][2],ST[i][1]]).addTo(map))});const f=[],pp=[];if(O==null)OP=null;if(D==null)DP=null;
   [[O,'#D9A441',OP],[D,'#A7402B',DP],[sel,'#ffffff',null]].forEach(([i,c,p])=>{if(i==null)return;if(c==='#ffffff')f.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[ST[i][2],ST[i][1]]}});
-   if(p){pp.push({type:'Feature',properties:{c},geometry:{type:'Point',coordinates:[p.lo,p.la]}},{type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:[[p.lo,p.la],[ST[i][2],ST[i][1]]]}})}});
+   if(p){pp.push({type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:[[p.lo,p.la],[ST[i][2],ST[i][1]]]}})}});
   map.getSource('pn')&&map.getSource('pn').setData(FC(f));map.getSource('pp')&&map.getSource('pp').setData(FC(pp))}
 /* ---------- پنل ---------- */
 const lchip=l=>`<span class="ch" style="background:${C[l]}">${nf(l)}</span>`;
@@ -223,7 +223,7 @@ function mmDraw(fit){const rt=map.getSource('rt'),rw=map.getSource('rtw');if(!rt
  const A=[],W=[];let bb=null;
  r.legs.forEach(l=>{const co=l.coords;if(!co||co.length<2)return;co.forEach(c=>{bb=bb?bb.extend(c):new maplibregl.LngLatBounds(c,c)});
   const f={type:'Feature',properties:{c:mmColor(l)},geometry:{type:'LineString',coordinates:co}};(l.type==='walk'?W:A).push(f)});
- rt.setData(FC(A));rw.setData(FC(W));
+ rt.setData(FC(A));rw.setData(FC(W));map.getLayer('ppl')&&map.setLayoutProperty('ppl','visibility',W.length?'none':'visible');
  if(fit&&bb)map.fitBounds(bb,{padding:{top:110,left:40,right:40,bottom:snaps().peek+30},maxZoom:15,duration:900})}
 function mmHtml(){
  const top=`<div class="rt2"><div class="pts" aria-hidden="true"><i class="dot"></i><i class="ln"></i><i class="dot b"></i></div><div class="names"><button class="nm" id="eo" aria-label="مبدأ">${esc(lab(O,OP))}</button><button class="nm" id="ed" aria-label="مقصد">${esc(lab(D,DP))}</button></div><button class="ib" id="sw2" aria-label="جابه‌جایی مبدأ و مقصد">${Ic(IC.swp,18)}</button></div>${mmChips()}`;
@@ -629,6 +629,8 @@ map.on('load',()=>{ if(map.getSource('dem'))return;
  const A=(l,b)=>map.addLayer(Object.assign({layout:{}},l,{layout:Object.assign({visibility:'none'},l.layout||{})}),b);
  A({id:'cr',type:'color-relief',source:'dem',paint:{'color-relief-color':['interpolate',['linear'],['elevation'],900,'#C4896B',1500,'#CFA088',2200,'#E3C3B2',3000,'#F4E6DE',3800,'#FFFFFF']}},'lc');
  A({id:'hs',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.55,'hillshade-shadow-color':'#6b5d45','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#8c7b5a'}},'wt');
+ /* تونل‌ها: جاده پیوسته می‌ماند و با خط‌چین تیره مشخص می‌شود */
+ A({id:'tnl',type:'line',source:o,'source-layer':'transportation',minzoom:12,filter:['all',['==',['get','brunnel'],'tunnel'],['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary','minor','service']]]],paint:{'line-color':'#14161C','line-opacity':.5,'line-dasharray':[2,1.6],'line-width':['interpolate',['linear'],['zoom'],12,.8,16,2.5,18,6]}},'mc');
  A({id:'bd2',type:'fill',source:o,'source-layer':'building',minzoom:14,layout:{visibility:'visible'},paint:{'fill-color':'#2B3A6C','fill-opacity':.9}},'mc');
  A({id:'bo',type:'line',source:o,'source-layer':'building',minzoom:15,paint:{'line-color':'#9AA3B5','line-width':.7,'line-opacity':.85}},'mc');
  A({id:'ep',type:'fill-extrusion',source:o,'source-layer':'park',minzoom:15,paint:{'fill-extrusion-color':'#86B574','fill-extrusion-height':2.2,'fill-extrusion-opacity':.9}},'mc');
@@ -644,8 +646,7 @@ map.on('load',()=>{ if(map.getSource('dem'))return;
  A({id:'brc',type:'line',source:'br',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0B1020','line-width':['interpolate',['linear'],['zoom'],9,3,16,9]}},'mc');
  A({id:'brl',type:'line',source:'br',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],9,1.8,16,5.5]}},'mc');
  A({id:'brs',type:'circle',source:'brp',paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,1.8,16,5],'circle-color':'#fff','circle-stroke-color':['get','c'],'circle-stroke-width':2}},'mc');
- map.addLayer({id:'rwl',type:'line',source:'rtw',layout:{'line-cap':'round'},paint:{'line-color':'#B09A6E','line-width':4.5,'line-dasharray':[1.1,1.7]}},'ac');
- azWalk();
+ map.addLayer({id:'rwl',type:'line',source:'rtw',layout:{'line-cap':'round'},paint:{'line-color':'#FFF4DC','line-width':4.5,'line-dasharray':[.1,1.9]}},'ac');
  map.addLayer({id:'rdot',type:'line',source:'rt',layout:{'line-cap':'round'},paint:{'line-color':'#fff','line-width':2.6,'line-dasharray':[.01,2.2]}},'ac');
  map.addLayer({id:'mtc',type:'line',source:'mtr',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],10,6,16,13]}},'ac');
  map.addLayer({id:'mtl',type:'line',source:'mtr',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FC4C02','line-width':['interpolate',['linear'],['zoom'],10,3.4,16,7.5]}},'ac');
@@ -739,11 +740,3 @@ import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');impo
 map.on('movestart',e=>{if(e.originalEvent)document.documentElement.classList.add('az-moving')});
 map.on('moveend',()=>document.documentElement.classList.remove('az-moving'));
 
-/* مسیر پیاده: نقطه‌چین کرم با دور تیره و پیچ‌های نرم؛ خط مستقیم اضافه پنهان می‌شود */
-function azSmooth(c){for(let k=0;k<3&&c.length>2;k++){const o=[c[0]];for(let i=0;i<c.length-1;i++){const a=c[i],b=c[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(c[c.length-1]);c=o}return c}
-function azWalk(){const src=map.getSource('rtw'),set=src.setData.bind(src);
- src.setData=fc=>{const f=(fc&&fc.features)||[];map.getLayer('ppl')&&map.setLayoutProperty('ppl','visibility',f.length?'none':'visible');
-  return set(fc&&{...fc,features:f.map(x=>x.geometry.type==='LineString'?{...x,geometry:{type:'LineString',coordinates:azSmooth(x.geometry.coordinates)}}:x)})};
- map.setPaintProperty('rwl','line-color','#FFF4DC');map.setPaintProperty('rwl','line-width',6);map.setPaintProperty('rwl','line-dasharray',[.01,2]);
- map.setLayoutProperty('rwl','line-join','round');
- map.addLayer({id:'rwc',type:'line',source:'rtw',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#14161C','line-width':10,'line-dasharray':[.01,1.2]}},'rwl')}
