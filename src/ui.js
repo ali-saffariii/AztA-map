@@ -97,3 +97,16 @@ const marks = () => box.querySelectorAll('.uc').forEach((c) => {
 });
 new MutationObserver(marks).observe($('#drawer'), { subtree: true, attributeFilter: ['class', 'aria-pressed', 'aria-selected'], childList: false });
 marks(); paint();
+
+/* جزئیات طرح: ستاره‌ی جست‌وجو، عنوان دستیار، پنهان‌کردن چیپ اضافه */
+const fit = () => {
+  const d = $('#top .dot.b'); if (d && !$('#top .ustar')) d.insertAdjacentHTML('afterend', '<i class="ustar">' + ICON.mate + '</i>');
+  const t = $('#asx .as-hd>b');
+  if (t && !t.querySelector('svg')) {
+    t.innerHTML = ICON.ast + 'دستیار هوشمند سفر';
+    const q = $('#asx .as-q'); if (q) q.placeholder = 'آدرس یا مقصدت رو بنویس یا بگو …';
+  }
+  document.querySelectorAll('#top button:not([data-uhide]),#qk button:not([data-uhide])').forEach((b) => { if (b.textContent.startsWith('آخرین مسیر')) b.dataset.uhide = '1'; });
+};
+new MutationObserver(fit).observe(document.body, { childList: true, subtree: true });
+fit();

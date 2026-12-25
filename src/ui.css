@@ -82,3 +82,41 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 & .uc span,& .modes button span{color:var(--title);font-weight:700}
 }
 html:root:is(.th-light,.th-night,.th-nature):not(.hc){& .mh b{display:flex;align-items:center;gap:8px}}
+/* اندازه‌های دقیق از SVGها: --u برابر یک واحد طرح */
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){--u:calc(min(100vw,480px) / 883.39);--low:max(calc(var(--u)*126),calc(env(safe-area-inset-bottom,0px) + 50px));
+& #top{left:calc(var(--u)*24);right:calc(var(--u)*22);width:auto}
+& #top .fld{min-height:0;height:calc(var(--u)*128);padding:0 calc(var(--u)*38) 0 calc(var(--u)*61);gap:calc(var(--u)*34);border-radius:calc(var(--u)*43)}
+& #top .g{border-radius:calc(var(--u)*43)}
+& :is(#asb,#gps){width:calc(var(--u)*86);height:calc(var(--u)*86);min-width:0;padding:0}
+& .dot.b{clip-path:none;background:none;width:calc(var(--u)*48);height:calc(var(--u)*48)}& .dot.b svg{width:100%;height:100%;color:var(--hi)}
+& #top>#qk button,& #pbar button{height:calc(var(--u)*63);min-height:0;padding:0 calc(var(--u)*42);font-size:11px}
+& [data-uhide]{display:none!important}
+& :is(#sheet,#asx .as-sh,#umate){position:fixed;left:calc(var(--u)*24);right:calc(var(--u)*22);width:auto;margin:0;bottom:var(--low)!important;border-radius:calc(var(--u)*43)}
+& #sheet{padding-bottom:6px}& #sheet #sc{padding-bottom:6px}& #sheet .modes{margin-bottom:0}& #sheet .grab{display:none}
+& #ueye{right:calc(var(--u)*65);width:calc(var(--u)*86);height:calc(var(--u)*56);bottom:calc(var(--low) - var(--u)*96)}
+& .uc i{width:calc(var(--u)*86);height:calc(var(--u)*86)}& .uc i svg{width:63%;height:63%}
+& .uc span{font-size:9px;color:var(--hi)}&.th-light .uc span{color:var(--title)}
+& #drawer{left:auto;right:calc(var(--u)*22);width:calc(var(--u)*615);top:max(calc(var(--u)*487),calc(env(safe-area-inset-top,0px) + 190px));max-height:calc(var(--u)*1150);padding:0;border-radius:calc(var(--u)*43)!important}
+& #udr{padding:calc(var(--u)*65) calc(var(--u)*39) calc(var(--u)*40) calc(var(--u)*57)}
+& .ug{grid-template-columns:repeat(4,calc(var(--u)*86));justify-content:space-between;column-gap:0;row-gap:calc(var(--u)*40)}
+& .uc{width:calc(var(--u)*86);white-space:nowrap}
+& .uh{margin:calc(var(--u)*100) 0 calc(var(--u)*20)}& .uh b{height:calc(var(--u)*86);padding:0 14px;display:flex;align-items:center;font-size:11px}
+& .uh :is(button,i){width:calc(var(--u)*86);height:calc(var(--u)*86);padding:0}& #udr .uh svg{width:63%;height:63%}
+& .ur button{height:calc(var(--u)*50);padding:0 10px;font-size:9px}
+& .ua .uc span{color:var(--hi)}
+& .as-sh{padding:calc(var(--u)*50) calc(var(--u)*37) calc(var(--u)*60)!important;min-height:calc(var(--u)*479);max-height:70vh}
+& .as-hd{direction:rtl;display:flex;align-items:center;gap:8px;padding:0}
+& .as-hd>b{display:flex;align-items:center;gap:calc(var(--u)*25);font-size:13px}& .as-hd>b::before{content:none}& .as-hd>b svg{width:calc(var(--u)*52);height:calc(var(--u)*52);color:var(--hi)}
+& .as-hd .ib{width:calc(var(--u)*86);height:calc(var(--u)*86);margin-inline-end:calc(var(--u)*75);padding:0}
+& .as-in{height:calc(var(--u)*128);border-radius:calc(var(--u)*43);padding:0 calc(var(--u)*30);margin:calc(var(--u)*50) 0 calc(var(--u)*20)}
+& .as-in .ib:first-child{background:none!important;color:var(--hi)!important;width:calc(var(--u)*60);height:calc(var(--u)*60);padding:0}& .as-in .ib:first-child svg{width:100%;height:100%}
+& .as-q{font-size:13px;min-width:0}& .as-q:placeholder-shown~.ib{display:none}
+& .as-c{height:calc(var(--u)*50);min-height:0;padding:0 10px;font-size:9px}
+& #umate{top:max(calc(var(--u)*340),calc(env(safe-area-inset-top,0px) + 150px))}
+}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){
+& #asx .as-in .ib:first-child{background:none!important;color:var(--hi)!important;width:calc(var(--u)*60);height:calc(var(--u)*60)}
+& #top .dot.b{border:0!important;border-radius:0;animation:none;box-shadow:none;transform:none}& #top .dot.b::before,& #top .dot.b::after{content:none}
+& #sheet{transform:none!important;top:auto!important;height:auto!important;max-height:58vh!important;overflow-y:auto}
+}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){& #top .fld .dot.b{display:none!important}& .ustar{flex:none;width:calc(var(--u)*48);height:calc(var(--u)*48);color:var(--hi)}& .ustar svg{display:block;width:100%;height:100%}}
