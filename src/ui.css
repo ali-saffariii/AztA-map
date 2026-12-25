@@ -120,3 +120,22 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 & #sheet{transform:none!important;top:auto!important;height:auto!important;max-height:58vh!important;overflow-y:auto}
 }
 html:root:is(.th-light,.th-night,.th-nature):not(.hc){& #top .fld .dot.b{display:none!important}& .ustar{flex:none;width:calc(var(--u)*48);height:calc(var(--u)*48);color:var(--hi)}& .ustar svg{display:block;width:100%;height:100%}}
+/* منو از راست */
+#edge{left:auto!important;right:0}#edge i{left:auto!important;right:5px}
+#drawer:not(.open){transform:translateX(calc(100% + 40px))}
+/* فونت‌ها و جای‌گذاری طبق طرح */
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){--low:calc(var(--u)*126);
+& #top .fld{padding-left:calc(var(--u)*37)}
+& #fb{font-weight:700;font-size:16px;transform:scale(.8);transform-origin:right center;width:125%;margin-left:-25%}
+& #top>#qk button,& #pbar button{font-size:calc(var(--u)*24);font-weight:800}
+& #drawer{top:calc(var(--u)*487)}
+& .uc span{font-size:calc(var(--u)*17);font-weight:800}
+& .uh b{font-size:calc(var(--u)*24);font-weight:800}
+& .ur button{font-size:calc(var(--u)*19);font-weight:700}
+& .as-hd>b{font-size:calc(var(--u)*30);font-weight:800}
+& #asx .as-q{font-size:16px;font-weight:800}& #asx .as-q::placeholder{font-size:calc(var(--u)*28);color:var(--oncard);opacity:1}
+& .as-c{font-size:calc(var(--u)*19);font-weight:700}
+& #asx .as-sh{bottom:var(--kb,var(--low))!important;max-height:calc(var(--vh,100vh) - 80px);overflow-y:auto}
+&.kb #ueye{display:none}
+}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){& #fb::placeholder{font-weight:800}& #drawer{min-height:calc(var(--u)*1150);box-sizing:border-box}}

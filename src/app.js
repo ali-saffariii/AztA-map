@@ -341,21 +341,21 @@ try{autoHide=localStorage.getItem('ah')!=='0'}catch{}
 $('#aut span').textContent='تمام‌صفحه خودکار: '+(autoHide?'روشن':'خاموش');$('#aut').classList.toggle('on',autoHide);
 function drawer(o){dr.style.visibility='';dr.style.transition='';dr.style.transform='';dr.classList.toggle('open',o);ed.classList.toggle('hid',o);if(o){hap(8);clearTimeout(mvT)}}
 ed.addEventListener('pointerdown',e=>{dr.style.visibility='visible';eg={x:e.clientX,dx:0};try{ed.setPointerCapture(e.pointerId)}catch{}dr.style.transition='none'});
-ed.addEventListener('pointermove',e=>{if(!eg)return;eg.dx=e.clientX-eg.x;dr.style.transform=`translateX(${Math.min(0,-(dr.offsetWidth+24)+eg.dx*1.15)}px)`});
-ed.addEventListener('pointerup',()=>{if(!eg)return;const d=eg.dx;eg=null;drawer(d>45||Math.abs(d)<6)});ed.addEventListener('pointercancel',()=>{eg=null;drawer(false)});
+ed.addEventListener('pointermove',e=>{if(!eg)return;eg.dx=e.clientX-eg.x;dr.style.transform=`translateX(${Math.max(0,(dr.offsetWidth+24)+eg.dx*1.15)}px)`});
+ed.addEventListener('pointerup',()=>{if(!eg)return;const d=eg.dx;eg=null;drawer(d<-45||Math.abs(d)<6)});ed.addEventListener('pointercancel',()=>{eg=null;drawer(false)});
 dr.addEventListener('pointerdown',e=>{dgs={x:e.clientX,y:e.clientY,dx:0,id:e.pointerId,m:false,t:e.timeStamp}});
 dr.addEventListener('pointermove',e=>{if(!dgs)return;const dx=e.clientX-dgs.x,dy=e.clientY-dgs.y;dgs.dx=dx;
- if(!dgs.m){if(dx<-12&&Math.abs(dx)>Math.abs(dy)*1.1){dgs.m=true;try{dr.setPointerCapture(dgs.id)}catch{}dr.style.transition='none'}else{if(Math.abs(dy)>14)dgs=null;return}}
- dr.style.transform=`translateX(${Math.min(0,dx)}px)`});
-const dEnd=e=>{if(!dgs)return;const d=dgs;dgs=null;if(!d.m)return;supp=true;setTimeout(()=>supp=false,60);const v=d.dx/Math.max(1,(e.timeStamp||0)-d.t);drawer(!(d.dx<-60||v<-.5))};
+ if(!dgs.m){if(dx>12&&Math.abs(dx)>Math.abs(dy)*1.1){dgs.m=true;try{dr.setPointerCapture(dgs.id)}catch{}dr.style.transition='none'}else{if(Math.abs(dy)>14)dgs=null;return}}
+ dr.style.transform=`translateX(${Math.max(0,dx)}px)`});
+const dEnd=e=>{if(!dgs)return;const d=dgs;dgs=null;if(!d.m)return;supp=true;setTimeout(()=>supp=false,60);const v=d.dx/Math.max(1,(e.timeStamp||0)-d.t);drawer(!(d.dx>60||v>.5))};
 dr.addEventListener('pointerup',dEnd);dr.addEventListener('pointercancel',dEnd);
 /* کشیدن از هر نقطه‌ی لبه‌ی چپ صفحه (از جمله گوشه‌ی پایین‌چپ) منو را باز می‌کند */
 let eg2=null;
-addEventListener('pointerdown',e=>{if(dr.classList.contains('open')||e.clientX>30||e.clientY<innerHeight*.1||ed.contains(e.target)||(e.target.closest&&e.target.closest('.md,#ar')))return;eg2={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,on:false}},true);
+addEventListener('pointerdown',e=>{if(dr.classList.contains('open')||e.clientX<innerWidth-30||e.clientY<innerHeight*.1||ed.contains(e.target)||(e.target.closest&&e.target.closest('.md,#ar')))return;eg2={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,on:false}},true);
 addEventListener('pointermove',e=>{if(!eg2||e.pointerId!==eg2.id)return;const dx=e.clientX-eg2.x,dy=e.clientY-eg2.y;
- if(!eg2.on){if(dx>14&&dx>Math.abs(dy)*1.2){eg2.on=true;try{map.dragPan.disable()}catch{}dr.style.visibility='visible';dr.style.transition='none'}else{if(Math.abs(dy)>20||dx<-10)eg2=null;return}}
- eg2.dx=dx;dr.style.transform=`translateX(${Math.min(0,-(dr.offsetWidth+24)+dx*1.15)}px)`},true);
-const eg2End=()=>{if(!eg2)return;const g=eg2;eg2=null;if(g.on){try{map.dragPan.enable()}catch{}supp=true;setTimeout(()=>supp=false,60);drawer(g.dx>45)}};
+ if(!eg2.on){if(dx<-14&&-dx>Math.abs(dy)*1.2){eg2.on=true;try{map.dragPan.disable()}catch{}dr.style.visibility='visible';dr.style.transition='none'}else{if(Math.abs(dy)>20||dx>10)eg2=null;return}}
+ eg2.dx=dx;dr.style.transform=`translateX(${Math.max(0,(dr.offsetWidth+24)+dx*1.15)}px)`},true);
+const eg2End=()=>{if(!eg2)return;const g=eg2;eg2=null;if(g.on){try{map.dragPan.enable()}catch{}supp=true;setTimeout(()=>supp=false,60);drawer(-g.dx>45)}};
 addEventListener('pointerup',eg2End,true);addEventListener('pointercancel',eg2End,true);
 dr.addEventListener('click',e=>{if(supp){e.stopPropagation();e.preventDefault();return}if(e.target.closest('button')&&!e.target.closest('#aut'))setTimeout(()=>drawer(false),120)},true);
 $('#aut').onclick=()=>{autoHide=!autoHide;try{localStorage.setItem('ah',autoHide?'1':'0')}catch{}$('#aut span').textContent='تمام‌صفحه خودکار: '+(autoHide?'روشن':'خاموش');$('#aut').classList.toggle('on',autoHide);if(!autoHide){document.body.classList.remove('mv');if(prevSS){snap(prevSS);prevSS=null}}};

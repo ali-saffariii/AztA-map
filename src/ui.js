@@ -79,7 +79,8 @@ const sync = () => {
 new MutationObserver(sync).observe($('#hd'), { childList: true, subtree: true });
 new MutationObserver(() => {
   if (!$('#drawer').classList.contains('open')) return;
-  $('#uhs').innerHTML = chips(get('uhist'));
+  let h = []; try { h = window.AztaPrefs.Store(localStorage).get().hist.map((x) => x.b.n); } catch {}
+  $('#uhs').innerHTML = chips([...new Set([...h, ...get('uhist')])].slice(0, 8));
   $('#upl').innerHTML = chips([...get('usaved'), ...[...document.querySelectorAll('#sp-places b')].map((x) => x.textContent.trim())].slice(0, 8));
 }).observe($('#drawer'), { attributeFilter: ['class'] });
 sync();
@@ -110,3 +111,16 @@ const fit = () => {
 };
 new MutationObserver(fit).observe(document.body, { childList: true, subtree: true });
 fit();
+
+/* وقتی کیبورد باز است پنل دستیار بالای آن می‌ماند */
+const vv = window.visualViewport;
+if (vv) {
+  const kb = () => {
+    const h = Math.max(0, innerHeight - vv.height - vv.offsetTop), r = document.documentElement;
+    const open = h > 120;
+    r.classList.toggle('kb', open);
+    if (open) { r.style.setProperty('--kb', h + 8 + 'px'); r.style.setProperty('--vh', vv.height + 'px'); }
+    else { r.style.removeProperty('--kb'); r.style.removeProperty('--vh'); }
+  };
+  vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb);
+}
