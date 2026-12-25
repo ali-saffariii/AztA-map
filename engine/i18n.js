@@ -83,7 +83,7 @@
     'وضعیت خرابی لحظه‌ای در نسخه‌ی سازمانی از پنل ادمین متصل می‌شود.': 'Live outage status connects through the admin panel in the organisation edition.',
 
     /* نوار بالا و منو */
-    'کجا می‌روید؟': 'Where to?', 'پاک کردن': 'Clear', 'موقعیت من': 'My location', 'تنظیمات': 'Settings',
+    'کجا می‌ری؟': 'Where to?', 'پاک کردن': 'Clear', 'موقعیت من': 'My location', 'تنظیمات': 'Settings',
     'نمای دوربین': 'Camera view', 'از بالا': 'Top-down', 'سه‌بعدی': '3D', 'ایزومتریک': 'Isometric',
     'وسیله‌ی سفر': 'Travel mode', 'لایه‌های نقشه': 'Map layers', 'مترو': 'Metro', 'اتوبوس': 'Bus', 'مسیر کوه': 'Mountain trails',
     'فقط نقشه‌ی شهر (بدون لایه‌ها)': 'City map only (no layers)', 'نمای زمین سه‌بعدی': '3D terrain view', 'نمای شهر': 'City view', 'ورود به خیابان': 'Enter street',
@@ -92,7 +92,7 @@
     'شهر ایزومتریک (روز و شب)': 'Isometric city (day & night)', 'زمان در شهر ایزومتریک': 'Time in isometric city', 'خودکار (طبق ساعت)': 'Auto (by clock)', 'روز': 'Day',
     'کیفیت زمین سه‌بعدی': '3D terrain quality', 'کم (روان)': 'Low (smooth)', 'متوسط': 'Medium', 'زیاد (با ناهمواری)': 'High (with relief)',
     'سبک زمین سه‌بعدی': '3D terrain style', 'تصویری': 'Illustrated', 'واقعی': 'Realistic',
-    'موقعیت شما': 'Your location', 'برای نزدیک‌ترین ایستگاه و جهت شما.': 'Used for your nearest station and heading.', 'اجازه': 'Allow', 'بعداً': 'Later',
+    'موقعیت شما': 'Your location', 'برای مسیریابی، اجازه بده مکانت دیده بشه': 'Used for your nearest station and heading.', 'اجازه': 'Allow', 'بعداً': 'Later',
     'واقعیت افزوده': 'Augmented reality', 'بستن': 'Close', 'نقشه آفلاین تهران': 'Tehran offline map', 'ذخیره نقشه تهران': 'Save Tehran map',
     'نقشه آفلاین': 'Offline map', 'جهت شمال': 'North', 'دنبال کردن': 'Follow', 'دنبال: شمال بالا': 'Follow: north up', 'دنبال: جهت من': 'Follow: my heading',
     'تمام‌صفحه خودکار': 'Auto full screen', 'روشن': 'on', 'خاموش': 'off', 'فقط نقشه‌ی شهر': 'City map only',

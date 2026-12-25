@@ -1,5 +1,8 @@
 /* فونت اصلی برنامه: فقط یک وزن دارد، پس برای همه‌ی وزن‌ها همین استفاده می‌شود (بدون بولد ساختگی) */
-@font-face{font-family:"Gramophone";src:url("./fonts/GramophoneFaNum-Clean.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Gramophone";src:url("./fonts/YekanBakh-Regular.woff2") format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"Gramophone";src:url("./fonts/YekanBakh-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Gramophone";src:url("./fonts/YekanBakh-Bold.woff2") format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Gramophone";src:url("./fonts/YekanBakh-Black.woff2") format("woff2");font-weight:900;font-display:swap}
 :root{--font:"Gramophone",sans-serif}
 html,body,button,input,select,textarea,option{font-family:var(--font)}
 /* نوار اسکرول در همه‌جا پنهان است، اسکرول کار می‌کند */

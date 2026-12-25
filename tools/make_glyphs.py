@@ -10,7 +10,7 @@ from scipy.ndimage import distance_transform_edt as edt
 from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'src', 'fonts', 'GramophoneFaNum-Clean.woff2')
+SRC = os.path.join(ROOT, 'src', 'fonts', 'YekanBakh-Regular.woff2')
 OUT = os.path.join(ROOT, 'public', 'glyphs', 'Gramophone')
 NAME = 'Gramophone'
 SIZE, BUF, RADIUS, CUT, SS = 24, 3, 8.0, 0.25, 4      # SS: بزرگ‌نمایی برای دقت SDF

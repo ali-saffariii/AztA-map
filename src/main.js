@@ -5,6 +5,7 @@ import { initStations } from './i18n-ui.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import './modern.css';
+import './ui.css';
 import maplibregl from 'maplibre-gl';
 import rtlPlugin from './vendor/mapbox-gl-rtl-text.min.js?url';
 import '../engine/router.js';
@@ -25,6 +26,7 @@ AztaCity.load(AztaCity.cityUrl())
   .then((c) => { window.CITYD = c; initStations(); return import('./app.js'); })
   .then(() => import('./companion.js'))
   .then(() => import('./home-all-ui.js'))
+  .then(() => import('./ui.js'))
   .then(() => initAnalytics())
   .catch((e) => {
     console.error(e);
