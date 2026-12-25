@@ -139,3 +139,20 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){--low:calc(var(--u)*126);
 &.kb #ueye{display:none}
 }
 html:root:is(.th-light,.th-night,.th-nature):not(.hc){& #fb::placeholder{font-weight:800}& #drawer{min-height:calc(var(--u)*1150);box-sizing:border-box}}
+/* همه‌ی آیکون‌ها در کادر ۸۶ واحدی طرح: دقیقاً وسط */
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){
+& :is(.uc i,.uh button,.uh i,#asb,#gps,.ux,#asx .as-hd .ib,.mh .ib){display:grid!important;place-items:center;place-content:center;padding:0!important;line-height:0;overflow:hidden;box-sizing:border-box;width:calc(var(--u)*86)!important;height:calc(var(--u)*86)!important;min-width:0!important;min-height:0!important;border-radius:50%!important}
+& :is(.uc i,#udr .uh button,#udr .uh i,#asb,#gps,.ux,#asx .as-hd .ib,.mh .ib)>svg{display:block;width:100%!important;height:100%!important;margin:0!important}
+& .ustar{width:calc(var(--u)*86);height:calc(var(--u)*86);margin:0 calc(var(--u)*-19)}
+& #asx .as-hd>b svg{width:calc(var(--u)*86);height:calc(var(--u)*86);margin:0 calc(var(--u)*-17)}
+& #asx .as-in .ib:first-child{display:grid;place-items:center;width:calc(var(--u)*86);height:calc(var(--u)*86);margin:0 calc(var(--u)*-13)}
+& #sheet .modes svg{width:calc(var(--u)*86);height:calc(var(--u)*86);margin:calc(var(--u)*-18) 0}
+& .mh b svg{width:calc(var(--u)*76);height:calc(var(--u)*76)}
+/* هنگام تایپ، پنل دستیار کلاً می‌رود بالای صفحه */
+& #asx.typing .as-sh{top:calc(var(--vt,0px) + env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important;min-height:0;max-height:46vh;transform:none!important;z-index:99}
+}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){
+& #sheet .modes{display:flex;gap:0;padding-left:0;padding-right:0;overflow:visible}& #sheet .modes button{flex:1 1 0;min-width:0;padding:4px 0}
+& #sheet .rt2 .names>.nm{display:flex!important;align-items:center;justify-content:safe center;gap:2px;height:calc(var(--u)*128);min-height:0;padding:0 8px}
+& .nm svg{flex:none;width:calc(var(--u)*86);height:calc(var(--u)*86);margin:0 calc(var(--u)*-18);color:var(--hi)}
+}

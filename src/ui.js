@@ -124,3 +124,20 @@ if (vv) {
   };
   vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb);
 }
+
+/* آیکون‌های دکمه‌های بالا از خود طرح */
+const topIcons = () => ['asb', 'gps'].forEach((k) => { const b = $('#' + k); if (b && !b.querySelector('[data-u]')) b.innerHTML = ICON[k].replace('<svg', '<svg data-u="1"'); });
+new MutationObserver(topIcons).observe($('#top'), { childList: true, subtree: true });
+topIcons();
+
+/* تایپ در دستیار: پنل بالا می‌رود تا کیبورد رویش نیفتد */
+let tt;
+const typing = (on) => $('#asx')?.classList.toggle('typing', on);
+document.addEventListener('focusin', (e) => { if (e.target.matches('#asx .as-q')) { clearTimeout(tt); typing(true); } });
+document.addEventListener('focusout', (e) => { if (e.target.matches('#asx .as-q')) tt = setTimeout(() => typing(false), 300); });
+window.visualViewport?.addEventListener('scroll', () => document.documentElement.style.setProperty('--vt', window.visualViewport.offsetTop + 'px'));
+
+/* سنجاق کنار مبدأ و مقصد */
+const pins = () => document.querySelectorAll('#hd .rt2 .nm').forEach((b) => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ICON.pin); });
+new MutationObserver(pins).observe($('#hd'), { childList: true, subtree: true });
+pins();
