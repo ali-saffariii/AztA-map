@@ -1,7 +1,7 @@
 /* ظاهر جدید طبق طرح‌ها: روز، شب، کوه */
-html:root.th-light:not(.hc){--p:#e6c49a;--glass:rgba(224,176,122,.76);--card:#cf9e6e;--hi:#a96457;--onhi:#f9f0dd;--title:#a15c50;--tx:#8f4d43;--oncard:#f9f0dd;--on:#f9f0dd}
-html:root.th-night:not(.hc){--p:#4d5a82;--glass:rgba(83,97,138,.88);--card:#7482a7;--hi:#deab6c;--onhi:#3f4968;--title:#f9f0dd;--tx:#f9f0dd;--oncard:#f9f0dd;--on:#3f4968}
-html:root.th-nature:not(.hc){--p:#a7675a;--glass:rgba(165,98,87,.84);--card:#96574c;--hi:#deab6c;--onhi:#383a40;--title:#f9f0dd;--tx:#f9f0dd;--oncard:#f9f0dd;--on:#383a40}
+html:root.th-light:not(.hc){--p:#ddab70;--glass:rgba(221,171,112,.8);--card:#ce9e6e;--hi:#a86758;--onhi:#f9efdc;--title:#a86758;--tx:#a86758;--oncard:#f9efdc;--on:#f9efdc}
+html:root.th-night:not(.hc){--p:#516089;--glass:rgba(81,96,137,.8);--card:#7483a5;--hi:#ddab70;--onhi:#3e4b6c;--title:#f9efdc;--tx:#f9efdc;--oncard:#f9efdc;--on:#3e4b6c}
+html:root.th-nature:not(.hc){--p:#a86758;--glass:rgba(168,103,88,.8);--card:#96584d;--hi:#ddab70;--onhi:#383a41;--title:#f9efdc;--tx:#f9efdc;--oncard:#f9efdc;--on:#383a41}
 html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 --s1:var(--card);--s2:var(--card);--s3:var(--card);--f1:var(--card);--f2:var(--card);--mu:var(--tx);--ac:var(--hi);--ac2:var(--onhi);
 & .g{background:var(--glass)!important;border:0!important;box-shadow:none!important;border-radius:22px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:var(--tx)}
@@ -34,14 +34,14 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 & .ug{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px}
 & .uc{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--tx);font-size:10px;padding:0}
 & .uc i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--hi);color:var(--on)}
-& #udr svg{width:22px;height:22px}
+& #udr .uh svg{width:100%;height:100%}
 & .uh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 8px}
 & .uh b{flex:1;background:var(--card);color:var(--oncard);border-radius:99px;padding:12px;font-size:13px}
 & .uh :is(button,i){display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:var(--hi);color:var(--on)}
 & .ur{display:flex;gap:6px;overflow-x:auto}
 & .ur button{flex:none;border:0;border-radius:99px;background:var(--card);color:var(--oncard);padding:6px 12px;font-size:11px}
 & #ueye{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:44px;height:28px;padding:0;border:0;background:none;color:var(--hi);z-index:30}
-&.th-light #ueye{color:#414b69}&.th-night #ueye{color:#f9f0dd}&.th-nature #ueye{color:#383a40}
+&.th-light #ueye{color:#414b69}&.th-night #ueye{color:#f9efdc}&.th-nature #ueye{color:#383a41}
 & body:not(.usheet):not(.uopen) #sheet{display:none}
 & #sheet{margin-bottom:40px}
 & #top .dot.b{width:18px;height:18px;flex:none}
@@ -69,34 +69,16 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 & .tc-card :is(a,.tc-lk){color:var(--hi)}
 }
 html:root:is(.th-light,.th-night,.th-nature):not(.hc){& .rt2 .names{flex-direction:row}& #sheet{margin-bottom:0;padding-bottom:44px}}
-
-/* ---- مقادیر دقیق طرح (SVG عرض ۸۸۳ → گوشی ۳۹۰) ---- */
-html:root.th-night:not(.hc){--p:#516089;--glass:rgba(81,96,137,.8);--card:#7483a5;--hi:#ddab70;--onhi:#3e4b6c;--title:#f9efdc;--tx:#f9efdc;--oncard:#f9efdc;--on:#3e4b6c}
-html:root.th-light:not(.hc){--p:#ddab70;--glass:rgba(221,171,112,.8);--card:#ce9e6e;--hi:#a86758;--onhi:#f9efdc;--title:#a86758;--tx:#a86758;--oncard:#f9efdc;--on:#f9efdc}
-html:root.th-nature:not(.hc){--p:#a86758;--glass:rgba(168,103,88,.8);--card:#96584d;--hi:#ddab70;--onhi:#383a40;--title:#f9efdc;--tx:#f9efdc;--oncard:#f9efdc;--on:#383a40}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){--dk:#383a41;& .uc.sel i{background:var(--dk);color:var(--hi)}& .uc.sel i [fill="var(--hi)"]{fill:var(--dk)}& .uc i svg,& .ux svg{width:100%;height:100%}& .modes svg{width:26px;height:26px}}
+html:root.th-night:not(.hc){--dk:#3e4b6c}html:root.th-light:not(.hc){--dk:#f9efdc}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){& #sheet{bottom:calc(env(safe-area-inset-bottom,0px) + 44px)!important;padding-bottom:8px;border-radius:22px}& .rt2{display:block}& .rt2 .names{width:100%}& .rt2 .names>*{flex:1 1 0!important;width:auto}& #sheet #sc{padding-bottom:44px}& #sheet .modes{margin-bottom:36px}}
 html:root:is(.th-light,.th-night,.th-nature):not(.hc){
---rad:19px;
-/* همه‌ی کادرها یک شیشه‌ی واحد */
-& body :is(#top .fld,#sheet,#drawer,#sug,#perm .g,#setg,.md>.g,.as-sh,#pmore,#toast){background:var(--glass)!important;-webkit-backdrop-filter:blur(14px) saturate(1.5)!important;backdrop-filter:blur(14px) saturate(1.5)!important;border:0!important;box-shadow:none!important;border-radius:19px!important}
-& body #top{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;left:10px;right:10px;width:auto;padding:0!important}
-& body #top .fld{height:56px;min-height:56px;padding-inline:14px 8px}
-& body #top .fld input{background:none!important;font-weight:800}
-& body :is(#top>#qk,#pbar) button{background:var(--glass)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;height:28px;min-height:28px;padding:0 13px!important;font-size:12px!important;border-radius:99px!important}
-& body #pbar button.on{background:var(--hi)!important;color:var(--onhi)!important}
-/* نوارهای افقی: روان و بدون گیر */
-& body :is(#pbar,#top>#qk,.ur,.as-ex,.tc-chips,.ex-tabs){display:flex;flex-wrap:nowrap;overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
-& body :is(#pbar,#top>#qk,.ur,.as-ex,.tc-chips,.ex-tabs)>*{flex:none}
-/* نوارهای عمودی */
-& body :is(#sc,#drawer,.as-bd){overflow-y:auto;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-& body #sheet{left:10px;right:10px;width:auto}
-& body #sheet #sc{background:none!important}
-& body #drawer{width:272px;padding-block:10px}
-& body .ua{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-& body .ua .uc{min-width:0;font-size:9.5px;text-align:center}
-& body .ua .uc i{width:40px;height:40px}
-& body .rt2 .nm{height:56px;border-radius:19px!important;font-size:13px;font-weight:700}
-& body #perm .btn{height:38px;min-height:38px;padding:0 8px;font-size:13px;white-space:nowrap}
+& #sheet #stbtn{display:none}
+& .ud{font-size:13px;line-height:1.4;margin:10px 0;color:var(--tx)}& .ud p{margin:2px 0}
+& #umate{position:fixed;z-index:60;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 140px);bottom:calc(env(safe-area-inset-bottom,0px) + 44px);display:flex;flex-direction:column;gap:12px;padding:14px;direction:rtl}
+& .mh{display:flex;justify-content:space-between;align-items:center;color:var(--title);font-weight:900}& .mh b svg{width:28px;height:28px;vertical-align:middle;color:var(--hi)}& .mh .ib svg{width:100%}
+& .mt{display:flex;gap:8px}& .mt button{flex:1;padding:6px;font-size:11px}
+& .ml{overflow-y:auto;display:flex;flex-direction:column;gap:10px}& .tc-card{padding:12px;font-size:12px}& .tc-card footer{display:flex;justify-content:space-between;gap:8px}
+& .uc span,& .modes button span{color:var(--title);font-weight:700}
 }
-/* هنگام جابه‌جا کردن نقشه، محو خاموش تا لگ ندهد */
-html.az-moving:root:is(.th-light,.th-night,.th-nature):not(.hc) body :is(#top .fld,#sheet,#drawer,#pbar button){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html:root:is(.th-light,.th-night,.th-nature):not(.hc){& body.uopen #ueye{display:none}& body .uh b{font-size:12px;white-space:nowrap;padding:12px 6px}}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){& .mh b{display:flex;align-items:center;gap:8px}}
