@@ -4,7 +4,7 @@ html:root.th-night:not(.hc){--p:#516089;--glass:rgba(81,96,137,.8);--card:#7483a
 html:root.th-nature:not(.hc){--p:#a86758;--glass:rgba(168,103,88,.8);--card:#96584d;--hi:#ddab70;--onhi:#383a41;--title:#f9efdc;--tx:#f9efdc;--oncard:#f9efdc;--on:#383a41}
 html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 --s1:var(--card);--s2:var(--card);--s3:var(--card);--f1:var(--card);--f2:var(--card);--mu:var(--tx);--ac:var(--hi);--ac2:var(--onhi);
-& .g{background:var(--glass)!important;border:0!important;box-shadow:none!important;border-radius:22px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:var(--tx)}
+& .g{background:var(--glass)!important;border:0!important;box-shadow:none!important;border-radius:22px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--tx)}
 & #sheet{left:8px;right:8px;width:auto}
 & #top .fld{background:transparent;border:0;box-shadow:none;min-height:60px}
 & #fb{color:var(--title);font-weight:800;font-size:17px}
@@ -156,3 +156,19 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 & #sheet .rt2 .names>.nm{display:flex!important;align-items:center;justify-content:safe center;gap:2px;height:calc(var(--u)*128);min-height:0;padding:0 8px}
 & .nm svg{flex:none;width:calc(var(--u)*86);height:calc(var(--u)*86);margin:0 calc(var(--u)*-18);color:var(--hi)}
 }
+
+/* مثبت داخل کادر، مثل طرح */
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){
+& .ug+.uh{position:relative;gap:0}& .ug+.uh b{padding-left:calc(var(--u)*100)}
+& #udr .ug+.uh button{position:absolute;left:calc(var(--u)*13);top:0;background:none!important;color:var(--hi)!important}
+/* هیچ متنی بزرگ‌تر از «کجا می‌ری» نباشد */
+& :is(#sheet,#umate,#perm,.md) :is(b,strong,h2,h3,h4,p,span,button,small,li,a,label,div){font-size:calc(var(--u)*26)!important}
+& :is(#sheet,#umate,#perm,.md) :is(h2,h3,.ttl b,.homeh b,.mh b){font-size:calc(var(--u)*30)!important}
+& #asx :is(.as-log,.as-log *){font-size:calc(var(--u)*26)!important}
+& #asx .as-q{transform:scale(.8);transform-origin:right center;width:125%;margin-left:-25%}
+/* تایپ: وسط صفحه، زیر کادر «کجا می‌ری» */
+& #asx.typing .as-sh{top:calc(var(--vt,0px) + max(var(--u)*370,env(safe-area-inset-top,0px) + 150px))!important;max-height:34vh;padding-top:calc(var(--u)*30)!important;padding-bottom:calc(var(--u)*30)!important}
+& #asx.typing .as-in{margin-top:calc(var(--u)*20)}
+}
+body.en :is(#asx .as-hd,#umate){direction:ltr}body.en #asx .as-q{transform-origin:left center;margin:0 -25% 0 0}
+body.en #top #fb{transform-origin:left center;margin:0 -25% 0 0!important}
