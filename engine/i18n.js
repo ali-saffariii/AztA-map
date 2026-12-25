@@ -16,6 +16,19 @@
 
   /* عبارت‌ها (کلید فارسی ← انگلیسی). کلیدها هنگام بارگذاری نرمال می‌شوند (نیم‌فاصله حذف). */
   var PH = {
+    'رستوران': 'Restaurant',
+    'کافه': 'Café',
+    'سوپرمارکت': 'Supermarket',
+    'داروخانه': 'Pharmacy',
+    'پمپ بنزین': 'Gas station',
+    'دندان پزشکی': 'Dentist',
+    'سرویس بهداشتی': 'Restroom',
+    'فعلا نه': 'Not now',
+    'اجازه دسترسی': 'Allow access',
+    'کجا می‌ری؟': 'Where to?',
+    'برای مسیریابی، اجازه بده مکانت دیده بشه': 'Allow location to get directions',
+    'خانه': 'Home',
+    'محل کار': 'Work',
     'املای دیگری را امتحان کنید یا نام ایستگاه یا میدان نزدیک را بنویسید.': 'Try another spelling, or type a nearby station or square.',
     'موقعیت مکانی مجاز نیست؛ مبدأ را با جست‌وجوی ایستگاه انتخاب کنید': 'Location is not allowed; choose your origin by searching for a station.',
     'اینترنت وصل شد': 'Back online',
