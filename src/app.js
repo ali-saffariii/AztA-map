@@ -223,7 +223,7 @@ function mmDraw(fit){const rt=map.getSource('rt'),rw=map.getSource('rtw');if(!rt
  const A=[],W=[];let bb=null;
  r.legs.forEach(l=>{const co=l.coords;if(!co||co.length<2)return;co.forEach(c=>{bb=bb?bb.extend(c):new maplibregl.LngLatBounds(c,c)});
   const f={type:'Feature',properties:{c:mmColor(l)},geometry:{type:'LineString',coordinates:co}};(l.type==='walk'?W:A).push(f)});
- rt.setData(FC(A));rw.setData(FC(W));map.getLayer('ppl')&&map.setLayoutProperty('ppl','visibility',W.length?'none':'visible');
+ azHook(rt,rw);rt.setData(FC(A));rw.setData(FC(W));map.getLayer('ppl')&&map.setLayoutProperty('ppl','visibility',W.length?'none':'visible');
  if(fit&&bb)map.fitBounds(bb,{padding:{top:110,left:40,right:40,bottom:snaps().peek+30},maxZoom:15,duration:900})}
 function mmHtml(){
  const top=`<div class="rt2"><div class="pts" aria-hidden="true"><i class="dot"></i><i class="ln"></i><i class="dot b"></i></div><div class="names"><button class="nm" id="eo" aria-label="مبدأ">${esc(lab(O,OP))}</button><button class="nm" id="ed" aria-label="مقصد">${esc(lab(D,DP))}</button></div><button class="ib" id="sw2" aria-label="جابه‌جایی مبدأ و مقصد">${Ic(IC.swp,18)}</button></div>${mmChips()}`;
@@ -560,7 +560,7 @@ const SKY={light:['#F8F0DF','#F8F0DF'],night:['#2C3656','#414B69'],vintage:['#D8
 function skyFx(k){if(k==='iso'&&window.AztaIso){AztaIso.setSky(map,isoLast||'day',CITYD.center[1],CITYD.center[0]);return}const c=(k==='earth'&&TH.earth.il)?['#EFDDB0','#F8F1DC']:(SKY[k]||SKY.night);try{map.setSky({'sky-color':c[0],'horizon-color':c[1],'fog-color':c[1],'sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':k==='earth'?.18:.3})}catch{}
  try{map.setLight(k==='earth'?{anchor:'viewport',color:'#fff',intensity:.42,position:[1.3,210,45]}:{anchor:'viewport',color:'#fff',intensity:.5,position:[1.15,210,30]})}catch{}}
 /* حالت «زمین سه‌بعدی»: هیچ لایه‌ی مسیریابی نمایش داده نمی‌شود؛ فقط شهر و زمین */
-const EH=['rl','rt','rdot','rwl','pnl','ppl','ppp','mtc','mtl','mtp','mm','mc','sc','hit','brc','brl','brs','bus','exl','exs','ac'];let ehS=null;
+const EH=['azdots','rl','rt','rdot','rwl','pnl','ppl','ppp','mtc','mtl','mtp','mm','mc','sc','hit','brc','brl','brs','bus','exl','exs','ac'];let ehS=null;
 function earthHide(on){if(on){if(!ehS){ehS={};EH.forEach(i=>{if(map.getLayer(i))ehS[i]=map.getLayoutProperty(i,'visibility')||'visible'})}EH.forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility','none'))}else if(ehS){Object.keys(ehS).forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',ehS[i]));ehS=null}}
 let Q3=LITE?'low':'mid';try{Q3=localStorage.getItem('q3')||Q3}catch{}if(!['low','mid','high'].includes(Q3))Q3='mid';
 const PR0=Math.min(devicePixelRatio||1,2);
@@ -740,3 +740,29 @@ import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');impo
 map.on('movestart',e=>{if(e.originalEvent)document.documentElement.classList.add('az-moving')});
 map.on('moveend',()=>document.documentElement.classList.remove('az-moving'));
 
+
+/* مسیر: نقطه‌های گرد و یکنواخت برای پیاده (مثل گوگل مپ)، خط بدون حاشیه برای بقیه */
+let azW=[],azA=null,azRtSet=null,azHooked=null;
+const azLum=(h)=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return .5;const n=parseInt(m[1],16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const azLight=()=>document.documentElement.classList.contains('th-light');
+function azHook(rt,rw){if(azHooked===rw)return;azHooked=rw;const sw=rw.setData.bind(rw);azRtSet=rt.setData.bind(rt);
+ rw.setData=(d)=>{azW=(d&&d.features)||[];sw(d);azDots()};
+ rt.setData=(d)=>{azA=d;azPaint()}}
+/* رنگ‌های خیلی روشن روی نقشه‌ی روشن (و خیلی تیره روی نقشه‌ی تیره) عوض می‌شوند */
+function azPaint(){if(!azRtSet||!azA)return;const L=azLight();
+ azRtSet({...azA,features:(azA.features||[]).map(f=>{const l=azLum(f.properties&&f.properties.c);return(L?l>.8:l<.2)?{...f,properties:{...f.properties,c:L?'#1f5fe0':'#8fc0ff'}}:f})})}
+function azDots(){
+ if(!map.getSource('azd')){if(!map.getLayer('rl'))return;map.addSource('azd',{type:'geojson',data:FC([])});
+  map.addLayer({id:'azdots',type:'circle',source:'azd',paint:{'circle-radius':4.2,'circle-pitch-alignment':'map'}},map.getLayer('mc')?'mc':undefined)}
+ for(const l of map.getStyle().layers)if(l.source==='rt'&&l.type==='line'&&l.id!=='rl')map.setPaintProperty(l.id,'line-opacity',0);
+ map.getLayer('rwl')&&map.setPaintProperty('rwl','line-opacity',0);
+ map.setPaintProperty('azdots','circle-color',azLight()?'#1f5fe0':'#9cc8ff');
+ const STEP=13,out=[],grid=new Set();
+ const put=(x,y)=>{const gx=Math.round(x/8),gy=Math.round(y/8);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(grid.has((gx+i)+','+(gy+j)))return;
+  grid.add(gx+','+gy);const q=map.unproject([x,y]);out.push({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[q.lng,q.lat]}})};
+ for(const f of azW){const c=f.geometry&&f.geometry.type==='LineString'?f.geometry.coordinates:null;if(!c)continue;let a=map.project(c[0]),left=0;
+  for(let i=1;i<c.length&&out.length<1500;i++){const b=map.project(c[i]),d=Math.hypot(b.x-a.x,b.y-a.y);let t=left;
+   for(;t<=d;t+=STEP){const k=d?t/d:0;put(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k)}left=t-d;a=b}}
+ map.getSource('azd').setData(FC(out))}
+map.on('zoomend',()=>azHooked&&azDots());map.on('pitchend',()=>azHooked&&azDots());
+new MutationObserver(()=>{if(azHooked){azPaint();azDots()}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});

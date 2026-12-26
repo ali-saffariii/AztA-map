@@ -189,3 +189,15 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 & body.uroute #sheet :is(#tc-slot,.acts #go,.acts #shr){display:none!important}
 & body.uroute:not(.uinfo) #sheet :is(.sum,.seq,.acc,.alts,.acts,#sc){display:none!important}
 }
+
+/* ---- وسیله‌ی انتخاب‌شده در تم روز: فقط رنگ سرمه‌ای، بدون پس‌زمینه ---- */
+html:root.th-light:not(.hc) body #sheet .modes button.on{background:none!important;color:#3e4b6c!important}
+html:root.th-light:not(.hc) body #sheet .modes button.on :is(span,svg){color:#3e4b6c!important}
+/* ---- آیکون هدفون در «همراه سفر» ---- */
+html body .tc-card b{display:flex;align-items:flex-start;gap:8px}
+html body .tc-card b svg{width:20px;height:20px;flex:none;color:var(--hi)}
+html body .tc-card footer a svg{width:12px;height:12px;vertical-align:-1px;margin-inline-start:5px}
+html body .tc-card footer a{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+html body .tc-card footer a svg{margin:0}
+/* وقتی «همراه سفر» باز است، کارت مسیر از پشت آن دیده نشود */
+html body:has(#umate) #sheet{visibility:hidden}

@@ -60,7 +60,7 @@ async function mate(cat = 'all') {
     items.map((x) => {
       const p = cd.platforms.find((q) => q.id === x.platform);
       const url = x.url || p?.searchUrl?.replace('{q}', encodeURIComponent(x.title)) || p?.home || '';
-      return `<article class="tc-card"><b>🎧 ${esc(x.title)}${x.author ? ' – ' + esc(x.author) : ''}</b><p>${esc(x.desc)}</p><footer><span>${x.minutes ? Number(x.minutes).toLocaleString('fa-IR') + ' دقیقه' : ''}</span>${/^https:/.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">جست‌وجو در ${esc(p?.name)} ✚</a>` : ''}</footer></article>`;
+      return `<article class="tc-card"><b>${svg('head')}<span>${esc(x.title)}${x.author ? ' – ' + esc(x.author) : ''}</span></b><p>${esc(x.desc)}</p><footer><span>${x.minutes ? Number(x.minutes).toLocaleString('fa-IR') + ' دقیقه' : ''}</span>${/^https:/.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">جست‌وجو در ${esc(p?.name)}${svg('plus')}</a>` : ''}</footer></article>`;
     }).join('') + '</div>';
   m.querySelectorAll('[data-c]').forEach((c) => { c.onclick = () => mate(c.dataset.c); });
 }
