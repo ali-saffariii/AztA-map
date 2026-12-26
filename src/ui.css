@@ -172,3 +172,20 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 }
 body.en :is(#asx .as-hd,#umate){direction:ltr}body.en #asx .as-q{transform-origin:left center;margin:0 -25% 0 0}
 body.en #top #fb{transform-origin:left center;margin:0 -25% 0 0!important}
+
+/* ---- کارت مسیر طبق new-02: بدون دکمه‌ی تکراری؛ جزئیات فقط با «اطلاعات» ---- */
+html:root:is(.th-light,.th-night,.th-nature):not(.hc){
+& body #asb{opacity:1!important}
+& body #top .fld input{min-width:0!important;flex:1 1 0;text-overflow:ellipsis;overflow:hidden}
+& body.uroute #sheet{border-radius:19px!important;max-height:62vh!important}
+& body.uroute #sheet .rt2{display:grid!important;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:6px}
+& body.uroute #sheet .rt2 .names{display:contents!important}
+& body.uroute #sheet #eo{grid-area:1/1}
+& body.uroute #sheet #sw2{grid-area:1/2;width:30px!important;height:30px!important;min-width:0!important;padding:0!important;background:none!important;color:var(--hi)!important}
+& body.uroute #sheet #ed{grid-area:1/3}
+& body.uroute #sheet .nm>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+& body.uroute #sheet .modes [data-pm=combined]{order:1}& body.uroute #sheet .modes [data-pm=walk]{order:2}& body.uroute #sheet .modes [data-pm=bike]{order:3}& body.uroute #sheet .modes [data-pm=metro]{order:4}& body.uroute #sheet .modes [data-pm=brt]{order:5}& body.uroute #sheet .modes [data-pm=bus]{order:6}& body.uroute #sheet .modes [data-pm=car]{order:7}
+/* تکراری‌ها: ردیف دوم «شروع/انتشار» و کادر دوم همراه سفر */
+& body.uroute #sheet :is(#tc-slot,.acts #go,.acts #shr){display:none!important}
+& body.uroute:not(.uinfo) #sheet :is(.sum,.seq,.acc,.alts,.acts,#sc){display:none!important}
+}

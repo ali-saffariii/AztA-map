@@ -23,7 +23,7 @@ document.addEventListener('click', (e) => {
   if (q) { const f = $('#fb'); f.value = q; f.focus(); f.dispatchEvent(new Event('input', { bubbles: true })); return; }
   if (a === '@lang') { try { localStorage.setItem('lang', document.documentElement.lang === 'en' ? 'fa' : 'en'); } catch {} location.reload(); }
   else if (a === '@places') { $('#gear').click(); $('#stabs [data-p=places]').click(); }
-  else if (a === '@info') $('#sc').scrollBy({ top: 250, behavior: 'smooth' });
+  else if (a === '@info') document.body.classList.toggle('uinfo');
   else if (a === '@tc') mate();
   else if (a === '@go') ($('#go') || $('#eo'))?.click();
   else if (a === '@share') {
@@ -74,6 +74,12 @@ const sync = () => {
     route.before(d);
     const to = route.querySelector('#ed')?.textContent.trim();
     if (to) try { localStorage.setItem('uhist', JSON.stringify([to, ...get('uhist').filter((x) => x !== to)].slice(0, 6))); } catch {}
+  }
+  document.body.classList.toggle('uroute', !!route);
+  if (!route) document.body.classList.remove('uinfo');
+  for (const nm of route ? route.querySelectorAll('.nm') : []) {
+    const t = [...nm.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    if (t) { const s = document.createElement('span'); s.textContent = t.textContent.trim().replace(/^نقطه‌ی انتخابی · /, ''); t.replaceWith(s); }
   }
   if (st && !hd.querySelector('.ud')) details(st);
   if (st && !hd.querySelector('.ux')) st.insertAdjacentHTML('beforeend', `<button type="button" class="ux ib" data-a="#clr" aria-label="بستن">${svg('close')}</button>`);
