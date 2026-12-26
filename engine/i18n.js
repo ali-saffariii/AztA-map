@@ -316,6 +316,7 @@
     [/^پس از ([\d.,]+) (متر|کیلومتر) (به راست|به چپ) بپیچید$/, function (m) { return 'In ' + m[1] + (m[2] === 'متر' ? ' m' : ' km') + ', turn ' + (m[3] === 'به راست' ? 'right' : 'left'); }],
     [/^(مبدأ|مقصد): (.+)$/, function (m) { return (m[1] === 'مبدأ' ? 'Origin: ' : 'Destination: ') + m[2]; }],
     [/^نقطهی انتخابی · نزدیک (.+)$/, function (m) { return 'Selected point · near ' + m[1]; }],
+    [/^نزدیک (.+)$/, function (m) { return 'Near ' + m[1]; }],
     [/^(?:از )?(?:موقعیت شما|خانه): (.+)$/, null],
     [/^به سمت (.+)$/, function (m) { return 'Towards ' + m[1]; }],
     [/^خط (\d+)$/, function (m) { return 'Line ' + m[1]; }],

@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => document.body.classList.togg
 if (EN) {
   /* فونت رابط (Gramophone) رقم لاتین را با شکل فارسی نشان می‌دهد؛ برای انگلیسی فونت سیستم */
   const st = document.createElement('style');
-  st.textContent = 'html[lang=en]{--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}html[lang=en] body{line-height:1.5}html[lang=en] .ex-ds,html[lang=en] .ex-mt,html[lang=en] .ex-note{line-height:1.6}html[lang=en] .acc,html[lang=en] .ds{line-height:1.5}';
+  st.textContent = 'html[lang=en]{--font:"Quicksand","Gramophone",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}html[lang=en] body{line-height:1.5}html[lang=en] .ex-ds,html[lang=en] .ex-mt,html[lang=en] .ex-note{line-height:1.6}html[lang=en] .acc,html[lang=en] .ds{line-height:1.5}';
   document.head.appendChild(st);
 }
 if (document.body) document.body.classList.toggle('en', EN);

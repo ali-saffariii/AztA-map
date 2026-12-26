@@ -33,10 +33,15 @@ def main():
     tmp = os.path.join('/tmp', 'gram.ttf'); open(tmp, 'wb').write(buf.getvalue())
     big = ImageFont.truetype(tmp, SIZE * SS, layout_engine=ImageFont.Layout.BASIC)
     cmap = f.getBestCmap(); os.makedirs(OUT, exist_ok=True)
+    # حروف لاتین از Quicksand
+    q = TTFont(os.path.join(ROOT, 'src', 'fonts', 'Quicksand-Medium.woff2')); q.flavor = None; qtmp = os.path.join('/tmp', 'quick.ttf'); q.save(qtmp)
+    qbig = ImageFont.truetype(qtmp, SIZE * SS, layout_engine=ImageFont.Layout.BASIC); qmap = q.getBestCmap(); base_font = big
     for lo, hi in RANGES:
         glyphs = b''; n = 0
         for cp in range(lo, hi + 1):
-            if cp not in cmap: continue
+            latin = cp < 0x250 and chr(cp).isalpha() and cp in qmap
+            if cp not in cmap and not latin: continue
+            big = qbig if latin else base_font
             adv = round(big.getlength(chr(cp)) / SS)
             bb = big.getbbox(chr(cp), anchor='ls')
             body = fld(1, 0, varint(cp))

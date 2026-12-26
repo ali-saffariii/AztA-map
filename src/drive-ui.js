@@ -1,4 +1,4 @@
-/* کارت راهبری ماشین (خط زمانی عمودی، پیچ بعدی، سرعت، زمان باقی‌مانده) + مسیر فیروزه‌ای درخشان و پیکان سفید.
+/* کارت راهبری ماشین (پیچ بعدی، زمان و مسافت باقی‌مانده، سرعت؛ با رنگ‌های تم اپ) + مسیر فیروزه‌ای درخشان و پیکان سفید.
  * منطق در engine/drive.js است. نام خیابان از کاشی‌های برداری نقشه خوانده می‌شود و اگر پیدا نشد نمایش داده نمی‌شود. */
 import '../engine/drive.js';
 const D = window.AztaDrive, A = () => window.AztaApp, nf = (n) => Number(n).toLocaleString('fa-IR');
@@ -9,10 +9,10 @@ document.body.append(card);
 let compact = false; try { compact = localStorage.getItem('dvc') === '1'; } catch {}
 const ARW = {
   left: 'M9 14 4 9l5-5M4 9h10a6 6 0 016 6v5', right: 'M15 14l5-5-5-5M20 9H10a6 6 0 00-6 6v5',
-  slightleft: 'M12 20V8M7 11l5-5-3-.5M12 8l-4-4', slightright: 'M12 20V8M17 11l-5-5 3-.5M12 8l4-4',
+  slightleft: 'M15 20v-7L7 5M7 12V5h7', slightright: 'M9 20v-7l8-8M10 5h7v7',
   straight: 'M12 20V4M6 10l6-6 6 6', uturn: 'M17 20V9a5 5 0 00-10 0v4M4 10l3 3 3-3', flag: 'M6 21V4M6 4h11l-2 4 2 4H6'
 };
-const icon = (k, s = 30) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ARW[k] || ARW.straight}"/></svg>`;
+const icon = (k, s = 30) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ARW[k] || ARW.straight}"/></svg>`;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dtxt = (m) => (m < 1000 ? nf(Math.max(10, Math.round(m / 10) * 10)) + ' متر' : nf(Math.round(m / 100) / 10) + ' کیلومتر');
 let curR = null, line = null, tMin = 0, marker = null, styled = false, nameKey = '', nameVal = '';
@@ -48,22 +48,17 @@ function update() {
   if (an && live && an.off > 80) { an = D.analyze(line, null, tMin); live = false; }
   if (!an) return hide();
   carStyle(true); arrow(live ? [me.lo, me.la] : an.pos, live && me.hdg != null && me.spd > 1.5 ? me.hdg : an.heading);
-  const S = a.st(), [, Di] = a.od(), dest = Di != null && S[Di] ? S[Di][0] : 'مقصد', nx = an.next;
+  const nx = an.next;
   let key = 'straight', head, sub = '';
   if (an.arrived) { key = 'flag'; head = 'به مقصد رسیدید'; }
   else if (nx) { key = nx.kind === 'uturn' ? 'uturn' : nx.kind === 'slight' ? 'slight' + nx.side : nx.side;
     const verb = nx.kind === 'uturn' ? 'دور بزنید' : (nx.kind === 'slight' ? 'کمی ' : '') + (nx.side === 'left' ? 'به چپ' : 'به راست') + (nx.kind === 'uturn' ? '' : ' بپیچید');
     head = (nx.dist < 40 ? 'اکنون ' : 'در ' + dtxt(nx.dist) + ' ') + verb; sub = streetAt(nx.at); }
-  else { head = 'مستقیم بروید'; sub = dtxt(an.left) + ' تا مقصد'; }
+  else { head = 'مستقیم بروید'; }
   const kmh = live && me.spd != null ? Math.round(me.spd * 3.6) : null;
   card.classList.toggle('cmp', compact);
-  card.innerHTML = `<div class="dv-head"><span>${live ? 'راهبری' : 'پیش‌نمایش مسیر'}</span><button type="button" class="dv-t" aria-label="${compact ? 'بزرگ‌کردن کارت' : 'کوچک‌کردن کارت'}">${compact ? '⌄' : '⌃'}</button></div>
-  <div class="dv-body"><div class="dv-tl">
-   <div class="dv-n dest"><i class="ring"></i><div><b>${esc(dest)}</b><small>مقصد · ${dtxt(an.left)}</small></div></div>
-   <div class="dv-n turn on"><i class="ring"></i><div class="dv-turn">${icon(key)}<div><b>${esc(head)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div></div>
-   <div class="dv-n spd"><i class="dot"></i><div><b>${kmh == null ? '—' : nf(kmh)}</b> <small style="display:inline">کیلومتر بر ساعت</small></div></div>
-   <div class="dv-n fade"><i class="ring"></i></div><div class="dv-n fade"><i class="ring"></i></div></div>
-  <div class="dv-eta"><b>${an.minLeft == null ? '—' : nf(an.minLeft)}</b><span>دقیقه</span></div></div>`;
+  card.innerHTML = `<div class="dv-main"><i class="dv-ic">${icon(key, 26)}</i><div class="dv-tx"><b>${esc(head)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><button type="button" class="dv-t" aria-label="${compact ? 'بزرگ‌کردن کارت' : 'کوچک‌کردن کارت'}">${compact ? '⌄' : '⌃'}</button></div>
+  <div class="dv-stats"><div><b>${an.minLeft == null ? '—' : nf(an.minLeft)}</b><span>دقیقه</span></div><div><b>${dtxt(an.left)}</b><span>تا مقصد</span></div><div><b>${kmh == null ? '—' : nf(kmh)}</b><span>${window.AztaLang && window.AztaLang.isEn() ? 'km/h' : 'کیلومتر بر ساعت'}</span></div></div>${live ? '' : '<small class="dv-pre">پیش‌نمایش مسیر</small>'}`;
   card.hidden = false;
   card.querySelector('.dv-t').onclick = () => { compact = !compact; try { localStorage.setItem('dvc', compact ? '1' : '0'); } catch {} update(); };
 }

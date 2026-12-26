@@ -3,7 +3,13 @@
 @font-face{font-family:"Gramophone";src:url("./fonts/YekanBakh-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Gramophone";src:url("./fonts/YekanBakh-Bold.woff2") format("woff2");font-weight:700 800;font-display:swap}
 @font-face{font-family:"Gramophone";src:url("./fonts/YekanBakh-Black.woff2") format("woff2");font-weight:900;font-display:swap}
-:root{--font:"Gramophone",sans-serif}
+@font-face{font-family:"AztaLatin";src:url("./fonts/Quicksand-Light.woff2") format("woff2");font-weight:100 350;font-display:swap;unicode-range:U+0041-005A,U+0061-007A,U+00C0-024F}
+@font-face{font-family:"AztaLatin";src:url("./fonts/Quicksand-Medium.woff2") format("woff2");font-weight:351 600;font-display:swap;unicode-range:U+0041-005A,U+0061-007A,U+00C0-024F}
+@font-face{font-family:"AztaLatin";src:url("./fonts/Quicksand-Bold.woff2") format("woff2");font-weight:601 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A,U+00C0-024F}
+@font-face{font-family:"Quicksand";src:url("./fonts/Quicksand-Light.woff2") format("woff2");font-weight:100 350;font-display:swap}
+@font-face{font-family:"Quicksand";src:url("./fonts/Quicksand-Medium.woff2") format("woff2");font-weight:351 600;font-display:swap}
+@font-face{font-family:"Quicksand";src:url("./fonts/Quicksand-Bold.woff2") format("woff2");font-weight:601 900;font-display:swap}
+:root{--font:"AztaLatin","Gramophone",sans-serif}
 html,body,button,input,select,textarea,option{font-family:var(--font)}
 /* نوار اسکرول در همه‌جا پنهان است، اسکرول کار می‌کند */
 *{scrollbar-width:none;-ms-overflow-style:none}
@@ -159,7 +165,7 @@ button:active{transform:scale(.97)}
 :root{--pinO:#F5EFE1;--pinD:#CBAE82;--meC:#CBAE82}
 html.th-night:not(.hc){--bg:#414B69;--p:#383A40;--s1:#383A40;--s2:#4B4C50;--s3:#4B4C50;--tx:#F8F0DF;--mu:#CEC8BC;--ac:#D6AE79;--ac2:#383A40;--pinO:#F8F0DF;--pinD:#D6AE79;--meC:#D6AE79;--bd:transparent;--bd2:transparent;--f1:#4B4C50;--f2:#4B4C50}
 html.th-light:not(.hc){--bg:#F8F0DF;--p:#F8F0DF;--s1:#F8F0DF;--s2:#E5DECF;--s3:#E5DECF;--tx:#383A40;--mu:#626263;--ac:#A06A5B;--ac2:#F8F0DF;--pinO:#383A40;--pinD:#A06A5B;--meC:#414B69;--bd:transparent;--bd2:transparent;--f1:#E5DECF;--f2:#E5DECF}
-html.th-nature:not(.hc){--bg:#A06A5B;--p:#383A40;--s1:#383A40;--s2:#4B4C50;--s3:#4B4C50;--tx:#F8F0DF;--mu:#CEC8BC;--ac:#D6AE79;--ac2:#383A40;--pinO:#F8F0DF;--pinD:#383A40;--meC:#F8F0DF;--bd:transparent;--bd2:transparent;--f1:#4B4C50;--f2:#4B4C50}
+html.th-nature:not(.hc){--bg:#A06A5B;--p:#383A40;--s1:#383A40;--s2:#4B4C50;--s3:#4B4C50;--tx:#F8F0DF;--mu:#CEC8BC;--ac:#D6AE79;--ac2:#383A40;--pinO:#F8F0DF;--pinD:#D6AE79;--meC:#F8F0DF;--bd:transparent;--bd2:transparent;--f1:#4B4C50;--f2:#4B4C50}
 .me{width:28px;height:28px}
 .spin,.as-sh[aria-busy] .as-log::after{width:22px;height:22px}
 .dot{border-color:var(--pinO)!important}.dot.b{border-color:var(--pinD)!important}

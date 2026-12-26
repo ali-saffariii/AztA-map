@@ -41,7 +41,7 @@ html:root:is(.th-light,.th-night,.th-nature):not(.hc){
 & .ur{display:flex;gap:6px;overflow-x:auto}
 & .ur button{flex:none;border:0;border-radius:99px;background:var(--card);color:var(--oncard);padding:6px 12px;font-size:11px}
 & #ueye{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:44px;height:28px;padding:0;border:0;background:none;color:var(--hi);z-index:30}
-&.th-light #ueye{color:#414b69}&.th-night #ueye{color:#f9efdc}&.th-nature #ueye{color:#383a41}
+&.th-light #ueye{color:#414b69}&.th-night #ueye{color:#f9efdc}&.th-nature #ueye{color:#f9efdc}
 & body:not(.usheet):not(.uopen) #sheet{display:none}
 & #sheet{margin-bottom:40px}
 & #top .dot.b{width:18px;height:18px;flex:none}
@@ -201,3 +201,8 @@ html body .tc-card footer a{display:inline-flex;align-items:center;gap:5px;white
 html body .tc-card footer a svg{margin:0}
 /* وقتی «همراه سفر» باز است، کارت مسیر از پشت آن دیده نشود */
 html body:has(#umate) #sheet{visibility:hidden}
+
+/* متن کادر «کجا می‌ری؟» فقط در فضای خودش می‌ماند و روی دکمه‌ها نمی‌رود */
+.fbw{flex:1 1 0;min-width:0;height:100%;display:flex;overflow:hidden}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #top .fbw>input{flex:none}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #top .fld #clr:not([hidden]){width:calc(var(--u)*86)!important;height:calc(var(--u)*86)!important;min-width:0;padding:0!important;flex:none}

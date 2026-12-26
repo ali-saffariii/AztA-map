@@ -13,7 +13,7 @@ box.innerHTML = '<div class="ug">' + [['top',L('بالا', 'Top'),'#seg [data-v=
 $('#drawer').append(box);
 
 const eye = document.createElement('button'); eye.id = 'ueye'; eye.type = 'button'; eye.setAttribute('aria-label', L('نمایش پنل', 'Show panel'));
-eye.innerHTML = '<svg viewBox="0 0 40 24"><path fill="currentColor" d="M17 1q3-2 6 0l15 8q3 3 0 6l-15 8q-3 2-6 0L2 15q-3-3 0-6z"/><circle cx="20" cy="12" r="4" fill="var(--on)"/></svg>';
+eye.innerHTML = '<svg viewBox="251.3 38.3 146.6 93.7"><path fill="currentColor" d="M397.79,85.16a15.46,15.46,0,0,0-8.22-13.66L344.12,45.25l-.9-.52-.06,0h0a45.92,45.92,0,0,0-15.61-5.37h0c-1-.16-2.09-.28-3.15-.37l-.46,0-.76,0-.68,0-.63,0-1.19,0h-.32l-1.18,0-.64,0-.68,0-.76,0-.45,0c-1.07.09-2.12.21-3.16.37h0a45.9,45.9,0,0,0-15.62,5.37h0l-.06,0c-.3.17-.6.34-.89.52L251.43,71.5a15.46,15.46,0,0,0-.06,27.29h0l46.48,26.84h0A45.9,45.9,0,0,0,313.46,131h0c1,.16,2.09.28,3.16.37l.45,0,.76,0,.68,0,.64,0,1.18,0h.32l1.19,0,.63,0,.68,0,.76,0,.46,0c1.06-.09,2.11-.21,3.15-.37h0a46,46,0,0,0,15.62-5.37h0l46.48-26.84h0A15.45,15.45,0,0,0,397.79,85.16Zm-92.72,0a15.43,15.43,0,1,1,15.43,15.45A15.45,15.45,0,0,1,305.07,85.16Z"/></svg>';
 document.body.append(eye);
 eye.onclick = () => document.body.classList.toggle('usheet');
 
@@ -144,7 +144,7 @@ document.addEventListener('focusout', (e) => { if (e.target.matches('#asx .as-q'
 window.visualViewport?.addEventListener('scroll', () => document.documentElement.style.setProperty('--vt', window.visualViewport.offsetTop + 'px'));
 
 /* سنجاق کنار مبدأ و مقصد */
-const pins = () => document.querySelectorAll('#hd .rt2 .nm').forEach((b) => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ICON.pin); });
+const pins = () => document.querySelectorAll('#hd .rt2 .nm').forEach((b) => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', b.id === 'ed' ? ICON.pin.replace(/Z[^"Z]*Z"/, 'Z"') : ICON.pin); });
 new MutationObserver(pins).observe($('#hd'), { childList: true, subtree: true });
 pins();
 
