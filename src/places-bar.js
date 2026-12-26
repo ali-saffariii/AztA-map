@@ -69,7 +69,7 @@ function start(app) {
     });
     const text = !car ? '' : z.center ? 'طرح ترافیک و آلودگی هوا فعال است (محدوده‌ها تقریبی)' : z.air ? 'فقط طرح آلودگی هوا فعال است (محدوده تقریبی)' : 'الان طرح ترافیک فعال نیست';
     if (note.textContent !== text) note.textContent = text;
-    const sheet = document.querySelector('#sheet'); note.hidden = !text;
+    const sheet = document.querySelector('#sheet'), nv = document.querySelector('#nav'); note.hidden = !text || (nv && nv.style.display === 'block');
     if (sheet) note.style.top = `${Math.max(8, sheet.getBoundingClientRect().top - 40)}px`;
   }
   setInterval(zones, 1500);

@@ -1,8 +1,7 @@
-/* کارت راهبری ماشین (پیچ بعدی، زمان و مسافت باقی‌مانده، سرعت؛ با رنگ‌های تم اپ) + مسیر فیروزه‌ای درخشان و پیکان سفید.
+/* کارت راهبری ماشین (پیچ بعدی، زمان و مسافت باقی‌مانده، سرعت؛ با رنگ‌های تم اپ) + پیکان موقعیت.
  * منطق در engine/drive.js است. نام خیابان از کاشی‌های برداری نقشه خوانده می‌شود و اگر پیدا نشد نمایش داده نمی‌شود. */
 import '../engine/drive.js';
 const D = window.AztaDrive, A = () => window.AztaApp, nf = (n) => Number(n).toLocaleString('fa-IR');
-const TEAL = '#38E1C6';
 const card = document.createElement('div');
 card.id = 'drv'; card.className = 'g'; card.hidden = true; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
 document.body.append(card);
@@ -15,7 +14,7 @@ const ARW = {
 const icon = (k, s = 30) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ARW[k] || ARW.straight}"/></svg>`;
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dtxt = (m) => (m < 1000 ? nf(Math.max(10, Math.round(m / 10) * 10)) + ' متر' : nf(Math.round(m / 100) / 10) + ' کیلومتر');
-let curR = null, line = null, tMin = 0, marker = null, styled = false, nameKey = '', nameVal = '';
+let curR = null, line = null, tMin = 0, marker = null, nameKey = '', nameVal = '';
 
 function streetAt(pt) {
   const k = pt[0].toFixed(4) + ',' + pt[1].toFixed(4); if (k === nameKey) return nameVal; nameKey = k; nameVal = '';
@@ -26,19 +25,12 @@ function streetAt(pt) {
   } catch {}
   return nameVal;
 }
-function carStyle(on) {
-  const m = A().map; if (!m || !m.getLayer('rl') || on === styled) return; styled = on;
-  try {
-    m.setPaintProperty('rl', 'line-color', on ? TEAL : ['get', 'c']);
-    m.setPaintProperty('rg', 'line-color', on ? TEAL : '#fff'); m.setPaintProperty('rg', 'line-opacity', on ? 0.4 : 0.28); m.setPaintProperty('rg', 'line-blur', on ? 7 : 0);
-  } catch {}
-}
 function arrow(pos, hdg) {
   const m = A().map; if (!m || !pos) return;
-  if (!marker) { const e = document.createElement('div'); e.className = 'dv-arrow'; e.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l8 19-8-4-8 4z" fill="#fff" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/></svg>'; marker = new window.maplibregl.Marker({ element: e, rotationAlignment: 'map', pitchAlignment: 'map' }); }
+  if (!marker) { const e = document.createElement('div'); e.className = 'dv-arrow'; e.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l8 19-8-4-8 4z" fill="#1F2438" stroke="#F8F0DF" stroke-width="1.8" stroke-linejoin="round"/></svg>'; marker = new window.maplibregl.Marker({ element: e, rotationAlignment: 'map', pitchAlignment: 'map' }); }
   marker.setLngLat(pos).setRotation(hdg || 0); if (!marker._map) marker.addTo(m);
 }
-function hide() { card.hidden = true; if (marker && marker._map) marker.remove(); carStyle(false); }
+function hide() { card.hidden = true; if (marker && marker._map) marker.remove(); }
 function update() {
   const a = A(); if (!a || !a.map || !a.alt || !a.me) return;
   const [alts, i] = a.alt(), r = alts && alts[i], car = a.mm() === 'car' && r && r.legs && r.legs.some((l) => l.type === 'car');
@@ -47,7 +39,7 @@ function update() {
   const me = a.me(), pos = me ? [me.lo, me.la] : null; let an = D.analyze(line, pos, tMin), live = !!pos;
   if (an && live && an.off > 80) { an = D.analyze(line, null, tMin); live = false; }
   if (!an) return hide();
-  carStyle(true); arrow(live ? [me.lo, me.la] : an.pos, live && me.hdg != null && me.spd > 1.5 ? me.hdg : an.heading);
+  arrow(live ? [me.lo, me.la] : an.pos, live && me.hdg != null && me.spd > 1.5 ? me.hdg : an.heading);
   const nx = an.next;
   let key = 'straight', head, sub = '';
   if (an.arrived) { key = 'flag'; head = 'به مقصد رسیدید'; }
@@ -59,7 +51,7 @@ function update() {
   card.classList.toggle('cmp', compact);
   card.innerHTML = `<div class="dv-main"><i class="dv-ic">${icon(key, 26)}</i><div class="dv-tx"><b>${esc(head)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><button type="button" class="dv-t" aria-label="${compact ? 'بزرگ‌کردن کارت' : 'کوچک‌کردن کارت'}">${compact ? '⌄' : '⌃'}</button></div>
   <div class="dv-stats"><div><b>${an.minLeft == null ? '—' : nf(an.minLeft)}</b><span>دقیقه</span></div><div><b>${dtxt(an.left)}</b><span>تا مقصد</span></div><div><b>${kmh == null ? '—' : nf(kmh)}</b><span>${window.AztaLang && window.AztaLang.isEn() ? 'km/h' : 'کیلومتر بر ساعت'}</span></div></div>${live ? '' : '<small class="dv-pre">پیش‌نمایش مسیر</small>'}`;
-  card.hidden = false;
+  const nv = document.getElementById('nav'); card.hidden = !!nv && nv.style.display === 'block';  /* هنگام «شروع» فقط یک کارت راهبری */
   card.querySelector('.dv-t').onclick = () => { compact = !compact; try { localStorage.setItem('dvc', compact ? '1' : '0'); } catch {} update(); };
 }
 setInterval(() => { try { update(); } catch (e) { console.warn(e); } }, 1000);

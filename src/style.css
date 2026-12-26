@@ -367,7 +367,7 @@ html.hc,html.hc body,html.hc.lt,html.hc.vt{--bg:#000!important;--p:#000!importan
 .ice span{color:var(--mu);font-size:12.5px}.ice a{color:var(--ac);font-weight:700}
 
 /* ===== کارت راهبری ماشین ===== */
-#drv{position:absolute;z-index:5;inset-inline:10px;top:calc(72px + env(safe-area-inset-top,0px));max-width:420px;margin-inline:auto;padding:10px 12px;border-radius:22px;background:var(--p)!important;color:var(--tx)}
+#drv{position:absolute;z-index:5;inset-inline:10px;top:calc(112px + env(safe-area-inset-top,0px));max-width:420px;margin-inline:auto;padding:10px 12px;border-radius:22px;background:var(--p)!important;color:var(--tx)}
 #drv[hidden]{display:none}
 .earth #drv{display:none}
 .dv-main{display:flex;align-items:center;gap:10px}
@@ -382,7 +382,7 @@ html.hc,html.hc body,html.hc.lt,html.hc.vt{--bg:#000!important;--p:#000!importan
 .dv-stats span{display:block;font-size:10.5px;opacity:.8}
 .dv-pre{display:block;text-align:center;font-size:11px;opacity:.7;margin-top:4px}
 #drv.cmp .dv-stats,#drv.cmp .dv-pre{display:none}
-.dv-arrow{filter:drop-shadow(0 0 8px #38E1C6) drop-shadow(0 2px 3px #000a);pointer-events:none}
+.dv-arrow{filter:drop-shadow(0 2px 3px #000a);pointer-events:none}
 .hc #drv{background:#000!important;color:#fff;border:2px solid #fff!important}
 
 /* ===== نمای کوه (نقشه‌ی طبیعت): برچسب قله‌ها سفید با نقطه ===== */

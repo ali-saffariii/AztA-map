@@ -218,14 +218,12 @@ function mmCompute(g){if(mmOn()&&(mmMode==='bus'||mmMode==='combined'))ensureBus
  if(!mmOn()){rt&&rt.setData(FC(g));rw&&rw.setData(FC([]));return}
  const net=mmNet();if(net){try{mmAlt=AztaRouter.alternatives(net,mmPt(O,OP),mmPt(D,DP),{mode:mmMode})}catch(e){console.warn(e)}if(mmAlt.length&&O!=null&&D!=null&&O!==D&&window.AztaPrefs_ui)AztaPrefs_ui.record(O,D)}
  mmDraw(true);window.AztaStreetRefine&&AztaStreetRefine()}
-/* رنگ نگاتیو: مسیر روی خط مترو با عکس رنگ همان خط دیده می‌شود */
-const azNeg=h=>'#'+(0xffffff^parseInt(String(h).slice(1),16)).toString(16).padStart(6,'0');
 function mmDraw(fit){const rt=map.getSource('rt'),rw=map.getSource('rtw');if(!rt||!rw)return;const r=mmAlt[mmI];
  if(!r){rt.setData(FC([]));rw.setData(FC([]));return}
  const A=[],W=[];let bb=null;
  r.legs.forEach(l=>{const co=l.coords;if(!co||co.length<2)return;co.forEach(c=>{bb=bb?bb.extend(c):new maplibregl.LngLatBounds(c,c)});
-  const m=l.type==='metro',f={type:'Feature',properties:m?{c:azNeg(mmColor(l)),neg:1}:{c:mmColor(l)},geometry:{type:'LineString',coordinates:co}};(l.type==='walk'||m?W:A).push(f)});
- azHook(rt,rw);rt.setData(FC(A));rw.setData(FC(W));map.getLayer('ppl')&&map.setLayoutProperty('ppl','visibility',W.length?'none':'visible');
+  W.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:co}})});
+  azHook(rt,rw);rt.setData(FC(A));rw.setData(FC(W));map.getLayer('ppl')&&map.setLayoutProperty('ppl','visibility',W.length?'none':'visible');
  if(fit&&bb)map.fitBounds(bb,{padding:{top:110,left:40,right:40,bottom:snaps().peek+30},maxZoom:15,duration:900})}
 function mmHtml(){
  const top=`<div class="rt2"><div class="pts" aria-hidden="true"><i class="dot"></i><i class="ln"></i><i class="dot b"></i></div><div class="names"><button class="nm" id="eo" aria-label="مبدأ">${esc(lab(O,OP))}</button><button class="nm" id="ed" aria-label="مقصد">${esc(lab(D,DP))}</button></div><button class="ib" id="sw2" aria-label="جابه‌جایی مبدأ و مقصد"><svg viewBox="0 0 37.77 37.77" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M5.53,5.53h0a18.89,18.89,0,0,0,0,26.7h0a3.74,3.74,0,0,0,5.27,0h0a3.74,3.74,0,0,0,0-5.27h0a11.43,11.43,0,0,1,0-16.17h0A3.73,3.73,0,0,0,5.53,5.53Z"/><path d="M32.24,32.24h0a18.89,18.89,0,0,0,0-26.7h0a3.74,3.74,0,0,0-5.27,0h0a3.74,3.74,0,0,0,0,5.27h0A11.43,11.43,0,0,1,27,27h0a3.73,3.73,0,0,0,5.27,5.27Z"/><rect x="15.16" y="30.32" width="7.45" height="7.45" rx="3.73" transform="translate(52.93 15.16) rotate(90)"/><rect x="15.16" width="7.45" height="7.45" rx="3.73" transform="translate(22.61 -15.16) rotate(90)"/></svg></button></div>${mmChips()}`;
@@ -323,10 +321,9 @@ function toggleVoice(){if(!hasTTS()){toast('این دستگاه از خواند�
 let apr=new Set();/* هشدار نزدیک‌شدن به پیاده‌شدن: لرزش و پیام، بدون صدای ناخواسته؛ برای هر پا فقط یک بار در ۲ و ۱ ایستگاه مانده */
 function approach(k,L){if(!L||!jTr(L))return;const left=L.e-rp;if(left!==2&&left!==1)return;const key=k+':'+L.e+':'+left;if(apr.has(key))return;apr.add(key);const end=J.pts[L.e].n;toast(left===2?'دو ایستگاه تا '+end:'ایستگاه بعد پیاده شوید: '+end);hap(left===2?[180,90,180]:[300,120,300,120,300]);say(left===2?'دو ایستگاه تا '+end:'ایستگاه بعد پیاده شوید')}
 function navBar(){const el=$('#nav');if(!ride||!J){el.style.display='none';$('#top').style.display='';return}$('#top').style.display='none';
-  const[a,b]=jMsg(),T=jLeft(),k=jLegIdx(),L=k>=0?J.legs[k]:null,ic=L?(L.type==='brt'?'brt':L.type):'flag';approach(k,L);if(voiceOn&&a!==lastSpoken){lastSpoken=a;if(!(L&&jTr(L)&&(L.e-rp===2||L.e-rp===1)))say(a)}
+  const[a,b]=jMsg(),T=jLeft(),k=jLegIdx(),L=k>=0?J.legs[k]:null,AI=window.AztaUiIcons,ic=L?AI[{metro:'m',bus:'bs',brt:'b'}[L.type]||L.type]||AI.go:AI.pin;approach(k,L);if(voiceOn&&a!==lastSpoken){lastSpoken=a;if(!(L&&jTr(L)&&(L.e-rp===2||L.e-rp===1)))say(a)}
   el.style.display='block';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
-  el.innerHTML=(offRoute?`<div class="off" role="alert"><b>از مسیر خارج شده‌اید</b><button id="rr">مسیر جدید</button></div>`:'')+`<div class="nv"><div class="ic" style="--c:${L?L.color:'var(--ac)'}">${Ic(IC[ic]||IC.flag,26)}</div><div class="tx"><b>${esc(a)}</b><span>${esc(b)}</span></div></div><div class="nb"><div class="eta"><b>${nf(T)}</b><span>دقیقه</span></div><button id="vo" class="ib${voiceOn?' on':''}" aria-pressed="${voiceOn}" aria-label="راهنمای صوتی">${Ic(window.AztaSolid.speaker,22)}</button><button id="nx" class="ib" aria-label="نقطه‌ی بعد">${Ic('<path d=\"M9 6l6 6-6 6\"/>',22)}</button><button id="ar3" class="ib" aria-label="واقعیت افزوده">${Ic(IC.ar,22)}</button><button id="en2" class="ib end" aria-label="پایان سفر">${Ic(IC.x,22)}</button></div>`;
-  $('#nx').onclick=()=>stepRide(1);$('#vo').onclick=toggleVoice;$('#ar3').onclick=openAR;$('#en2').onclick=endRide;if(offRoute)$('#rr').onclick=reroute}
+  el.innerHTML=(offRoute?`<div class="off" role="alert"><b>از مسیر خارج شده‌اید</b><button id="rr">مسیر جدید</button></div>`:'')+`<div class="nv"><div class="ic">${ic}</div><div class="tx"><b>${esc(a)}</b><span>${esc(b)}</span></div></div><div class="nb"><div class="eta"><b>${nf(T)}</b><span>دقیقه</span></div><button id="vo" class="ib${voiceOn?' on':''}" aria-pressed="${voiceOn}" aria-label="راهنمای صوتی">${Ic(window.AztaSolid.speaker,22)}</button><button id="nx" class="ib" aria-label="نقطه‌ی بعد">${Ic('<path d=\"M9 6l6 6-6 6\"/>',22)}</button><button id="ar3" class="ib" aria-label="واقعیت افزوده">${Ic(IC.ar,22)}</button><button id="en2" class="ib end" aria-label="پایان سفر">${AI.close}</button></div>`;  $('#nx').onclick=()=>stepRide(1);$('#vo').onclick=toggleVoice;$('#ar3').onclick=openAR;$('#en2').onclick=endRide;if(offRoute)$('#rr').onclick=reroute}
 function stepRide(d){if(!J)return;rp=Math.max(0,Math.min(J.pts.length-1,rp+d));hap(15);navBar();show();focusRp()}
 function focusRp(){if(!fol&&J){const p=J.pts[rp];map.easeTo({center:[p.lo,p.la],padding:{bottom:snaps().peek+30},duration:600})}}
 let nsx=null;const nv=$('#nav');nv.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))nsx=e.clientX});
@@ -607,7 +604,7 @@ const CASING=['mc','mtc','brc','trlc','rg'];
 function noStroke(){const st=map.style&&map.getStyle();if(!st)return;const dot={night:'#F8F0DF',light:'#383A40',nature:'#F8F0DF'}[th];
   st.layers.forEach(l=>{const set=(k,v)=>{if(JSON.stringify((l.paint||{})[k])!==JSON.stringify(v))map.setPaintProperty(l.id,k,v)};
     if(CASING.includes(l.id))set('line-width',0);
-    if(l.type==='circle'){set('circle-stroke-width',0);if(l.id==='sc')set('circle-color',dot)}
+    if(l.type==='circle'&&l.id!=='azdots'){set('circle-stroke-width',0);if(l.id==='sc')set('circle-color',dot)}
     if(l.type==='symbol'){if(l.layout&&l.layout['text-field'])set('text-halo-width',0);if(l.layout&&l.layout['icon-image'])set('icon-halo-width',0)}});}
 map.on('styledata',noStroke);
 function applyTheme(k,auto){if(!KEEP.includes(k))k='night';th=k;KEEP.forEach(x=>document.documentElement.classList.toggle('th-'+x,x===k));if(k==='iso'&&window.AztaIso){isoLast=isoNow();Object.assign(TH.iso,AztaIso.palette(isoLast))}const t=TH[k];if(!map.getSource('dem'))return;
@@ -719,13 +716,13 @@ function mtHtml(){const p=mtS.p,r=mtS.res;let h=`<div class="od"><small>مقصد
  return[h,b]}
 /* ---------- آفلاین ---------- */
 const lx=(g,z)=>Math.floor((g+180)/360*2**z),ly=(a,z)=>{const r=a*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)};
-$('#ofl').onclick=async()=>{$('#offm').style.display='flex';$('#offt').textContent='تعداد کاشی‌های ذخیره‌شده: '+nf(await tcount())+'. با ذخیره‌ی نقشه '+CITYD.offline.label+' (تا بزرگنمایی '+nf(CITYD.offline.maxZoom)+') برنامه بدون اینترنت هم کار می‌کند.'};
+$('#ofl').onclick=async()=>{$('#offm').style.display='flex';$('#offt').textContent='تعداد کاشی‌های ذخیره‌شده: '+nf(await tcount())+'. با ذخیره‌ی '+CITYD.offline.label+' (تا بزرگنمایی '+nf(CITYD.offline.maxZoom)+') برنامه بدون اینترنت هم کار می‌کند.'};
 $('#offc').onclick=()=>$('#offm').style.display='none';
-$('#offg').onclick=async()=>{const T=await tpl();if(!T){$('#offt').textContent='برای دانلود به اینترنت نیاز است.';return}
+$('#offg').onclick=async()=>{const old=TPL;TPL=null;tplFail=0;const T=await tpl()||(TPL=old);if(!T){$('#offt').textContent='برای دانلود به اینترنت نیاز است.';return}
  const bb=CITYD.offline.bbox,L=[];for(let z=0;z<=CITYD.offline.maxZoom;z++)for(let x=lx(bb[0],z);x<=lx(bb[2],z);x++)for(let y=ly(bb[3],z);y<=ly(bb[1],z);y++)L.push([z,x,y]);
- const tot=L.length;let n=0;$('#offg').disabled=true;
- const w=async()=>{while(L.length){const[z,x,y]=L.pop(),k=z+'/'+x+'/'+y;if(!await tget(k)){try{const r=await fetch(T.replace('{z}',z).replace('{x}',x).replace('{y}',y));if(r.ok)await tput(k,await r.arrayBuffer())}catch{}}n++;if(n%8===0){$('#offp').style.width=n/tot*100+'%';$('#offt').textContent='در حال ذخیره: '+nf(n)+' از '+nf(tot)}}};
- await Promise.all([w(),w(),w(),w(),w(),w()]);$('#offp').style.width='100%';$('#offt').textContent=CITYD.offline.label+' ذخیره شد و آفلاین در دسترس است.';$('#offg').disabled=false};
+ const tot=L.length;let n=0,bad=0;$('#offg').disabled=true;
+ const w=async()=>{while(L.length){const[z,x,y]=L.pop(),k=z+'/'+x+'/'+y;if(!await tget(k)){try{const r=await fetch(T.replace('{z}',z).replace('{x}',x).replace('{y}',y));if(r.ok)await tput(k,await r.arrayBuffer());else bad++}catch{bad++}}n++;if(n%8===0){$('#offp').style.width=n/tot*100+'%';$('#offt').textContent='در حال ذخیره: '+nf(n)+' از '+nf(tot)}}};
+ await Promise.all([w(),w(),w(),w(),w(),w()]);$('#offp').style.width='100%';$('#offt').textContent=bad?'دانلود کامل نشد: '+nf(bad)+' کاشی دریافت نشد. اینترنت را بررسی کنید و دوباره بزنید.':CITYD.offline.label+' ذخیره شد و آفلاین در دسترس است.';$('#offg').disabled=false};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* companion.js از window.show استفاده می‌کند؛ در ماژول، توابع سطح بالا global نیستند */
 window.show=show;
@@ -752,22 +749,20 @@ function azHook(rt,rw){if(azHooked===rw)return;azHooked=rw;const sw=rw.setData.b
  rt.setData=(d)=>{azA=d;azPaint()}}
 /* رنگ‌های خیلی روشن روی نقشه‌ی روشن (و خیلی تیره روی نقشه‌ی تیره) عوض می‌شوند */
 function azPaint(){if(!azRtSet||!azA)return;const L=azLight();
- azRtSet({...azA,features:(azA.features||[]).map(f=>{if(f.properties&&f.properties.neg)return f;const l=azLum(f.properties&&f.properties.c);return(L?l>.8:l<.2)?{...f,properties:{...f.properties,c:L?'#1f5fe0':'#8fc0ff'}}:f})})}
+ azRtSet({...azA,features:(azA.features||[]).map(f=>{const l=azLum(f.properties&&f.properties.c);return(L?l>.8:l<.2)?{...f,properties:{...f.properties,c:L?'#1f5fe0':'#8fc0ff'}}:f})})}
 function azDots(){
  if(!map.getSource('azd')){if(!map.getLayer('rl'))return;map.addSource('azd',{type:'geojson',data:FC([])});
-  map.addLayer({id:'azdots',type:'circle',source:'azd',paint:{'circle-radius':['case',['has','c'],5,4.2],'circle-pitch-alignment':'map'}},map.getLayer('sc')?'sc':undefined)}
+  map.addLayer({id:'azdots',type:'circle',source:'azd',paint:{'circle-radius':4.3,'circle-color':'#1F2438','circle-stroke-color':'#F8F0DF','circle-stroke-width':2,'circle-pitch-alignment':'viewport'}},map.getLayer('sc')?'sc':undefined)}
  for(const l of map.getStyle().layers)if(l.source==='rt'&&l.type==='line'&&l.id!=='rl')map.setPaintProperty(l.id,'line-opacity',0);
  map.getLayer('rwl')&&map.setPaintProperty('rwl','line-opacity',0);
- map.setPaintProperty('azdots','circle-color',['coalesce',['get','c'],azLight()?'#1f5fe0':'#9cc8ff']);
-  const segs=[];for(const m of lineFeats){const p=m.geometry.coordinates.map(q=>map.project(q));for(let i=1;i<p.length;i++)segs.push([p[i-1],p[i],m.properties.c])}
-  const under=(x,y)=>{for(const[a,b,c]of segs){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(x-a.x-t*dx,y-a.y-t*dy)<8)return c}return null};
- const STEP=13,out=[],grid=new Set();
- const put=(x,y,own)=>{const gx=Math.round(x/4),gy=Math.round(y/4);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(grid.has((gx+i)+','+(gy+j)))return;
+  
+ const STEP=14,out=[],grid=new Set();
+ const put=(x,y)=>{const gx=Math.round(x/4),gy=Math.round(y/4);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(grid.has((gx+i)+','+(gy+j)))return;
    const V=map.getCanvas();if(x<-V.clientWidth||x>2*V.clientWidth||y<-V.clientHeight||y>2*V.clientHeight)return;
-  grid.add(gx+','+gy);const q=map.unproject([x,y]),m=own?null:under(x,y);out.push({type:'Feature',properties:own?{c:own}:m?{c:azNeg(m)}:{},geometry:{type:'Point',coordinates:[q.lng,q.lat]}})};
+  grid.add(gx+','+gy);const q=map.unproject([x,y]);out.push({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[q.lng,q.lat]}})};
  for(const f of azW){const c=f.geometry&&f.geometry.type==='LineString'?f.geometry.coordinates:null;if(!c)continue;let a=map.project(c[0]),left=0;
   for(let i=1;i<c.length&&out.length<1500;i++){const b=map.project(c[i]),d=Math.hypot(b.x-a.x,b.y-a.y);let t=left;
-   for(;t<=d;t+=STEP){const k=d?t/d:0;put(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k,f.properties.neg&&f.properties.c)}left=t-d;a=b}}
+   for(;t<=d;t+=STEP){const k=d?t/d:0;put(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k)}left=t-d;a=b}}
  map.getSource('azd').setData(FC(out))}
 map.on('moveend',()=>azHooked&&azDots());map.on('pitchend',()=>azHooked&&azDots());
 new MutationObserver(()=>{if(azHooked){azPaint();azDots()}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});

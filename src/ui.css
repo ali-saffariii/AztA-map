@@ -206,3 +206,33 @@ html body:has(#umate) #sheet{visibility:hidden}
 .fbw{flex:1 1 0;min-width:0;height:100%;display:flex;overflow:hidden}
 html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #top .fbw>input{flex:none}
 html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #top .fld #clr:not([hidden]){width:calc(var(--u)*86)!important;height:calc(var(--u)*86)!important;min-width:0;padding:0!important;flex:none}
+
+body.uroute #sheet .rt2 #sw2{margin:0!important;justify-self:center;align-self:center;display:grid!important;place-items:center}
+body.uroute #sheet .rt2 #sw2>svg{display:block;margin:0}
+/* کارت «شروع»: هم‌رنگ و هم‌فرم پنل پایین */
+html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #nav.g{left:calc(var(--u)*24);right:calc(var(--u)*22);border:0!important;border-radius:calc(var(--u)*43);color:var(--tx);box-shadow:none!important;
+  background:color-mix(in srgb,var(--p) 86%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #nav .ic{width:52px;height:52px;border-radius:50%!important;background:var(--hi)!important;color:var(--on)!important}
+html:root body #nav .ic>svg{width:28px!important;height:28px!important;display:block;margin:0;color:inherit;fill:currentColor}
+html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #nav .nb .ib{background:var(--hi)!important;color:var(--on)!important;border-radius:50%!important}
+body #nav .nb .ib.end>svg{width:22px;height:22px}
+
+/* دکمه‌ی انتخاب‌شده‌ی رستوران، کافه و... با رنگ هر تم */
+html:root:is(.th-light,.th-night,.th-nature):not(.hc) body #top #pbar button.on{background:var(--hi)!important;color:var(--onhi,var(--on))!important;opacity:1}
+/* مکان‌ها: کادر نام هم‌اندازه و وسط‌چین، فهرست‌ها مرتب زیر هم */
+html:root body #setg input#pnm{font-size:16px!important;height:46px;min-height:46px;padding:0 14px!important;text-align:center;border-radius:999px!important;box-sizing:border-box;width:100%}
+html:root body #setg input#pnm::placeholder{font-size:13px!important;text-align:center}
+html:root body #setg .chips{display:flex!important;flex-direction:column;align-items:stretch;gap:8px}
+html:root body #setg .chips button{width:100%;height:auto!important;min-height:44px;padding:8px 14px!important;border-radius:16px!important;text-align:center;line-height:1.6;white-space:normal}
+html:root body #setg .chips:has(button[aria-label]:nth-child(2)){display:grid!important;grid-template-columns:1fr 44px}
+html:root body #setg .pzr{flex-wrap:nowrap}
+html:root body #setg .pzr>b,html:root body #setg .pzr>span:not(.pnn){flex:1 1 0;min-width:0}
+html:root body #setg .pzr:has(>b)>button{flex:0 0 108px}
+html:root body #setg .pzr:has(>.pnn){flex-wrap:wrap}
+
+/* پنجره‌ی نقشه‌ی آفلاین: کلمه‌ها وسط نشکنند و دکمه‌ها زیر هم باشند */
+html:root body #offm p{word-break:normal!important;overflow-wrap:break-word}
+html:root body #offm .row{display:flex;flex-direction:column;gap:8px}
+html:root body #offm .row .btn{width:100%;flex:none;height:auto;min-height:46px;margin:0;white-space:normal}
+html:root body #offm>.g{max-height:88vh;overflow-y:auto}
+html:root body #setg input#pnm::placeholder{color:var(--tx)!important;opacity:.7}
