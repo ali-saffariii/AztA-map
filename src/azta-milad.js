@@ -8,7 +8,7 @@ const norm=q=>String(q||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u
 const match=q=>/برج ?میل|^میلاد|milad ?tower|borj[- ]?e? ?milad/.test(norm(q));
 const el=(tag,css,text)=>{const e=document.createElement(tag);e.style.cssText=css;if(text)e.textContent=text;if(tag==='button')e.type='button';return e};
 const BTN='border:0;border-radius:22px;padding:11px 18px;font:inherit;cursor:pointer;';
-let card,sheet,view,input;
+let card,sheet,view,input,blob;
 const hide=()=>{card?.remove();card=null};
 function suggest(){
  if(!match(input.value))return hide();
@@ -33,7 +33,7 @@ function confirm(){
 function open(){
  if(view)return;
  view=el('div','position:fixed;inset:0;z-index:10000;background:#7483a5');
- const f=el('iframe','width:100%;height:100%;border:0');f.src=AztaMilad.src;f.title='برج میلاد';
+ const f=el('iframe','width:100%;height:100%;border:0');f.src=window.AZTA_MILAD?(blob=blob||URL.createObjectURL(new Blob([window.AZTA_MILAD],{type:'text/html'}))):AztaMilad.src;f.title='برج میلاد';
  const back=el('button','position:absolute;left:10px;top:30%;z-index:1;'+BTN+'background:#ddab70;color:#3e4b6c;font-weight:700','بازگشت به ازتا');
  back.onclick=close;view.append(f,back);document.body.append(view);
 }

@@ -409,7 +409,7 @@ async function startCompass(){if(sensOn)return;sensOn=true;
 $('#fol').onclick=()=>{startLoc(true);fol=(fol+1)%3;fb();if(fol&&me)map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),15),bearing:fol===2&&me.hdg!=null?me.hdg:map.getBearing(),duration:700})};
 $('#pok').onclick=()=>{$('#perm').style.display='none';startLoc(true);maybeGuide()};$('#pno').onclick=()=>{$('#perm').style.display='none';maybeGuide()};
 (async()=>{let st='prompt';try{st=(await navigator.permissions.query({name:'geolocation'})).state}catch{}
- if(st==='granted'){startLoc(false);['click','touchend'].forEach(t=>addEventListener(t,()=>startCompass(),{once:true,passive:true}));maybeGuide()}else maybeGuide()})();
+ if(st==='granted'){startLoc(false);['click','touchend'].forEach(t=>addEventListener(t,()=>startCompass(),{once:true,passive:true}));maybeGuide()}else if(st==='prompt')$('#perm').style.display='flex';else maybeGuide()})();
 /* ---------- AR ---------- */
 const arE=$('#ar'),arV=$('#arv'),arL=$('#arl'),arI=$('#arinfo'),arC=$('#arch'),arR=$('#rad');let arOn=false,arS=null,arF=0,arT=null,arLt=0,arK='';
 const arCp=document.createElement('button');arCp.textContent='فعال‌سازی قطب‌نما';arCp.style.cssText='position:absolute;z-index:3;left:50%;top:56%;transform:translateX(-50%);display:none;padding:14px 22px;border:0;border-radius:999px;background:#F2C46B;color:#2A1E08;font:inherit;font-weight:700';

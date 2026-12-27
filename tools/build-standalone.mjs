@@ -18,7 +18,7 @@ const shim = {
     b.onResolve({ filter: /mapbox-gl-rtl-text\.min\.js\?url$/ }, () => ({ path: 'rtl', namespace: 'r' }));
     // ماژول‌های engine هم با window و هم با module.exports کار می‌کنند؛ در bundle باید فقط window را بگیرند.
     b.onLoad({ filter: /[\\/]engine[\\/][^\\/]+\.js$/ }, (a) => ({
-      contents: readFileSync(a.path, 'utf8').replace(/typeof module !== 'undefined' && module\.exports/g, 'false'), loader: 'js' }));
+      contents: readFileSync(a.path, 'utf8').replace(/typeof module (?:!== 'undefined'|=== 'object') && module\.exports/g, 'false'), loader: 'js' }));
     b.onLoad({ filter: /.*/, namespace: 'g' }, () => ({ contents: 'module.exports = window.maplibregl;', loader: 'js' }));
     b.onLoad({ filter: /.*/, namespace: 'e' }, () => ({ contents: '', loader: 'css' }));
     b.onLoad({ filter: /.*/, namespace: 'r' }, () => ({ contents: `export default ${JSON.stringify(RTL)};`, loader: 'js' }));
@@ -35,6 +35,8 @@ const css = (r.outputFiles.find((f) => f.path.endsWith('.css')) || { text: '' })
 
 const rd = (p) => readFileSync(p, 'utf8');
 let html = rd('index.html');
+const MILAD = '<script>window.AZTA_MILAD=' + JSON.stringify(rd('public/milad/index.html')).replace(/</g, '\\u003c') + '</' + 'script>';
+html = html.replace('</head>', () => MILAD + '</head>');
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,
   `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src * data: blob:; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">`);
 html = html.replace(/<link rel="(apple-touch-icon|icon|manifest)"[^>]*>/g, '');
