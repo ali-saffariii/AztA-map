@@ -1,6 +1,8 @@
 /* AztA — نقطه‌ی ورود. وابستگی‌ها از npm می‌آیند (دیگر داخل index.html نیستند). */
 import './base-ui.js';
 import './places-bar.js';
+import './azta-milad.js';
+import './fixes.js';
 import { initStations } from './i18n-ui.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';

@@ -29,10 +29,10 @@ function start(app) {
 
   function draw(list) {
     list.forEach((p) => {
-      const el = document.createElement('div'); el.className = 'pdot';
+      const el = document.createElement('div'); el.className = 'pdot'; el.title = p.n; el.setAttribute('role', 'button'); el.setAttribute('aria-label', p.n);
       const box = document.createElement('div'), t = document.createElement('div'), go = document.createElement('button');
       box.dir = 'rtl'; t.textContent = p.n; go.textContent = 'مسیر';
-      go.onclick = () => { const me = app.me && app.me(); if (me) app.goPt('o', me.la, me.lo); app.goPt('d', p.la, p.lo); };
+      go.onclick = () => { const me = app.me && app.me(); if (me) app.goPt('o', me.la, me.lo); app.goPt('d', p.la, p.lo, p.n); };
       box.append(t, go);
       marks.push(new maplibregl.Marker({ element: el }).setLngLat([p.lo, p.la]).setPopup(new maplibregl.Popup({ className: 'ppop', closeButton: false, offset: 10 }).setDOMContent(box)).addTo(map));
     });
@@ -52,10 +52,11 @@ function start(app) {
       if (my !== seq) return;
       draw(list);
       msg.textContent = !list.length ? 'تا شعاع ۱۵ کیلومتر موردی ثبت نشده است.' : saved ? 'اینترنت یا سرور در دسترس نیست؛ نتیجه‌ی ذخیره‌شده‌ی قبلی.' : me ? '' : 'موقعیت شما معلوم نیست؛ نسبت به وسط نقشه.';
+      if (msg.textContent) setTimeout(() => { if (my === seq) msg.textContent = ''; }, 5000);
       if (list.length) map.easeTo({ center: [list[0].lo, list[0].la], zoom: Math.max(map.getZoom(), 14) });
     } catch (e) { if (my === seq) { msg.textContent = 'دریافت نشد؛ دوباره بزنید.'; active = null; } }
   }
-  top.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === 'سایر') more.hidden = !more.hidden; else show(b.dataset.c); });
+  top.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; b.blur(); if (b.dataset.c === 'سایر') more.hidden = !more.hidden; else show(b.dataset.c); });
 
   const note = document.createElement('div'); note.id = 'ptraffic'; note.dir = 'rtl'; document.body.append(note);
   const geo = (ring) => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] } });
@@ -70,7 +71,7 @@ function start(app) {
     const text = !car ? '' : z.center ? 'طرح ترافیک و آلودگی هوا فعال است (محدوده‌ها تقریبی)' : z.air ? 'فقط طرح آلودگی هوا فعال است (محدوده تقریبی)' : 'الان طرح ترافیک فعال نیست';
     if (note.textContent !== text) note.textContent = text;
     const sheet = document.querySelector('#sheet'), nv = document.querySelector('#nav'); note.hidden = !text || (nv && nv.style.display === 'block');
-    if (sheet) note.style.top = `${Math.max(8, sheet.getBoundingClientRect().top - 40)}px`;
+    if (sheet) { const y = Math.max(8, sheet.getBoundingClientRect().top - 40), c = document.querySelector('#drv'); note.style.top = `${y}px`; if (c && !c.hidden && c.getBoundingClientRect().bottom > y) note.hidden = true; }
   }
   setInterval(zones, 1500);
 }

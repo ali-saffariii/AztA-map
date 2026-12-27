@@ -39,6 +39,7 @@ function update() {
   const me = a.me(), pos = me ? [me.lo, me.la] : null; let an = D.analyze(line, pos, tMin), live = !!pos;
   if (an && live && an.off > 80) { an = D.analyze(line, null, tMin); live = false; }
   if (!an) return hide();
+  const len = line.reduce((s, p, k) => (k ? s + D.hav(line[k - 1], p) : 0), 0), scale = len && r.distanceM ? r.distanceM / len : 1;
   arrow(live ? [me.lo, me.la] : an.pos, live && me.hdg != null && me.spd > 1.5 ? me.hdg : an.heading);
   const nx = an.next;
   let key = 'straight', head, sub = '';
@@ -46,11 +47,11 @@ function update() {
   else if (nx) { key = nx.kind === 'uturn' ? 'uturn' : nx.kind === 'slight' ? 'slight' + nx.side : nx.side;
     const verb = nx.kind === 'uturn' ? 'دور بزنید' : (nx.kind === 'slight' ? 'کمی ' : '') + (nx.side === 'left' ? 'به چپ' : 'به راست') + (nx.kind === 'uturn' ? '' : ' بپیچید');
     head = (nx.dist < 40 ? 'اکنون ' : 'در ' + dtxt(nx.dist) + ' ') + verb; sub = streetAt(nx.at); }
-  else { head = 'مستقیم بروید'; }
+  else { head = r.estimated ? 'مسیر تقریبی است' : 'مستقیم بروید'; }
   const kmh = live && me.spd != null ? Math.round(me.spd * 3.6) : null;
   card.classList.toggle('cmp', compact);
   card.innerHTML = `<div class="dv-main"><i class="dv-ic">${icon(key, 26)}</i><div class="dv-tx"><b>${esc(head)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><button type="button" class="dv-t" aria-label="${compact ? 'بزرگ‌کردن کارت' : 'کوچک‌کردن کارت'}">${compact ? '⌄' : '⌃'}</button></div>
-  <div class="dv-stats"><div><b>${an.minLeft == null ? '—' : nf(an.minLeft)}</b><span>دقیقه</span></div><div><b>${dtxt(an.left)}</b><span>تا مقصد</span></div><div><b>${kmh == null ? '—' : nf(kmh)}</b><span>${window.AztaLang && window.AztaLang.isEn() ? 'km/h' : 'کیلومتر بر ساعت'}</span></div></div>${live ? '' : '<small class="dv-pre">پیش‌نمایش مسیر</small>'}`;
+  <div class="dv-stats"><div><b>${an.minLeft == null ? '—' : nf(an.minLeft)}</b><span>دقیقه</span></div><div><b>${dtxt(an.left * scale)}</b><span>تا مقصد</span></div>${kmh ? `<div><b>${nf(kmh)}</b><span>${window.AztaLang && window.AztaLang.isEn() ? 'km/h' : 'کیلومتر بر ساعت'}</span></div>` : ''}</div>${live ? '' : '<small class="dv-pre">پیش‌نمایش مسیر</small>'}`;
   const nv = document.getElementById('nav'); card.hidden = !!nv && nv.style.display === 'block';  /* هنگام «شروع» فقط یک کارت راهبری */
   card.querySelector('.dv-t').onclick = () => { compact = !compact; try { localStorage.setItem('dvc', compact ? '1' : '0'); } catch {} update(); };
 }

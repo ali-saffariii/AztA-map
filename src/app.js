@@ -9,7 +9,7 @@ for (const k of 'walk bike car metro bus brt multi play home work up clock turn 
 Object.assign(IC,((a)=>({x:a.close,ar:a.ar,cmp:a.compass,lay:a.layers,loc:a.front,flag:a.origin}))(window.AztaIcons));
 $('#gps').innerHTML=Ic(IC.loc,20);const tb=(id,ic,l)=>{$(id).innerHTML=Ic(ic,20)+'<span>'+l+'</span>'};tb('#fol',IC.nav,'دنبال کردن');tb('#ofl',IC.dl,'نقشه آفلاین');tb('#cmp',IC.cmp,'جهت شمال');tb('#arb',IC.ar,'واقعیت افزوده');tb('#aut',window.AztaSolid.full,'تمام‌صفحه خودکار: روشن');
 /* ---------- گراف ---------- */
-const nm=i=>ST[i][0],lab=(i,p)=>p?'نزدیک '+ST[i][0]:ST[i][0],pillTxt=(i,p)=>window.AztaLang?AztaLang.tr(lab(i,p)):lab(i,p),adj=ST.map(()=>[]);ED.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
+const nm=i=>ST[i][0],lab=(i,p)=>p?(p.n||'نزدیک '+ST[i][0]):ST[i][0],pillTxt=(i,p)=>window.AztaLang?AztaLang.tr(lab(i,p)):lab(i,p),adj=ST.map(()=>[]);ED.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
 const hav=(a,b,c,d)=>Math.hypot((a-c)*111320,(b-d)*Math.cos(a*Math.PI/180)*111320);
 const dst=(i,j)=>hav(ST[i][1],ST[i][2],ST[j][1],ST[j][2]);
 const has=(i,l)=>ST[i][3].includes(l);
@@ -91,10 +91,11 @@ const IDX=ST.map((s,i)=>[nz(s[0]),i]).concat(ST.map((s,i)=>{const e=CITYD.data.m
 const hap=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
 /* اگر سرور کاشی در دسترس نباشد MapLibre ممکن است هرگز «load» نفرستد؛ لایه‌های خودِ برنامه (مترو، مسیر) نباید به آن وابسته باشند */
 const loadFallback=()=>{if(!map.getSource('ml')&&map.isStyleLoaded())map.fire('load')};setTimeout(loadFallback,2500);setTimeout(loadFallback,6000);map.on('styledata',()=>{if(!map.getSource('ml')&&map.isStyleLoaded())setTimeout(loadFallback,1500)});
-let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;const tb=$('#top');if(tb&&tb.offsetHeight){t.style.top=tb.getBoundingClientRect().bottom+8+'px';t.style.bottom='auto'}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
 $('#clr').innerHTML=Ic(IC.x,18);
 function setMode(m){mode=m;tapForce=m;pill.placeholder=m==='o'?'ایستگاه مبدأ را جستجو کنید':'کجا می‌روید؟';pill.value=m==='o'?'':(D!=null?pillTxt(D,DP):'');pill.focus()}
-function sug(q){const el=$('#sug'),n=nz(q);let r=[...new Set(IDX.filter(x=>!n||x[0].includes(n)).map(x=>x[1]))];if(!n&&me)r.sort((a,b)=>dm(a)-dm(b));r=r.slice(0,8);
+function miladSug(q){if(!window.AztaMilad||!AztaMilad.match(q))return;const el=$('#sug'),b=document.createElement('button');b.type='button';b.className='sg';b.innerHTML='<span>برج میلاد</span><small>محیط سه‌بعدی</small>';b.onclick=()=>{el.style.display='none';pill.blur();AztaMilad.confirm()};el.prepend(b);el.style.display='block'}
+function sug(q){queueMicrotask(()=>miladSug(q));const el=$('#sug'),n=nz(q);let r=[...new Set(IDX.filter(x=>!n||x[0].includes(n)).map(x=>x[1]))];if(!n&&me)r.sort((a,b)=>dm(a)-dm(b));r=r.slice(0,8);
  if(!r.length){if(n){el.innerHTML=`<div class="sg-empty" role="status"><b>ایستگاهی با «${esc(q.trim())}» پیدا نشد</b><small>املای دیگری را امتحان کنید یا نام ایستگاه یا میدان نزدیک را بنویسید.</small></div>`;el.style.display='block'}else el.style.display='none';return}
  el.innerHTML=r.map(i=>`<button class="sg" data-i="${i}">${ST[i][3].map(lchip).join('')}<span>${esc(ST[i][0])}</span>${me?`<small>${dtxt(dm(i))}</small>`:''}</button>`).join('');el.style.display='block';
  el.querySelectorAll('.sg').forEach(b=>b.onclick=()=>pick(+b.dataset.i,mode))}
@@ -408,7 +409,7 @@ async function startCompass(){if(sensOn)return;sensOn=true;
 $('#fol').onclick=()=>{startLoc(true);fol=(fol+1)%3;fb();if(fol&&me)map.easeTo({center:[me.lo,me.la],zoom:Math.max(map.getZoom(),15),bearing:fol===2&&me.hdg!=null?me.hdg:map.getBearing(),duration:700})};
 $('#pok').onclick=()=>{$('#perm').style.display='none';startLoc(true);maybeGuide()};$('#pno').onclick=()=>{$('#perm').style.display='none';maybeGuide()};
 (async()=>{let st='prompt';try{st=(await navigator.permissions.query({name:'geolocation'})).state}catch{}
- if(st==='granted'){startLoc(false);['click','touchend'].forEach(t=>addEventListener(t,()=>startCompass(),{once:true,passive:true}));maybeGuide()}else if(st==='prompt')$('#perm').style.display='flex';else maybeGuide()})();
+ if(st==='granted'){startLoc(false);['click','touchend'].forEach(t=>addEventListener(t,()=>startCompass(),{once:true,passive:true}));maybeGuide()}else maybeGuide()})();
 /* ---------- AR ---------- */
 const arE=$('#ar'),arV=$('#arv'),arL=$('#arl'),arI=$('#arinfo'),arC=$('#arch'),arR=$('#rad');let arOn=false,arS=null,arF=0,arT=null,arLt=0,arK='';
 const arCp=document.createElement('button');arCp.textContent='فعال‌سازی قطب‌نما';arCp.style.cssText='position:absolute;z-index:3;left:50%;top:56%;transform:translateX(-50%);display:none;padding:14px 22px;border:0;border-radius:999px;background:#F2C46B;color:#2A1E08;font:inherit;font-weight:700';
@@ -732,7 +733,7 @@ window.show=show;
 /* فقط در build تست: دسترسی تست‌های مرورگر به وضعیت داخلی ماژول (در build تولید حذف می‌شود) */
 if(import.meta.env.MODE==='test')window.__aztaEval=c=>eval(c);
 /* پل کوچک برای ماژول‌های جانبی (شخصی‌سازی): فقط خواندن داده و فرمان مسیریابی */
-window.AztaApp={resnap:()=>setY(snaps()[ss],true),iso:()=>({mode:IM,state:isoLast}),setIsoMode:m=>{if(!['auto','day','night'].includes(m))return;IM=m;try{localStorage.setItem('im',m)}catch{}if(th==='iso')applyTheme('iso',false)},map,crowd:crowdAt,mode:()=>mode,pickPoint:(la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,mode,{lo,la})},setES:v=>{if(v!=='illus'&&v!=='real')return;ES=v;try{localStorage.setItem('es',v)}catch{}Object.assign(TH.earth,v==='real'?REAL:ILL);applyTheme(th,false)},es:()=>ES,setQuality:q=>{if(!['low','mid','high'].includes(q))return;Q3=q;try{localStorage.setItem('q3',q)}catch{}applyLayers()},quality:()=>Q3,me:()=>me,mm:()=>mmMode,sel:()=>sel,dp:()=>DP,op:()=>OP,goPt:(role,la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,role==='o'?'o':'d',b>=12?{lo,la}:null)},alt:()=>[mmAlt,mmI],setMm:mmSet,setAlt:(i,r)=>{mmAlt[i]=r},redraw:()=>mmDraw(false),st:()=>ST,od:()=>[O,D],toast,nearest:()=>nearest(),selectSt:i=>selectSt(i),show:()=>show(),full:()=>snap('full'),go:(o,d)=>{if(o!=null){O=o;OP=null}if(d!=null){D=d;DP=null}plan()}};
+window.AztaApp={resnap:()=>setY(snaps()[ss],true),iso:()=>({mode:IM,state:isoLast}),setIsoMode:m=>{if(!['auto','day','night'].includes(m))return;IM=m;try{localStorage.setItem('im',m)}catch{}if(th==='iso')applyTheme('iso',false)},map,crowd:crowdAt,mode:()=>mode,pickPoint:(la,lo)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,mode,{lo,la})},setES:v=>{if(v!=='illus'&&v!=='real')return;ES=v;try{localStorage.setItem('es',v)}catch{}Object.assign(TH.earth,v==='real'?REAL:ILL);applyTheme(th,false)},es:()=>ES,setQuality:q=>{if(!['low','mid','high'].includes(q))return;Q3=q;try{localStorage.setItem('q3',q)}catch{}applyLayers()},quality:()=>Q3,me:()=>me,mm:()=>mmMode,sel:()=>sel,dp:()=>DP,op:()=>OP,goPt:(role,la,lo,n)=>{let i=null,b=1e9;ST.forEach((s,k)=>{const d=hav(la,lo,s[1],s[2]);if(d<b){b=d;i=k}});if(i!=null)pick(i,role==='o'?'o':'d',b>=12||n?{lo,la,n}:null)},alt:()=>[mmAlt,mmI],setMm:mmSet,setAlt:(i,r)=>{mmAlt[i]=r},redraw:()=>mmDraw(false),st:()=>ST,od:()=>[O,D],toast,nearest:()=>nearest(),selectSt:i=>selectSt(i),show:()=>show(),full:()=>snap('full'),go:(o,d)=>{if(o!=null){O=o;OP=null}if(d!=null){D=d;DP=null}plan()}};
 import('./drive-ui.js');import('./intercity-ui.js');import('./prefs-ui.js');import('./assistant-ui.js');import('./features-ui.js');
 
 {const hide=()=>{const e=document.getElementById('splash');if(e){e.style.opacity=0;setTimeout(()=>e.remove(),220)}};map.once('load',()=>setTimeout(hide,Math.max(0,650-performance.now())));setTimeout(hide,3000)}
