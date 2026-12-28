@@ -36,8 +36,7 @@ const css = (r.outputFiles.find((f) => f.path.endsWith('.css')) || { text: '' })
 const rd = (p) => readFileSync(p, 'utf8');
 let html = rd('index.html');
 const MILAD = '<script>window.AZTA_MILAD=' + JSON.stringify(rd('public/milad.html')).replace(/</g, '\\u003c') + '</' + 'script>';
-const VEC = '<script>window.AZTA_MILAD_VEC=' + JSON.stringify(rd('public/milad-vector.html')).replace(/</g, '\\u003c') + '</' + 'script>';
-html = html.replace('</head>', () => MILAD + VEC + '</head>');
+html = html.replace('</head>', () => MILAD + '</head>');
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,
   `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src * data: blob:; worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">`);
 html = html.replace(/<link rel="(apple-touch-icon|icon|manifest)"[^>]*>/g, '');
