@@ -236,3 +236,6 @@ html:root body #offm .row{display:flex;flex-direction:column;gap:8px}
 html:root body #offm .row .btn{width:100%;flex:none;height:auto;min-height:46px;margin:0;white-space:normal}
 html:root body #offm>.g{max-height:88vh;overflow-y:auto}
 html:root body #setg input#pnm::placeholder{color:var(--tx)!important;opacity:.7}
+
+/* فاصله بین نتایج جست‌وجو */
+html:root body #top #sug>*+*,html:root body #sug>*+*{margin-top:8px!important;box-shadow:none!important}
