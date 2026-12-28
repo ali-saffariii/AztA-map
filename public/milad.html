@@ -180,10 +180,10 @@ for(const p of parts)p.v=null;
 floors.forEach((p,i)=>{floors[i]=p.mesh;p.mesh.userData.f=i});const tower=parts[parts.length-1].mesh;
 /* ===== دوربین و تعامل ===== */
 let pan={x:0,z:0},dirty=true;
-let az=.7,zoom=1,tz=1,view='all',open=-1,cy=62,half=108,auto=false;
+let tl=0,az=.7,zoom=1,tz=1,view='all',open=-1,cy=62,half=108,auto=false;
 let W=null,soft=false,moved=0;const HI=Math.min(devicePixelRatio,1.75);const el=R.domElement,pts=new Map(),ray=new T.Raycaster();let down;
 function info(t,d){$('#info b').textContent=t;$('#info span').textContent=d}
-function go(v){if(W)leave();view=v;open=-1;tz=1;pan.x=view==='hall'?-47:0;pan.z=view==='hall'?-10:0;vis();for(const b of document.querySelectorAll('[data-v]'))b.className=b.dataset.v===v?'on':'';
+function go(v){if(W)leave();tl=0;view=v;open=-1;tz=1;pan.x=view==='hall'?-47:0;pan.z=view==='hall'?-10:0;vis();for(const b of document.querySelectorAll('[data-v]'))b.className=b.dataset.v===v?'on':'';
  v==='hall'?info('مرکز همایش‌ها','سقف برداشته شده: تالار اصلی، سن و سالن‌های کوچک. چیدمان نمادین است.'):v==='park'?info('پارکینگ طبقاتی','سه طبقه با رمپ و آسانسور؛ چیدمان نمادین است.'):info(v==='all'?'برج میلاد':v==='head'?'سرِ برج':'نمای انفجاری',v==='all'?'ماکت voxel؛ برای چرخش بکشید و با دو انگشت بزرگ‌نمایی کنید.':'روی هر طبقه بزنید تا داخلش باز شود.')}
 for(const[v,t]of[['hall','مرکز همایش'],['park','پارکینگ']]){const b=document.createElement('button');b.dataset.v=v;b.textContent=t;$('#tabs').append(b)}
 function vis(){const p=view==='park'&&!W;for(const o of S.children){if(p){if(o.visible){o.userData.was=true;o.visible=false}}else if(o.userData.was){o.visible=true;o.userData.was=false}}pkPart.mesh.visible=p;roofPart.mesh.visible=!p&&!(view==='hall'&&!W);dirty=true}
@@ -191,7 +191,7 @@ for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>go(view===b.d
 $('#spin').onclick=()=>{auto=!auto;$('#spin').className=auto?'on':''};
 $('#save').onclick=()=>{R.render(S,C);const a=document.createElement('a');a.download='milad-voxel.png';a.href=el.toDataURL();a.click()};
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);down=[e.clientX,e.clientY]};
-el.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===2){const q=[...pts].find(([k])=>k!==e.pointerId)[1];tz=Math.max(.7,Math.min(10,tz*Math.hypot(e.clientX-q[0],e.clientY-q[1])/Math.hypot(p[0]-q[0],p[1]-q[1])));down=null;shift((e.clientX-p[0])/2,(e.clientY-p[1])/2)}else if(e.buttons===2||e.shiftKey)shift(e.clientX-p[0],e.clientY-p[1]);else az-=(e.clientX-p[0])*.008;pts.set(e.pointerId,[e.clientX,e.clientY])};
+el.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===2){const q=[...pts].find(([k])=>k!==e.pointerId)[1];tz=Math.max(.7,Math.min(10,tz*Math.hypot(e.clientX-q[0],e.clientY-q[1])/Math.hypot(p[0]-q[0],p[1]-q[1])));down=null;shift((e.clientX-p[0])/2,(e.clientY-p[1])/2)}else if(e.buttons===2||e.shiftKey)shift(e.clientX-p[0],e.clientY-p[1]);else{az-=(e.clientX-p[0])*.008;tl=Math.max(-.45,Math.min(.9,tl+(e.clientY-p[1])*.005))}pts.set(e.pointerId,[e.clientX,e.clientY])};
 function shift(dx,dy){const u=(C.top-C.bottom)/innerHeight;pan.x-=(Math.cos(az)*dx+Math.sin(az)*dy*1.6)*u;pan.z+=(Math.sin(az)*dx-Math.cos(az)*dy*1.6)*u;const l=Math.hypot(pan.x,pan.z);if(l>90){pan.x*=90/l;pan.z*=90/l}}
 el.oncontextmenu=e=>e.preventDefault();
 el.onpointercancel=e=>pts.delete(e.pointerId);
@@ -205,9 +205,9 @@ let last='';
  tower.position.y+=((view==="explode"?36:0)+(open>=0?gap:0)-tower.position.y)*.12;
  const tc=view==='hall'?2:view==='park'?26:view==='all'?84:open>=0?Y+open*2+(view==='explode'?(open-5)*5:0)+3:112,th=view==='hall'?34:view==='park'?62:view==='all'?(innerWidth>innerHeight?124:100):open>=0?30:view==='explode'?58:34;
  cy+=(tc-cy)*.1;half+=(th-half)*.1;zoom+=(tz-zoom)*.15;
- const key=[pan.x,pan.z,az,cy,half,zoom,floors[0].position.y,floors[11].position.y,innerWidth,innerHeight].map(v=>v.toFixed(2)).join();if(key===last&&!dirty){if(soft&&performance.now()-moved>220){soft=false;R.setPixelRatio(HI);R.render(S,C)}return}if(last&&key!==last){moved=performance.now();if(!soft){soft=true;R.setPixelRatio(1)}}last=key;dirty=false;
+ const key=[pan.x,pan.z,az,tl,cy,half,zoom,floors[0].position.y,floors[11].position.y,innerWidth,innerHeight].map(v=>v.toFixed(2)).join();if(key===last&&!dirty){if(soft&&performance.now()-moved>220){soft=false;R.setPixelRatio(HI);R.render(S,C)}return}if(last&&key!==last){moved=performance.now();if(!soft){soft=true;R.setPixelRatio(1)}}last=key;dirty=false;
  const a=innerWidth/innerHeight,h=Math.max(half,half*(view==='all'?.6:.8)/a)/zoom;R.setSize(innerWidth,innerHeight);Object.assign(C,{left:-h*a,right:h*a,top:h,bottom:-h});C.updateProjectionMatrix();
- C.position.set(pan.x+Math.sin(az)*500,cy+(view==='all'?270:360),pan.z+Math.cos(az)*500);C.lookAt(pan.x,cy,pan.z);R.render(S,C)})();
+ const h0=view==='all'?270:360,ang=Math.max(.06,Math.min(1.45,Math.atan2(h0,500)+tl)),rr=Math.hypot(500,h0),hr=Math.cos(ang)*rr;C.position.set(pan.x+Math.sin(az)*hr,cy+Math.sin(ang)*rr,pan.z+Math.cos(az)*hr);C.lookAt(pan.x,cy,pan.z);R.render(S,C)})();
 for(const k in THEMES){const b=document.createElement('button');b.textContent=THEMES[k].n;b.onclick=()=>{theme=k;document.documentElement.className='th-'+k;document.querySelectorAll('[data-th]').forEach(x=>x.className=x===b?'on':'');recolor()};b.dataset.th=k;if(k===theme)b.className='on';$('#tabs').append(b)}
 const q=document.createElement('button');q.textContent=['واکسل: سبک','واکسل: ریز','واکسل: خیلی ریز'][K-1];q.onclick=()=>{try{localStorage.setItem('milad-vk6',K%3+1)}catch(e){}location.reload()};$('#tabs').append(q);
 /* ===== گشت اول‌شخص: محوطه، سکو، داخل طبقه‌ها و شهر (۱ واحد ≈ ۲٫۵ متر) ===== */
@@ -313,7 +313,7 @@ function walkFrame(){const now=performance.now(),dt=Math.min(.05,(now-prev)/1000
  if(W.w!==w||W.h!==h)R.setSize(W.w=w,W.h=h);P.aspect=a;P.fov=fov;P.updateProjectionMatrix();P.position.set(x,y,z);P.rotation.set(W.pitch,yaw,0,'YXZ');R.render(S,P)}
 const od=el.onpointerdown,om=el.onpointermove,ou=el.onpointerup,oc=el.onpointercancel;let lp=null,tap=null;
 el.onpointerdown=e=>{if(!W)return od(e);el.setPointerCapture(e.pointerId);lp=[e.pointerId,e.clientX,e.clientY];tap=[e.clientX,e.clientY];$('#lv').hidden=true};
-el.onpointermove=e=>{if(!W)return om(e);if(!lp||lp[0]!==e.pointerId)return;const s=.005*P.fov/70;W.yaw+=(e.clientX-lp[1])*s;W.pitch=Math.max(-1.3,Math.min(1.3,W.pitch+(e.clientY-lp[2])*s));lp=[e.pointerId,e.clientX,e.clientY]};
+el.onpointermove=e=>{if(!W)return om(e);if(!lp||lp[0]!==e.pointerId)return;const s=.005*P.fov/70;W.yaw-=(e.clientX-lp[1])*s;W.pitch=Math.max(-1.3,Math.min(1.3,W.pitch-(e.clientY-lp[2])*s));lp=[e.pointerId,e.clientX,e.clientY]};
 const openScope=i=>{W.back=[W.yaw,W.pitch];W.scope=i;W.lens=true;W.yaw=i*.785+.1+Math.PI;W.pitch=-.3;keys.clear();ui()};
 el.onpointerup=e=>{if(!W)return ou(e);lp=null;if(W.mode!=='deck'||W.lens||Math.hypot(W.x,W.z)<10.3||!tap||Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>8)return;let best=-1,d=60;for(let i=0;i<8;i++){const a=i*.785+.1,v=new T.Vector3(Math.sin(a)*12.65,109.45,Math.cos(a)*12.65);if(v.distanceTo(P.position)>5)continue;v.project(P);if(v.z>1)continue;const q=Math.hypot((v.x+1)/2*innerWidth-e.clientX,(1-v.y)/2*innerHeight-e.clientY);if(q<d){d=q;best=i}}if(best>=0)openScope(best)};
 el.onpointercancel=e=>{lp=null;oc(e)};
