@@ -1,61 +1,23 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>برج میلاد · وکتور</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#5b698f,#3b4464);font-family:Vazirmatn,system-ui,sans-serif;color:#f9efdc;touch-action:none}canvas{display:block;width:100%;height:100%}
-#bar{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:center;flex-wrap:wrap}button,#tip{border:0;border-radius:22px;background:#516089;color:#f9efdc;font:inherit;padding:10px 13px}#bar button{font-size:14px}button.on{background:#ddab70;color:#3e4b6c}
-#tip{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap}</style>
-<canvas></canvas><div id="tip">برای چرخش بکشید؛ روی بخش‌ها بزنید</div>
-<div id="bar"><button data-v="all" class="on">کل مجموعه</button><button data-v="head">سرِ برج</button><button id="ex">انفجاری</button><button id="in">+</button><button id="out">−</button></div>
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>برج میلاد</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;touch-action:none;background:var(--lp);font:14px YekanBakh,system-ui,sans-serif}
+#s{position:fixed;inset:6% 4% 12%;display:grid;place-items:center}#s svg{width:100%;height:100%;overflow:visible}
+#bar{position:fixed;inset:auto 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}button{border:0;border-radius:22px;padding:10px 18px;font:inherit;background:var(--ls);color:var(--lt)}</style>
+<div id="s"></div><div id="bar"><button data-z="1.3">+</button><button data-z="0.77">−</button><button id="r">نمای اول</button></div>
 <script>
-const cv=document.querySelector('canvas'),g=cv.getContext('2d'),tip=document.getElementById('tip');
-let a=.6,zoom=1,view='all',ex=0,exT=0,W,H,polys=[],objs=[];
-const C={cream:'#f9efdc',sand:'#e3c394',gold:'#ddab70',navy:'#39466b',glass:'#6f8fd0',slate:'#7f8bb0',stone:'#c9bfb4',red:'#d06a5c',leaf:'#7fae8c',leaf2:'#5f9078',trunk:'#8a5f55',road:'#2f3958',ground:'#8591b5',plaza:'#d9cdb9',water:'#5aa9f0'};
-/* هر جسم: مجموعه‌ای از منشورها که از پایین به بالا رسم می‌شوند */
-function obj(x,z,name,lift=0){const o={x,z,name,lift,f:[]};objs.push(o);return o}
-const ring=(x,z,r,n,t0=0)=>Array.from({length:n},(_,i)=>{const t=t0+i/n*6.2832;return[x+Math.cos(t)*r,z+Math.sin(t)*r]});
-const rect=(x,z,w,d)=>[[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2],[x-w/2,z-d/2]];
-const prism=(o,p0,y0,p1,y1,c,name,k=0)=>o.f.push({p0,y0,p1,y1,c,name,k});
-const cyl=(o,x,z,y0,y1,r0,r1,c,n=20,name,k)=>prism(o,ring(x,z,r0,n),y0,ring(x,z,r1,n),y1,c,name,k);
-const box=(o,x,z,y0,y1,w,d,c,name)=>prism(o,rect(x,z,w,d),y0,rect(x,z,w,d),y1,c,name);
-function build(){
- const flat=obj(0,0);cyl(flat,0,0,-6,0,104,104,C.ground,8,'محوطه');cyl(flat,0,0,0,.4,80,80,C.road,48,'بلوار حلقوی');cyl(flat,0,0,.4,.8,70,70,C.plaza,48,'میدان برج');
- const t=obj(0,0,'برج');
- for(let i=0;i<4;i++){const y=i*4,r=30-i*4.5;cyl(t,0,0,y,y+3,r,r,C.glass,16,'ساختمان پایه');cyl(t,0,0,y+3,y+4,r+1.2,r+1.2,i%2?C.gold:C.cream,16,'ساختمان پایه')}
- cyl(t,0,0,16,104,5,3.2,C.stone,8,'بدنه‌ی بتنی');for(let y=28;y<100;y+=12)cyl(t,0,0,y,y+1.2,5.3-(y-16)*.0205,5.3-(y-16)*.0205,C.navy,8,'بدنه‌ی بتنی');
- cyl(t,0,0,100,112,3.5,12,C.navy,24,'سبد زیر سرِ برج');
- const names=['گالری و کافی‌شاپ','سکوی دید باز','رستوران گردان','رستوران','سالن ویژه','گنبد آسمان'],R=[13,14.5,13.5,12,10,8];
- names.forEach((n,i)=>{const y=112+i*3.6;cyl(t,0,0,y,y+2.6,R[i],R[i],i===1?C.gold:C.glass,24,n,i+1);cyl(t,0,0,y+2.6,y+3.6,R[i]+.9,R[i]+.9,C.cream,24,n,i+1)});
- cyl(t,0,0,133.6,139,7.5,2.5,C.sand,24,'گنبد',7);
- for(let i=0;i<9;i++){const y=139+i*5,r=1.7-i*.15;cyl(t,0,0,y,y+5,r,r-.1,i%2?C.cream:C.red,8,'آنتن · ارتفاع برج ۴۳۵ متر',8)}
- const hall=obj(-44,-18);box(hall,-44,-18,0,9,30,22,C.cream,'مرکز همایش‌ها');for(let i=0;i<7;i++){const s=Math.sin((i+.5)/7*3.1416);box(hall,-44,-27.4+i*3.13,9,9+s*7,29,3.13,i%2?C.glass:C.slate,'مرکز همایش‌ها')}
- for(const[x,z,w,d,h]of[[44,-22,22,14,9],[48,8,16,18,7],[30,40,20,12,6],[-40,28,16,16,8]]){const o=obj(x,z);for(let y=0;y<h;y+=3){box(o,x,z,y,y+2,w,d,C.glass,'ساختمان‌های مجموعه');box(o,x,z,y+2,y+3,w+1,d+1,C.cream,'ساختمان‌های مجموعه')}box(o,x,z,Math.ceil(h/3)*3,Math.ceil(h/3)*3+1.5,w*.4,d*.4,C.sand)}
- const f=obj(-4,50);cyl(f,-4,50,.8,2,9,9,C.stone,24,'آب‌نما');cyl(f,-4,50,2,2.3,7.5,7.5,C.water,24,'آب‌نما');cyl(f,-4,50,2.3,7,1,.2,C.cream,8,'آب‌نما');
- for(let i=0;i<14;i++){const x=-34+(i%7)*5,z=50+Math.floor(i/7)*9;if(Math.abs(x+4)<12)continue;const o=obj(x,z);box(o,x,z,.8,2.4,3,6,[C.cream,C.gold,C.navy][i%3],'پارکینگ');box(o,x,z-.4,2.4,3.6,2.6,3,C.glass,'پارکینگ')}
- for(let i=0;i<90;i++){const t_=i*2.399,r=84+(i%4)*4.5,x=Math.cos(t_)*r,z=Math.sin(t_)*r,o=obj(x,z);cyl(o,x,z,0,2.5,.6,.6,C.trunk,6,'فضای سبز');if(i%3)cyl(o,x,z,2.5,9,3,0,i%2?C.leaf:C.leaf2,7,'فضای سبز');else{cyl(o,x,z,2.5,5,1.8,3,C.leaf,7);cyl(o,x,z,5,7.5,3,1.2,C.leaf2,7)}}
-}
-const shade=(c,k)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*k)).toString(16).padStart(2,'0')).join('');
-function draw(){
- const s=Math.min(W,H*.8)/(view==='head'?62:215)*zoom,sn=Math.sin(a),cs=Math.cos(a),mid=view==='head'?134+ex*12:62,cy=H*.5+(view==='head'?0:6);
- const P=([x,z],y)=>[W/2+(x*cs-z*sn)*s,cy+((x*sn+z*cs)*.5-(y-mid)*.866)*s];
- g.clearRect(0,0,W,H);polys=[];
- const poly=(pts,c,name)=>{const p=new Path2D();pts.forEach((q,i)=>p[i?'lineTo':'moveTo'](q[0],q[1]));p.closePath();g.fillStyle=c;g.fill(p);g.strokeStyle='#2b335055';g.lineWidth=1;g.stroke(p);if(name)polys.push([p,name])};
- const depth=o=>o.x*sn+o.z*cs,[flat,...rest]=objs;
- for(const o of[flat,...rest.sort((p,q)=>depth(p)-depth(q))]){
-  if(view==='head'&&o.name!=='برج')continue;
-  for(const f of o.f){if(view==='head'&&f.y0<100)continue;const L=f.k*ex*4.5,n=f.p0.length,A=f.p0.map(p=>P(p,f.y0+L)),B=f.p1.map(p=>P(p,f.y1+L));
-   for(let i=0;i<n;i++){const j=(i+1)%n,p=f.p0[i],q=f.p0[j],dx=q[0]-p[0],dz=q[1]-p[1],l=Math.hypot(dx,dz)||1,nx=dz/l,nz=-dx/l,rx=nx*cs-nz*sn,rz=nx*sn+nz*cs;
-    if(rz>-.02)poly([A[i],A[j],B[j],B[i]],shade(f.c,.72+.3*Math.max(0,-rx*.7+rz*.4)),f.name)}
-   poly(B,shade(f.c,1.07),f.name)}}
-}
-let dirty=true;const pts=new Map();let moved=0,pinch=0;
-function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);dirty=true}
-const zm=k=>{zoom=Math.max(.6,Math.min(6,zoom*k));dirty=true};
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;pinch=0};
-cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1]);
- if(pts.size===1)a+=(e.clientX-o[0])*.008;else{const[p,q]=[...pts.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch)zm(d/pinch);pinch=d;moved=99}dirty=true};
-cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);if(e.type==='pointerup'&&moved<8){const d=cv.width/W,h=[...polys].reverse().find(([p])=>g.isPointInPath(p,e.clientX*d,e.clientY*d));if(h)tip.textContent=h[1]}};
-addEventListener('wheel',e=>{e.preventDefault();zm(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;zoom=1;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));dirty=true});
-const exb=document.getElementById('ex');exb.onclick=()=>{exT=exT?0:1;exb.classList.toggle('on',!!exT)};
-document.getElementById('in').onclick=()=>zm(1.3);document.getElementById('out').onclick=()=>zm(1/1.3);
-addEventListener('resize',size);build();size();
-(function loop(){if(Math.abs(exT-ex)>.001){ex+=(exT-ex)*.15;dirty=true}if(dirty){draw();dirty=false}requestAnimationFrame(loop)})();
+const art=parent.AztaArt,box=document.getElementById('s'),pts=new Map();
+document.documentElement.className=parent.document.documentElement.className;
+document.head.insertAdjacentHTML('beforeend','<style>'+art.css+'</style>');
+let a=.6,el=.55,z=1,gap=0,busy=false;
+function draw(){if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;box.innerHTML=art.milad(a,el).html;zoom()})}
+const zoom=()=>{box.style.transform=`scale(${z})`};
+const zm=k=>{z=Math.max(.7,Math.min(5,z*k));zoom()};
+onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
+onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+if(pts.size>1){const[p,q]=[...pts.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gap)zm(d/gap);gap=d;return}
+a+=(e.clientX-o[0])*.008;el=Math.max(.25,Math.min(1,el+(e.clientY-o[1])*.004));draw()};
+onpointerup=onpointercancel=e=>pts.delete(e.pointerId);
+onwheel=e=>zm(Math.exp(-e.deltaY*.0015));
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zm(+b.dataset.z));
+document.getElementById('r').onclick=()=>{a=.6;el=.55;z=1;draw()};
+draw();
 </script></html>
