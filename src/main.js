@@ -3,6 +3,7 @@ import './base-ui.js';
 import './places-bar.js';
 import './azta-milad.js';
 import './fixes.js';
+import './landmarks.js';
 import { initStations } from './i18n-ui.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
